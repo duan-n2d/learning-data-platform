@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Specialized Data Technologies Field Guide | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Understand contracts, change capture, history, schema evolution, assets, and analytical engines." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/field-guide/specialized-technologies.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="specialized-data-technologies-field-guide">Specialized Data Technologies Field Guide<a class="headerlink" href="#specialized-data-technologies-field-guide" title="Permanent link">&para;</a></h1>
+<p>Specialized technologies solve particular boundary problems. Learn the invariant they provide and what remains your responsibility before adding a tool to a stack.</p>
+<h2 id="contracts-products-and-assets">Contracts, products, and assets<a class="headerlink" href="#contracts-products-and-assets" title="Permanent link">&para;</a></h2>
+<p>A data contract is an agreement about schema, meaning, quality, freshness, compatibility, ownership, and change. It should be checked where data is produced or consumed. A schema-valid record can still violate a business rule, so include semantic expectations where they can be expressed and tested.</p>
+<p>A data product is a supported data interface for identified consumers. It needs an owner, documentation, access policy, quality expectations, and a support path. A software-defined asset represents a durable data output in code, often with dependencies, metadata, checks, and execution behavior. This can make lineage and freshness visible, but it does not automatically make the output reliable; tests and ownership still matter.</p>
+<h2 id="snapshots-cdc-and-idempotency">Snapshots, CDC, and idempotency<a class="headerlink" href="#snapshots-cdc-and-idempotency" title="Permanent link">&para;</a></h2>
+<p>A snapshot records a source state at a point in time. It is useful for reproducibility and detecting changes, but a sequence of snapshots may not reveal every intermediate event. CDC captures inserts, updates, and deletes from a source change log; understand offsets, ordering, transaction boundaries, deletes, and schema evolution.</p>
+<p>Idempotency means repeating an operation with the same logical input does not create an unintended additional effect. Use stable keys, deterministic partitions, merge rules, or deduplication records. Define the scope: a task may be idempotent while its overall workflow still sends a duplicate external notification.</p>
+<h2 id="slowly-changing-dimensions-and-time-travel">Slowly changing dimensions and time travel<a class="headerlink" href="#slowly-changing-dimensions-and-time-travel" title="Permanent link">&para;</a></h2>
+<p>A slowly changing dimension preserves changes in descriptive attributes. Type 1 overwrites a value when history is unnecessary. Type 2 adds versions with validity boundaries so a fact can use the description valid at event time. Define timezone and interval boundaries, use non-overlapping validity ranges, and test late-arriving facts and corrections.</p>
+<p>Time travel reads or restores a previous table snapshot where the storage system supports it. It is useful for audit, reproducibility, and recovery, but retention, concurrent writes, catalog behavior, and snapshot expiration constrain it. Treat it as a tested recovery feature, not a substitute for backups or source retention.</p>
+<h3 id="time-travel-syntax-by-engine">Time travel syntax by engine<a class="headerlink" href="#time-travel-syntax-by-engine" title="Permanent link">&para;</a></h3>
+<p>Syntax is engine-specific; always confirm current behavior against your engine's documentation since defaults change across versions. Representative examples:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Delta Lake / Spark SQL: read as of a timestamp or a version number</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">timestamp</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">of</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-01-01&#39;</span>;
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">version</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">of</span><span style="color: #bbbbbb"> </span><span style="color: #666666">42</span>;
+
+<span style="color: #3D7B7B; font-style: italic">-- List available versions and their timestamps (Delta)</span>
+<span style="color: #008000; font-weight: bold">describe</span><span style="color: #bbbbbb"> </span>history<span style="color: #bbbbbb"> </span>orders;
+
+<span style="color: #3D7B7B; font-style: italic">-- Iceberg (Spark SQL extension) and several SQL-standard engines: system time</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">for</span><span style="color: #bbbbbb"> </span>system_time<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">of</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">timestamp</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-01-01 00:00:00&#39;</span>;
+</code></pre></div>
+
+<p>Retention is not indefinite: a common default window is around seven days before old versions are vacuumed or expired, but the exact default and how it is configured vary by engine and change between releases, so check current documentation rather than assuming a number. For a very large table, keeping many old versions around has a real storage cost — each retained version can pin otherwise-removable data files — so set retention deliberately rather than leaving every version forever.</p>
+<h2 id="acid-and-schema-change">ACID and schema change<a class="headerlink" href="#acid-and-schema-change" title="Permanent link">&para;</a></h2>
+<p>ACID transactions provide atomicity, consistency, isolation, and durability within a defined transaction boundary. In a data platform, that boundary may not span source databases, object storage, catalogs, transformation jobs, and downstream consumers. Document where a commit becomes visible and what a failed multi-step run leaves behind.</p>
+<p>Schema evolution is the controlled change of a data contract over time. Schema drift is an observed difference between expected and incoming shape or meaning, whether planned or accidental. Additive fields can still break strict consumers; changed types, renamed fields, and semantic reuse can silently corrupt meaning. Classify compatibility, version contracts, alert on drift, and coordinate producer and consumer rollout.</p>
+<h3 id="example-order-contract">Example order contract<a class="headerlink" href="#example-order-contract" title="Permanent link">&para;</a></h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">contract_version</span>:<span style="color: #bbbbbb"> </span>1
+<span style="color: #008000; font-weight: bold">owner</span>:<span style="color: #bbbbbb"> </span>commerce-data
+<span style="color: #008000; font-weight: bold">grain</span>:<span style="color: #bbbbbb"> </span>one record per source order
+<span style="color: #008000; font-weight: bold">key</span>:<span style="color: #bbbbbb"> </span>order_id
+<span style="color: #008000; font-weight: bold">fields</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">order_id</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">string</span>,<span style="color: #008000; font-weight: bold"> required</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">true</span>}
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">status</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">string</span>,<span style="color: #008000; font-weight: bold"> required</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">true</span>,<span style="color: #008000; font-weight: bold"> allowed</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">pending</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">paid</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">cancelled</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">refunded</span>]}
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">updated_at</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">timestamp</span>,<span style="color: #008000; font-weight: bold"> required</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">true</span>,<span style="color: #008000; font-weight: bold"> timezone</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">UTC</span>}
+<span style="color: #008000; font-weight: bold">delivery</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">cadence</span>:<span style="color: #bbbbbb"> </span>daily
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">expected_by</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;07:00</span><span style="color: #19177C"> </span><span style="color: #BA2121">UTC&quot;</span>
+<span style="color: #008000; font-weight: bold">change_policy</span>:<span style="color: #bbbbbb"> </span>announce breaking changes before rollout
+</code></pre></div>
+
+<p>This contract can be checked at ingestion and referenced by downstream models. The business owner still needs to decide whether a new status is valid and how reports should treat it.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Typical compatibility</th>
+<th>Safer rollout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add optional field</td>
+<td>Often backward compatible, but strict consumers may fail</td>
+<td>Deploy tolerant consumers, then publish the field</td>
+</tr>
+<tr>
+<td>Add required field</td>
+<td>Breaking for existing producers</td>
+<td>Supply a default or stage producer and consumer changes</td>
+</tr>
+<tr>
+<td>Rename a field</td>
+<td>Breaking</td>
+<td>Add the new field, dual-read/write temporarily, migrate consumers, then deprecate the old field</td>
+</tr>
+<tr>
+<td>Change type or unit</td>
+<td>Usually breaking even if values still parse</td>
+<td>Introduce a versioned field and reconcile before migration</td>
+</tr>
+<tr>
+<td>Reuse a field with new meaning</td>
+<td>Semantic breaking change</td>
+<td>Create a new field/metric and document the sunset plan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="snapshot-and-cdc-example">Snapshot and CDC example<a class="headerlink" href="#snapshot-and-cdc-example" title="Permanent link">&para;</a></h3>
+<p>A snapshot represents a complete state only if its extraction is complete and has a clear boundary. Keep a <code>snapshot_at</code> timestamp and a stable key. Do not infer deletion from a missing row in a partial extract. For a confirmed full snapshot, define whether absence means delete, soft-delete, or out-of-scope.</p>
+<p>A CDC update may look like:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;operation&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;update&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;source_position&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;log-offset-or-sequence&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;transaction_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;source-transaction-id&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;event_time&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-04-02T10:15:00Z&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;key&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;order_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;O-1042&quot;</span>},
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;before&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;pending&quot;</span>},
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;after&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;paid&quot;</span>}
+}
+</code></pre></div>
+
+<p>The consumer should persist its source position with committed output, apply changes in the source's ordering scope, and handle replay idempotently. A delete event needs a defined tombstone or deletion record so downstream history and current-state models can react consistently.</p>
+<h3 id="type-2-history-and-idempotent-application">Type 2 history and idempotent application<a class="headerlink" href="#type-2-history-and-idempotent-application" title="Permanent link">&para;</a></h3>
+<p>When a customer changes region, a Type 2 dimension closes the old version and creates a new one. Use half-open validity intervals so exactly one version matches an event time:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>f.order_id,<span style="color: #bbbbbb"> </span>d.region
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>fct_orders<span style="color: #bbbbbb"> </span>f
+<span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>dim_customer_history<span style="color: #bbbbbb"> </span>d
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>f.customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>d.customer_id
+<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">and</span><span style="color: #bbbbbb"> </span>f.order_time<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;=</span><span style="color: #bbbbbb"> </span>d.valid_from
+<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">and</span><span style="color: #bbbbbb"> </span>f.order_time<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span>d.valid_to;
+</code></pre></div>
+
+<p>For repeatable loads, merge using the stable business key plus source version or event position. Reprocessing an identical event should not add another history version. If an older correction arrives, define whether to rebuild the affected history range and test that the intervals remain non-overlapping.</p>
+<h2 id="integration-cli-tools">Integration CLI tools<a class="headerlink" href="#integration-cli-tools" title="Permanent link">&para;</a></h2>
+<p>Command-line data integration tools can help extract, normalize, validate, and load data in local or automated workflows. Evaluate authentication, secrets handling, incremental state, retries, source coverage, destination semantics, logs, license, and upgrade path. A CLI invocation is not a full pipeline contract until state, errors, idempotency, and operations are defined.</p>
+<h2 id="analytical-engines-and-serving-technologies">Analytical engines and serving technologies<a class="headerlink" href="#analytical-engines-and-serving-technologies" title="Permanent link">&para;</a></h2>
+<p>Cube is an example of a semantic and analytical serving layer that can pre-aggregate measures and expose governed queries to applications. VertiPaq is a compressed in-memory columnar storage engine used in Microsoft's BI ecosystem. Both illustrate how semantic models, compression, and pre-aggregation affect performance; they are not interchangeable with a general-purpose warehouse. Measure model size, refresh, concurrency, and query patterns in the target environment.</p>
+<p>A data engineering toolkit is best treated as a map of capabilities rather than a required shopping list. Classify tools by ingestion, storage, transformation, orchestration, quality, catalog, serving, and observability; select only what a workload and team can operate.</p>
+<h2 id="technology-review-questions">Technology review questions<a class="headerlink" href="#technology-review-questions" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Which guarantee does the technology provide, and at what boundary?</li>
+<li>Which failure modes, state, and operational responsibilities remain?</li>
+<li>How do schema changes and rollback work across producers and consumers?</li>
+<li>Is the integration supported by the actual storage, engine, catalog, and identity setup?</li>
+<li>What is the smallest representative test that would disprove the proposed choice?</li>
+</ul>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Design a customer dimension fed by a source database and used in a monthly report. Specify whether the source uses snapshots or CDC, define Type 2 validity ranges, make the load idempotent, test schema drift, and describe recovery from a bad publish using snapshots and retained source data.</p>
+<h2 id="continue-learning">Continue learning<a class="headerlink" href="#continue-learning" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../data-engineering/data-quality-contracts.html">Data quality and contracts</a></li>
+<li><a href="../data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and streaming</a></li>
+<li><a href="../data-engineering/storage-warehousing-and-formats.html">Storage, warehousing, and table formats</a></li>
+<li><a href="../data-engineering/query-engines-and-performance.html">Query engines and performance</a></li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

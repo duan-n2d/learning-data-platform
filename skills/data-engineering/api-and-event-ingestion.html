@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API and Event Ingestion | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Pull data from REST and GraphQL APIs, receive webhooks safely, and understand event sourcing as a source of analytical history." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/api-and-event-ingestion.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="api-and-event-ingestion">API and Event Ingestion<a class="headerlink" href="#api-and-event-ingestion" title="Permanent link">&para;</a></h1>
+<p>Many sources are not databases you can read directly: they are SaaS products and internal services that expose APIs or push events. This lesson covers pulling (REST, GraphQL), being pushed to (webhooks), and a source design pattern, event sourcing, that changes what "history" means.</p>
+<p>Assumptions: a SaaS CRM with a REST API and webhooks, an internal GraphQL service, and a raw landing zone in Iceberg or a warehouse. Endpoints, headers, and payloads are <strong>illustrative</strong>.</p>
+<h2 id="rest-api">REST API<a class="headerlink" href="#rest-api" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> A REST API is a web interface that exposes <em>resources</em> (customers, orders) at URLs and manipulates them with standard HTTP methods. REST is an architectural style with constraints such as client-server separation, statelessness (each request carries everything needed, including authentication), cacheability, and a uniform interface.</p>
+<p><strong>How it works for ingestion.</strong> You mostly use <code>GET</code> on collection endpoints and follow the API's conventions for:</p>
+<ul>
+<li><strong>Authentication:</strong> API keys, OAuth 2.0 tokens that expire and must be refreshed.</li>
+<li><strong>Pagination:</strong> offset/limit (simple but unstable when data changes during paging), page numbers, or cursors (an opaque token for the next page; stable and preferred).</li>
+<li><strong>Filtering:</strong> <code>updated_since</code>-style parameters for incremental loads.</li>
+<li><strong>Status codes:</strong> <code>200</code> success, <code>4xx</code> client errors (<code>401</code> auth, <code>404</code> missing, <code>429</code> rate limited), <code>5xx</code> server errors.</li>
+</ul>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #0000FF">GET</span> <span style="color: #0000FF; font-weight: bold">/v1/contacts?updated_since=2026-11-16T00:00:00Z&amp;limit=100&amp;cursor=eyJpZCI6MTIzfQ</span> <span style="color: #008000; font-weight: bold">HTTP</span><span style="color: #666666">/1.1</span>
+<span style="color: #687822">Authorization</span><span style="color: #666666">:</span> Bearer &lt;token&gt;
+<span style="color: #687822">Accept</span><span style="color: #666666">:</span> application/json
+
+HTTP/1.1 200 OK
+X-RateLimit-Remaining: 42
+{&quot;data&quot;: [...], &quot;next_cursor&quot;: &quot;eyJpZCI6MjIzfQ&quot;}
+</code></pre></div>
+
+<p><strong>Where it falls short for bulk data.</strong> One record set per request, page size limits, and rate limits make full historical loads slow. Many APIs offer bulk export endpoints (async jobs that produce files); prefer them for backfills.</p>
+<p><strong>Failure modes.</strong> Offset pagination skips or duplicates rows when records are inserted during the load; <code>updated_since</code> filters with second precision miss records updated within the same second at a boundary; deleted records never appear in a list endpoint; an API version change alters field types.</p>
+<h2 id="graphql">GraphQL<a class="headerlink" href="#graphql" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> GraphQL is an open-source query language and runtime for APIs. A client sends a query to a single endpoint and receives exactly the fields it requested, shaped like the query, validated against a typed schema.</p>
+<p><strong>How it works for ingestion.</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">query</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF">Orders</span>(<span style="color: #19177C">$after</span>:<span style="color: #bbbbbb"> </span><span style="color: #008000">String</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">$since</span>:<span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">DateTime</span>!)<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span>orders(first:<span style="color: #bbbbbb"> </span><span style="color: #666666">100</span>,<span style="color: #bbbbbb"> </span>after:<span style="color: #bbbbbb"> </span><span style="color: #19177C">$after</span>,<span style="color: #bbbbbb"> </span>filter:<span style="color: #bbbbbb"> </span>{updatedAt:<span style="color: #bbbbbb"> </span>{gte:<span style="color: #bbbbbb"> </span><span style="color: #19177C">$since</span>}})<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span>pageInfo<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span>hasNextPage<span style="color: #bbbbbb"> </span>endCursor<span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">    </span>edges<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span>node<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span>id<span style="color: #bbbbbb"> </span>status<span style="color: #bbbbbb"> </span>totalCents<span style="color: #bbbbbb"> </span>updatedAt<span style="color: #bbbbbb"> </span>customer<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span>id<span style="color: #bbbbbb"> </span>}<span style="color: #bbbbbb"> </span>}<span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span>}
+}
+</code></pre></div>
+
+<p>Loop while <code>pageInfo.hasNextPage</code> is true, passing <code>endCursor</code> as <code>after</code>. Many GraphQL APIs follow this cursor "connections" convention.</p>
+<p><strong>Trade-offs.</strong> Fetching only needed fields and related objects in one request reduces over-fetching. But rate limits are often based on <em>query cost</em> (points per field and page size) instead of request counts, deeply nested queries can be expensive or rejected, and errors are often returned with HTTP <code>200</code> in an <code>errors</code> array alongside partial <code>data</code>.</p>
+<p><strong>Failure modes.</strong> Treating HTTP 200 as success and loading partial data; schema fields deprecated and later removed; nested lists inside a node silently truncated at their own page limit (for example, only the first 10 line items).</p>
+<h2 id="api-integration">API Integration<a class="headerlink" href="#api-integration" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> API integration is the practice of connecting systems through their APIs. For data teams it means building and operating reliable extraction from APIs into the lakehouse, including authentication, paging, limits, incremental state, and schema handling.</p>
+<p><strong>How to build it (checklist).</strong></p>
+<ol>
+<li><strong>Credentials:</strong> store secrets in a secret manager; use the least-privilege scope; plan token refresh and rotation.</li>
+<li><strong>Incremental state:</strong> persist the cursor or high-water mark <em>after</em> the data is durably written, never before.</li>
+<li><strong>Rate limits:</strong> respect <code>429</code> and <code>Retry-After</code>; use exponential backoff with jitter; cap concurrency.</li>
+<li><strong>Idempotency:</strong> land raw responses with a stable record key and request metadata (endpoint, parameters, retrieval time), then deduplicate downstream.</li>
+<li><strong>Deletes:</strong> use a deleted-records endpoint, webhooks, or periodic full-key reconciliation.</li>
+<li><strong>Raw retention:</strong> keep raw JSON (or a typed raw table) so parsing changes can be replayed without calling the API again.</li>
+</ol>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Illustrative retry loop honoring rate limits.</span>
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">random</span><span style="color: #666666">,</span> <span style="color: #0000FF; font-weight: bold">time</span><span style="color: #666666">,</span> <span style="color: #0000FF; font-weight: bold">requests</span>
+
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">get_with_backoff</span>(session, url, params, max_attempts<span style="color: #666666">=6</span>):
+    <span style="color: #008000; font-weight: bold">for</span> attempt <span style="color: #AA22FF; font-weight: bold">in</span> <span style="color: #008000">range</span>(max_attempts):
+        resp <span style="color: #666666">=</span> session<span style="color: #666666">.</span>get(url, params<span style="color: #666666">=</span>params, timeout<span style="color: #666666">=30</span>)
+        <span style="color: #008000; font-weight: bold">if</span> resp<span style="color: #666666">.</span>status_code <span style="color: #666666">==</span> <span style="color: #666666">429</span> <span style="color: #AA22FF; font-weight: bold">or</span> resp<span style="color: #666666">.</span>status_code <span style="color: #666666">&gt;=</span> <span style="color: #666666">500</span>:
+            wait <span style="color: #666666">=</span> <span style="color: #008000">float</span>(resp<span style="color: #666666">.</span>headers<span style="color: #666666">.</span>get(<span style="color: #BA2121">&quot;Retry-After&quot;</span>, <span style="color: #666666">2</span> <span style="color: #666666">**</span> attempt))
+            time<span style="color: #666666">.</span>sleep(wait <span style="color: #666666">+</span> random<span style="color: #666666">.</span>uniform(<span style="color: #666666">0</span>, <span style="color: #666666">1</span>))
+            <span style="color: #008000; font-weight: bold">continue</span>
+        resp<span style="color: #666666">.</span>raise_for_status()  <span style="color: #3D7B7B; font-style: italic"># 4xx other than 429 should fail loudly, not retry</span>
+        <span style="color: #008000; font-weight: bold">return</span> resp<span style="color: #666666">.</span>json()
+    <span style="color: #008000; font-weight: bold">raise</span> <span style="color: #CB3F38; font-weight: bold">RuntimeError</span>(<span style="color: #BA2121">f&quot;gave up after </span><span style="color: #A45A77; font-weight: bold">{</span>max_attempts<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121"> attempts: </span><span style="color: #A45A77; font-weight: bold">{</span>url<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">&quot;</span>)
+</code></pre></div>
+
+<p>Libraries and tools such as dlt, Airbyte, and Fivetran implement much of this (see <a href="managed-and-open-ingestion-tools.html">managed and open ingestion tools</a>); the checklist is still how you evaluate them.</p>
+<p><strong>Validation.</strong> Compare counts for a closed window with the vendor's UI or reporting API; check for duplicate keys; alert on zero-row loads for sources that normally change daily.</p>
+<h2 id="webhook">Webhook<a class="headerlink" href="#webhook" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> A webhook is an HTTP callback: when something happens in a source system, it sends an HTTP <code>POST</code> with an event payload to a URL you registered. It reverses the API direction from pull to push.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>You register an endpoint and the event types you want.</li>
+<li>The provider sends events, usually signed with a shared secret (for example an HMAC-SHA256 signature header) and including an event ID and timestamp.</li>
+<li>Your endpoint verifies the signature, stores the raw event durably (queue or object storage), and returns <code>2xx</code> quickly. Processing happens asynchronously.</li>
+<li>If you do not respond with <code>2xx</code> in time, the provider retries with backoff for a limited period, then may disable the endpoint.</li>
+</ol>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Illustrative receiver: verify, persist, acknowledge. Do not process inline.</span>
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">hashlib</span><span style="color: #666666">,</span> <span style="color: #0000FF; font-weight: bold">hmac</span>
+
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">handle</span>(request, secret: <span style="color: #008000">bytes</span>, queue):
+    body <span style="color: #666666">=</span> request<span style="color: #666666">.</span>body  <span style="color: #3D7B7B; font-style: italic"># raw bytes, before JSON parsing</span>
+    expected <span style="color: #666666">=</span> hmac<span style="color: #666666">.</span>new(secret, body, hashlib<span style="color: #666666">.</span>sha256)<span style="color: #666666">.</span>hexdigest()
+    <span style="color: #008000; font-weight: bold">if</span> <span style="color: #AA22FF; font-weight: bold">not</span> hmac<span style="color: #666666">.</span>compare_digest(expected, request<span style="color: #666666">.</span>headers<span style="color: #666666">.</span>get(<span style="color: #BA2121">&quot;X-Signature&quot;</span>, <span style="color: #BA2121">&quot;&quot;</span>)):
+        <span style="color: #008000; font-weight: bold">return</span> <span style="color: #666666">401</span>
+    queue<span style="color: #666666">.</span>send(body, dedupe_id<span style="color: #666666">=</span>request<span style="color: #666666">.</span>headers[<span style="color: #BA2121">&quot;X-Event-Id&quot;</span>])
+    <span style="color: #008000; font-weight: bold">return</span> <span style="color: #666666">200</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Webhooks are typically <em>at-least-once</em> and <em>unordered</em>: the same event can arrive twice, and <code>updated</code> can arrive before <code>created</code>. Endpoint downtime longer than the retry window loses events. Slow synchronous processing causes timeouts and retry storms. Missing signature checks or timestamp tolerance allow spoofed or replayed requests.</p>
+<p><strong>Validation and recovery.</strong> Deduplicate on event ID; apply updates by source version or timestamp, not arrival order; run a periodic API reconciliation (pull) to catch missed events; use the provider's event replay or event-list API after an outage.</p>
+<h2 id="event-sourcing">Event Sourcing<a class="headerlink" href="#event-sourcing" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Event sourcing is an application design pattern where the system of record is an append-only log of domain events (<code>OrderPlaced</code>, <code>ItemAdded</code>, <code>OrderPaid</code>) rather than mutable rows. Current state is derived by replaying (folding) the events for an entity.</p>
+<p><strong>How it works.</strong> Commands are validated against the current state and, if accepted, produce new events appended to the entity's stream with an increasing version number. Read models (<em>projections</em>) are built by consuming events, often paired with CQRS (separate write and read models). Snapshots store state at a version to avoid replaying long streams.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Illustrative fold: state is a function of ordered events.</span>
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">apply</span>(state, event):
+    <span style="color: #008000; font-weight: bold">match</span> event[<span style="color: #BA2121">&quot;type&quot;</span>]:
+        <span style="color: #008000; font-weight: bold">case</span> <span style="color: #BA2121">&quot;OrderPlaced&quot;</span>: <span style="color: #008000; font-weight: bold">return</span> {<span style="color: #BA2121">&quot;status&quot;</span>: <span style="color: #BA2121">&quot;placed&quot;</span>, <span style="color: #BA2121">&quot;total&quot;</span>: <span style="color: #666666">0</span>}
+        <span style="color: #008000; font-weight: bold">case</span> <span style="color: #BA2121">&quot;ItemAdded&quot;</span>:   <span style="color: #008000; font-weight: bold">return</span> {<span style="color: #666666">**</span>state, <span style="color: #BA2121">&quot;total&quot;</span>: state[<span style="color: #BA2121">&quot;total&quot;</span>] <span style="color: #666666">+</span> event[<span style="color: #BA2121">&quot;price_cents&quot;</span>]}
+        <span style="color: #008000; font-weight: bold">case</span> <span style="color: #BA2121">&quot;OrderPaid&quot;</span>:   <span style="color: #008000; font-weight: bold">return</span> {<span style="color: #666666">**</span>state, <span style="color: #BA2121">&quot;status&quot;</span>: <span style="color: #BA2121">&quot;paid&quot;</span>}
+    <span style="color: #008000; font-weight: bold">return</span> state
+</code></pre></div>
+
+<p><strong>Event sourcing vs CDC.</strong> CDC captures row-level effects of transactions on tables (<code>status</code> changed from <code>pending</code> to <code>paid</code>). Event sourcing records <em>intent and meaning</em> (<code>OrderPaid</code> with payment method). For analytics, an event-sourced system is an excellent source of history, but its events are an internal model: publish curated integration events or a contract rather than exposing every internal event type.</p>
+<p><strong>Failure modes.</strong> Event schemas evolve over years, so old events need upcasting or versioned handlers; projections rebuilt with changed code produce different numbers than before; deleting personal data from an immutable log requires a plan (crypto-shredding or separate PII storage); replay of a large stream can take hours.</p>
+<p><strong>Validation.</strong> Rebuild a projection from scratch in a test environment and compare it with the live projection; check per-stream version sequences for gaps.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Write an incremental extractor for a paginated REST API (or a local mock) that uses cursor pagination, honors <code>429</code> with <code>Retry-After</code>, and persists its cursor only after a successful write. Kill it mid-run and show it resumes without gaps or duplicates.</li>
+<li>Write the same extraction against a GraphQL endpoint with a connections-style query. Make the loader fail when the response contains <code>errors</code>, even with HTTP 200.</li>
+<li>Build a webhook receiver that verifies an HMAC signature, stores raw events, and deduplicates by event ID. Send the same event twice and an <code>updated</code> event before <code>created</code>; show the final state is correct.</li>
+<li>Model a small event-sourced order stream, build a projection, change the projection logic, rebuild, and explain the difference.</li>
+</ol>
+<h2 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Your API extractor handles authentication, pagination, rate limits, incremental state, and deletes, and you can explain each choice.</li>
+<li>Your loaders treat partial or error responses as failures and keep raw payloads for replay.</li>
+<li>Your webhook path is verified, idempotent, order-tolerant, and backed by a reconciliation pull.</li>
+<li>You can explain when event-sourced events, CDC events, and API snapshots each give the right history.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

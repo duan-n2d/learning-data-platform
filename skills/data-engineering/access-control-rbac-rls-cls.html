@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Access Control: RBAC, Row- and Column-Level Security | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Connect federated identities to roles, filter rows and protect columns where queries execute, and choose between static and dynamic data masking." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/access-control-rbac-rls-cls.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="access-control-rbac-row-and-column-level-security">Access Control: RBAC, Row- and Column-Level Security<a class="headerlink" href="#access-control-rbac-row-and-column-level-security" title="Permanent link">&para;</a></h1>
+<p>Access control answers three questions for every request: <strong>who</strong> is asking (identity), <strong>what</strong> they may touch (tables, rows, columns), and <strong>where</strong> the decision is enforced (catalog, engine, BI tool, storage). In a lakehouse the last question is the hard one, because the same Parquet files can be read by several engines and by anyone who holds storage credentials.</p>
+<p>Assumptions for the examples: an identity provider (IdP) such as Microsoft Entra ID or Okta, an Iceberg REST catalog that can vend short-lived storage credentials, Trino and Spark as engines, and a Text2SQL assistant that must run queries <em>as the end user</em>, never as a shared superuser. See also <a href="cloud-storage-and-access.html">Cloud Storage and Access</a>.</p>
+<h2 id="federated-identity">Federated Identity<a class="headerlink" href="#federated-identity" title="Permanent link">&para;</a></h2>
+<p>Federated identity lets a user authenticate once with a trusted identity provider and use that identity across many systems, which trust the IdP's signed assertions instead of managing their own passwords.</p>
+<p><strong>How it works.</strong> Protocols such as SAML 2.0 and OpenID Connect (OIDC) carry signed tokens with the user's identifier and group memberships. SCIM provisions and deprovisions users and groups into downstream systems. Workload identity federation applies the same idea to machines: a CI job or Kubernetes pod presents an OIDC token and receives short-lived cloud credentials instead of a stored access key.</p>
+<p><strong>Example (illustrative group-to-role mapping):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">idp_groups_to_roles</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">grp-sales-analysts</span>:<span style="color: #bbbbbb">      </span>[<span style="color: #19177C">analyst_sales</span>]
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">grp-finance-analysts</span>:<span style="color: #bbbbbb">    </span>[<span style="color: #19177C">analyst_finance</span>]
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">grp-privacy-approved</span>:<span style="color: #bbbbbb">    </span>[<span style="color: #19177C">pii_reader</span>]
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">grp-data-engineers</span>:<span style="color: #bbbbbb">      </span>[<span style="color: #19177C">engineer_dev</span>]<span style="color: #bbbbbb">          </span><span style="color: #3D7B7B; font-style: italic"># production write only via pipeline identity</span>
+<span style="color: #008000; font-weight: bold">workload_identities</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">github-actions:repo:org/pipelines:ref:refs/heads/main</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">pipeline_prod_writer</span>]
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Group claims not refreshed, so a user who changed teams keeps old access until the next login; local accounts created as a "temporary" workaround and never removed; service accounts with long-lived keys; the assistant authenticating with one service identity for every user.</p>
+<p><strong>Validation.</strong> Deprovision a test user in the IdP and verify access is removed in the catalog, engines, and BI within the agreed time. Inventory non-federated accounts and keys monthly.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> The assistant should pass the user's token (or a token exchanged on the user's behalf) to the engine so every query is authorised and audited under the real person.</p>
+<h2 id="role-based-access-control-rbac">Role-Based Access Control (RBAC)<a class="headerlink" href="#role-based-access-control-rbac" title="Permanent link">&para;</a></h2>
+<p>Role-based access control grants permissions to <strong>roles</strong> and assigns roles to users or groups. Users never receive permissions directly, which makes access reviewable: "who can read <code>fct_orders</code>?" becomes "which roles have <code>SELECT</code>, and who holds them?"</p>
+<p><strong>How it works.</strong> Roles bundle privileges on securables (catalogs, schemas, tables, views, functions). Roles can inherit from other roles. In Apache Polaris, for example, <em>principal roles</em> are assigned to identities and are granted <em>catalog roles</em> that hold privileges on namespaces and tables; engines that obtain tables through the catalog get only what the caller's roles permit. Attribute-based access control (ABAC) extends RBAC with conditions on tags or user attributes, which scales better when there are many tables.</p>
+<p><strong>Example (illustrative SQL grants, Trino/ANSI-style):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">create</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">role</span><span style="color: #bbbbbb"> </span>analyst_sales;
+<span style="color: #008000; font-weight: bold">create</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">role</span><span style="color: #bbbbbb"> </span>pii_reader;
+
+<span style="color: #008000; font-weight: bold">grant</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>analytics.fct_orders<span style="color: #bbbbbb">   </span><span style="color: #008000; font-weight: bold">to</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">role</span><span style="color: #bbbbbb"> </span>analyst_sales;
+<span style="color: #008000; font-weight: bold">grant</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>analytics.dim_customer<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">to</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">role</span><span style="color: #bbbbbb"> </span>analyst_sales;<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic">-- masked columns, see below</span>
+<span style="color: #008000; font-weight: bold">grant</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>analytics.dim_customer_pii<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">to</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">role</span><span style="color: #bbbbbb"> </span>pii_reader;
+
+<span style="color: #008000; font-weight: bold">grant</span><span style="color: #bbbbbb"> </span>analyst_sales<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">to</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">user</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;maria@example.com&quot;</span>;
+<span style="color: #3D7B7B; font-style: italic">-- Prefer granting to IdP groups where the engine supports it.</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Role explosion (one role per person); a broad <code>analyst</code> role that accumulates every grant; privileges granted on the schema so new tables are exposed automatically, including sensitive ones; roles defined differently in each engine.</p>
+<p><strong>Validation.</strong> Export grants regularly and diff them against the approved access matrix; run allowed and denied query tests per role; run periodic access reviews with owners.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Give the assistant no privileges of its own beyond metadata reads. Its effective access is the intersection of the user's roles and the assistant's allow-list of certified tables.</p>
+<h2 id="row-level-security">Row-Level Security<a class="headerlink" href="#row-level-security" title="Permanent link">&para;</a></h2>
+<p>Row-level security (RLS) filters which rows a user can see in a table, based on who they are. A regional manager querying <code>fct_orders</code> sees only their region's rows, with the same SQL as everyone else.</p>
+<p><strong>How it works.</strong> A policy (row filter) is attached to a table and evaluated by the engine at query time, usually by comparing a column with an attribute of the current user or a mapping table. Implementations differ: PostgreSQL has <code>CREATE POLICY</code>; Snowflake has row access policies; Databricks Unity Catalog has row filter functions; Trino relies on access-control plugins (for example Apache Ranger or Open Policy Agent); some catalogs are adding policy definitions that engines fetch.</p>
+<p><strong>Example (illustrative, PostgreSQL — runnable locally):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">create</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span>sales_orders<span style="color: #bbbbbb"> </span>(order_id<span style="color: #bbbbbb"> </span><span style="color: #008000">bigint</span>,<span style="color: #bbbbbb"> </span>region<span style="color: #bbbbbb"> </span><span style="color: #008000">text</span>,<span style="color: #bbbbbb"> </span>net_amount<span style="color: #bbbbbb"> </span><span style="color: #008000">numeric</span>);
+<span style="color: #008000; font-weight: bold">create</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span>user_regions<span style="color: #bbbbbb"> </span>(username<span style="color: #bbbbbb"> </span><span style="color: #008000">text</span>,<span style="color: #bbbbbb"> </span>region<span style="color: #bbbbbb"> </span><span style="color: #008000">text</span>);
+
+<span style="color: #008000; font-weight: bold">alter</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span>sales_orders<span style="color: #bbbbbb"> </span>enable<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">row</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">level</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">security</span>;
+
+<span style="color: #008000; font-weight: bold">create</span><span style="color: #bbbbbb"> </span>policy<span style="color: #bbbbbb"> </span>region_filter<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>sales_orders
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">for</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">using</span><span style="color: #bbbbbb"> </span>(region<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">in</span><span style="color: #bbbbbb"> </span>(<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>region<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>user_regions<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>username<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">current_user</span>));
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Test as two users: each must see only their regions; a user with no mapping sees zero rows.</span>
+<span style="color: #008000; font-weight: bold">set</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">role</span><span style="color: #bbbbbb"> </span>maria;<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">distinct</span><span style="color: #bbbbbb"> </span>region<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>sales_orders;<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic">-- expect: EU</span>
+<span style="color: #008000; font-weight: bold">set</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">role</span><span style="color: #bbbbbb"> </span>tuan;<span style="color: #bbbbbb">   </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">distinct</span><span style="color: #bbbbbb"> </span>region<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>sales_orders;<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic">-- expect: APAC</span>
+</code></pre></div>
+
+<p><strong>Where it is enforced, and how it is bypassed.</strong> RLS is only as strong as the path to the data. If a catalog vends storage credentials so an engine can read Parquet files directly, any engine or script holding those credentials can read every row; the filter exists only in engines that honour the policy. Mitigations: vend credentials only to trusted engines that enforce the policy, scope credentials to the minimum prefixes, deny direct bucket access to humans, or publish pre-filtered tables/views for engines that cannot enforce filters.</p>
+<p><strong>Failure modes.</strong> Testing as the table owner or a superuser, who bypass PostgreSQL RLS unless <code>force row level security</code> is set; mapping table gaps causing users to see nothing (or, with a wrongly written policy, everything); filters on views that users can bypass by querying the base table; aggregates or caches computed with a privileged identity and shared with everyone; performance degradation from complex policy subqueries.</p>
+<p><strong>Validation.</strong> Maintain a test matrix of users × expected row counts per region, including an unmapped user; run it in every engine that can read the table; try direct storage reads with the credentials a user can obtain.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Because the assistant runs as the user, RLS keeps a question like "total sales" automatically scoped. The answer should say it is scoped ("for regions you can access: EU") so a partial total is not mistaken for the company total.</p>
+<h2 id="column-level-security">Column-Level Security<a class="headerlink" href="#column-level-security" title="Permanent link">&para;</a></h2>
+<p>Column-level security (CLS) controls which columns a user can read. A support analyst can see <code>customer_id</code> and <code>country</code> but not <code>email</code> or <code>date_of_birth</code>.</p>
+<p><strong>How it works.</strong> Two styles exist. <em>Column grants</em> deny access to the column entirely, so <code>select *</code> fails or omits it. <em>Column policies</em> (dynamic masking) let the query run but return a masked value for users without permission, which avoids breaking queries and dashboards. Tag-based policies attach a masking rule to every column tagged, for example, <code>pii.email</code>, which keeps policy central as tables multiply.</p>
+<p><strong>Example (illustrative, PostgreSQL column privileges):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">revoke</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>dim_customer<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analyst_sales;
+<span style="color: #008000; font-weight: bold">grant</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>(customer_id,<span style="color: #bbbbbb"> </span>country,<span style="color: #bbbbbb"> </span>signup_date,<span style="color: #bbbbbb"> </span>segment)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>dim_customer<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">to</span><span style="color: #bbbbbb"> </span>analyst_sales;
+<span style="color: #3D7B7B; font-style: italic">-- select email from dim_customer;  -&gt; permission denied for analyst_sales</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> A view exposing the column without the policy; derived columns (such as <code>email_domain</code> or a hash of the email) that leak the protected value; exports and extracts created by a privileged job; the column protected in the warehouse but present in a BI extract or vector index.</p>
+<p><strong>Validation.</strong> For every column tagged sensitive, verify a policy or grant exists; run tests as a non-privileged role; scan derived tables and indexes for copies of protected values.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Exclude protected columns from the schema context the assistant sees unless the user is authorised. Otherwise the model may propose queries that fail, or worse, name sensitive fields in its explanation.</p>
+<h2 id="data-masking">Data Masking<a class="headerlink" href="#data-masking" title="Permanent link">&para;</a></h2>
+<p>Data masking replaces sensitive values with realistic but non-sensitive substitutes so people and systems can work with data without seeing the real values.</p>
+<p><strong>Static vs dynamic.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Static masking</th>
+<th>Dynamic masking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When applied</td>
+<td>Once, when producing a copy (for example a dev dataset)</td>
+<td>At query time, per user or role</td>
+</tr>
+<tr>
+<td>Stored data</td>
+<td>Masked copy; original elsewhere</td>
+<td>Original stored; masking in the engine</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Non-production environments, sharing extracts</td>
+<td>Production analytics with mixed audiences</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>Copy drifts; masking may be reversible if done poorly</td>
+<td>Bypass via unprotected engines or storage paths</td>
+</tr>
+</tbody>
+</table>
+<p>Common techniques: redaction (<code>****</code>), partial reveal (last four digits), format-preserving substitution, hashing (consistent but linkable), shuffling within a column, and date shifting. Masking is not <a href="privacy-and-pii-protection.html#data-anonymization">anonymization</a>: masked data can often still identify people when combined with other columns.</p>
+<p><strong>Example (illustrative, Snowflake-style dynamic masking policy):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">create</span><span style="color: #bbbbbb"> </span>masking<span style="color: #bbbbbb"> </span>policy<span style="color: #bbbbbb"> </span>email_mask<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>(val<span style="color: #bbbbbb"> </span>string)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">returns</span><span style="color: #bbbbbb"> </span>string<span style="color: #bbbbbb"> </span><span style="color: #666666">-&gt;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">case</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">when</span><span style="color: #bbbbbb"> </span>is_role_in_session(<span style="color: #BA2121">&#39;PII_READER&#39;</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">then</span><span style="color: #bbbbbb"> </span>val
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">else</span><span style="color: #bbbbbb"> </span>regexp_replace(val,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;^[^@]+&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;***&#39;</span>)<span style="color: #bbbbbb">     </span><span style="color: #3D7B7B; font-style: italic">-- ***@example.com</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">end</span>;
+
+<span style="color: #008000; font-weight: bold">alter</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span>analytics.dim_customer<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">modify</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">column</span><span style="color: #bbbbbb"> </span>email<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">set</span><span style="color: #bbbbbb"> </span>masking<span style="color: #bbbbbb"> </span>policy<span style="color: #bbbbbb"> </span>email_mask;
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Unsalted hashes of low-entropy values (phone numbers) that can be reversed by brute force; masking that breaks joins because two tables mask differently; masked dev copies refreshed from production without re-running the masking; logs and error messages containing unmasked values.</p>
+<p><strong>Validation.</strong> Query as unprivileged and privileged roles and compare; attempt to reverse a sample of hashes with a dictionary; scan non-production copies for real values with a PII detector.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Masked values should never be sent to an LLM as if they were real: if the assistant shows sample rows, use masked views and label them.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Write an access matrix for three IdP groups and four tables, then implement it as roles and grants.</li>
+<li>In PostgreSQL, implement the RLS example with two users and an unmapped user; capture the test results.</li>
+<li>Add a column policy or masking policy for <code>email</code> and <code>date_of_birth</code>; prove a non-privileged role gets masked or denied results.</li>
+<li>List every path to the underlying files (engines, notebooks, vended credentials, BI extracts) and mark where RLS and CLS are enforced.</li>
+<li>Configure the assistant to run queries with the user's identity and show the scope of each answer.</li>
+</ol>
+<h3 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Allowed and denied tests exist for every role and run automatically.</li>
+<li>No human identity can read lakehouse files directly in production, or the exception is documented with a compensating control.</li>
+<li>Deprovisioning a user in the IdP removes access everywhere within the agreed time.</li>
+<li>The assistant's queries appear in audit logs under the end user's identity, and scoped answers say so.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

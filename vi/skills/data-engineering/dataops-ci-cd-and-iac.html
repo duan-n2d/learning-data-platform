@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataOps, CI/CD và hạ tầng dưới dạng mã | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Áp dụng version control, kiểm thử tự động, continuous deployment, phân nhánh dữ liệu và Terraform cho pipeline và nền tảng dữ liệu." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/dataops-ci-cd-and-iac.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="dataops-cicd-va-ha-tang-duoi-dang-ma">DataOps, CI/CD và hạ tầng dưới dạng mã<a class="headerlink" href="#dataops-cicd-va-ha-tang-duoi-dang-ma" title="Permanent link">&para;</a></h1>
+<p>Nền tảng dữ liệu thay đổi liên tục: model mới, định nghĩa metric được sửa, nguồn mới, cluster lớn hơn. DataOps là kỷ luật giúp những thay đổi đó nhỏ, được review, được kiểm thử và có thể đảo ngược. Trang này trình bày thực hành, phần tự động hóa thực thi nó (CI/CD), cách áp dụng cùng ý tưởng cho chính dữ liệu (data as code), và cách quản lý hạ tầng theo cùng lối đó (IaC và Terraform).</p>
+<p>Giả định dùng trong ví dụ: một repository Git chứa dbt model, YAML của semantic layer, mã orchestrator, fixture đánh giá trợ lý và thư mục <code>infra/</code> chứa Terraform.</p>
+<h2 id="dataops">DataOps<a class="headerlink" href="#dataops" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> DataOps áp dụng thực hành DevOps và lean vào công việc dữ liệu: version control cho mọi thứ, kiểm thử tự động, tích hợp và triển khai liên tục, tách biệt môi trường, khả năng quan sát và vòng phản hồi ngắn giữa bên tạo và bên dùng dữ liệu. Mục tiêu là đưa thay đổi dữ liệu đáng tin cậy ra nhanh — tốc độ và chất lượng đi cùng nhau, không đánh đổi cái này lấy cái kia.</p>
+<p><strong>Cách hoạt động.</strong> Trên thực tế, quy trình DataOps trông như sau:</p>
+<ol>
+<li>Mọi thay đổi (SQL model, metric, DAG, quyền, hạ tầng) bắt đầu bằng một nhánh và một pull request.</li>
+<li>Kiểm tra tự động chạy trên pull request: lint, biên dịch, unit test, data test trên mẫu hoặc môi trường cô lập, và phân tích ảnh hưởng tới model và dashboard downstream.</li>
+<li>Người review từ nhóm sở hữu phê duyệt.</li>
+<li>Merge sẽ tự động triển khai lên production, với kiểm tra dữ liệu làm cổng chặn trước khi công bố.</li>
+<li>Production được quan sát (độ mới, khối lượng, schema, test thất bại, chi phí), và sự cố được chuyển thành test mới.</li>
+</ol>
+<p><strong>Ví dụ cụ thể (định nghĩa "hoàn thành" cho một thay đổi dữ liệu, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>[ ] Thay đổi model và metric nằm trong Git, được chủ domain review
+[ ] CI xanh: lint, biên dịch, unit test, data test trên model đổi + downstream
+[ ] Bộ đánh giá trợ lý giữ nguyên hoặc tốt hơn với các metric bị ảnh hưởng
+[ ] Có kế hoạch backfill nếu dữ liệu lịch sử thay đổi
+[ ] Cập nhật monitor và metadata chủ sở hữu
+[ ] Biết bước rollback (revert commit, khôi phục snapshot hoặc reset nhánh)
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Mua một công cụ rồi gọi đó là DataOps; test chỉ kiểm tra schema, không kiểm tra giá trị; hotfix thủ công trên production không bao giờ về Git; CI chậm đến mức mọi người đi đường vòng.</p>
+<p><strong>Kiểm định.</strong> Theo dõi lead time từ pull request tới production, tỷ lệ thay đổi gây lỗi, thời gian trung bình để khôi phục sau sự cố dữ liệu, và tỷ lệ sự cố được test bắt trước khi người dùng nhận ra.</p>
+<h3 id="dataops-so-voi-mlops">DataOps so với MLOps<a class="headerlink" href="#dataops-so-voi-mlops" title="Permanent link">&para;</a></h3>
+<p>DataOps và MLOps chia sẻ cùng nguyên tắc nền tảng — tự động hóa, cộng tác, chuẩn hóa và khả năng quan sát — áp dụng cho phạm vi khác nhau. DataOps áp dụng thực hành kiểu DevOps xuyên suốt vòng đời dữ liệu: ingestion, biến đổi, modeling, kiểm thử và serving. MLOps áp dụng cùng triết lý đó riêng cho vòng đời model machine learning: training, versioning, deployment và giám sát drift.</p>
+<p>Ranh giới giữa hai thứ không phải đường thẳng cứng. Pipeline training của một model — các truy vấn và phép biến đổi xây feature set — tự nó là mối quan tâm của DataOps: nó cần version control, test và CI như mọi pipeline khác. MLOps bắt đầu khi đã có một artifact model cần version, deploy và giám sát drift. Một nền tảng chỉ làm DataOps có thể xây feature đáng tin nhưng không trả lời được "phiên bản model nào đang phục vụ traffic, và độ chính xác có đang suy giảm"; một nền tảng chỉ làm MLOps thì không có gì đáng tin để train nếu pipeline dữ liệu upstream chưa theo kỷ luật DataOps.</p>
+<h2 id="cicd-for-data">CI/CD for Data<a class="headerlink" href="#cicd-for-data" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> CI/CD cho dữ liệu áp dụng tích hợp liên tục (tự động build và kiểm thử mọi thay đổi) và continuous delivery hoặc deployment (tự động phát hành thay đổi đã kiểm thử) cho pipeline, SQL model, định nghĩa semantic và mã nền tảng.</p>
+<p><strong>Cách hoạt động.</strong> CI cho dữ liệu khác CI cho ứng dụng vì tính đúng đắn phụ thuộc vào dữ liệu, không chỉ vào mã. Các kỹ thuật phổ biến:</p>
+<ul>
+<li><strong>Môi trường cô lập</strong>: build model thay đổi vào schema riêng cho mỗi pull request hoặc vào một nhánh của catalog.</li>
+<li><strong>Slim build</strong>: chỉ build model đã sửa và các model downstream của chúng, các tham chiếu upstream không đổi được trỏ (defer) sang artifact production.</li>
+<li><strong>Data test</strong>: tính duy nhất, not-null, giá trị chấp nhận, quan hệ, số dòng và đối soát.</li>
+<li><strong>Diff</strong>: so output của model đã đổi với production (số dòng, giá trị thay đổi, dịch chuyển phân phối).</li>
+<li><strong>Kiểm tra semantic và AI</strong>: kiểm định YAML metric và chạy bộ câu hỏi chuẩn (golden question) của trợ lý khi metric thay đổi.</li>
+</ul>
+<p><strong>Ví dụ cụ thể (workflow GitHub Actions minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>data-ci
+<span style="color: #008000; font-weight: bold">on</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">pull_request</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">paths</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;models/**&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;semantic/**&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;evals/**&quot;</span>]
+
+<span style="color: #008000; font-weight: bold">jobs</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">build-and-test</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">runs-on</span>:<span style="color: #bbbbbb"> </span>ubuntu-latest
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">env</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">DBT_TARGET</span>:<span style="color: #bbbbbb"> </span>ci
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">CI_SCHEMA</span>:<span style="color: #bbbbbb"> </span>pr_${{ github.event.pull_request.number }}
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">steps</span>:
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">uses</span>:<span style="color: #bbbbbb"> </span>actions/checkout@v4
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">uses</span>:<span style="color: #bbbbbb"> </span>actions/setup-python@v5
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">with</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> python-version</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;3.12&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>pip install -r requirements.lock
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Lint SQL
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>sqlfluff lint models/
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Fetch production manifest for state comparison
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>./scripts/download_prod_manifest.sh prod-artifacts/
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Build and test changed models plus downstream
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>dbt build --select state:modified+ --defer --state prod-artifacts/
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Validate semantic definitions
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>./scripts/validate_semantic_layer.sh<span style="color: #bbbbbb">      </span><span style="color: #3D7B7B; font-style: italic"># ví dụ kiểm định cấu hình MetricFlow</span>
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Assistant golden questions
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>python -m evals.run --suite text2sql_golden --fail-under 0.95
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Drop CI schema
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">if</span>:<span style="color: #bbbbbb"> </span>always()
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>./scripts/drop_schema.sh &quot;$CI_SCHEMA&quot;
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> CI dùng fixture quá nhỏ và bỏ sót vấn đề ở quy mô production; test đạt trên bảng rỗng; secret production lộ cho job pull request từ fork; schema CI còn sót lại gây tốn chi phí; test chập chờn khiến mọi người quen chạy lại cho đến khi xanh.</p>
+<p><strong>Kiểm định.</strong> Đưa vào một thay đổi lỗi đã biết (khóa trùng, cột bị đổi tên mà downstream đang dùng, công thức metric sai) và xác nhận CI chặn được; xem lại thời gian và chi phí CI hằng tháng; dùng credential đặc quyền tối thiểu cho CI.</p>
+<h2 id="continuous-deployment-cd">Continuous Deployment (CD)<a class="headerlink" href="#continuous-deployment-cd" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Continuous deployment phát hành lên production mọi thay đổi đã vượt qua pipeline tự động mà không có bước phê duyệt thủ công. Nó khác <strong>continuous delivery</strong>, nơi mọi thay đổi luôn ở trạng thái <em>có thể phát hành</em> nhưng một người quyết định khi nào phát hành.</p>
+<p><strong>Cách hoạt động.</strong> Với dữ liệu, triển khai không chỉ là sao chép mã: phiên bản model mới phải được build, có thể phải backfill, kiểm định rồi mới hiển thị. Các mẫu an toàn gồm:</p>
+<ul>
+<li><strong>Blue/green hoặc write-audit-publish</strong>: build vào schema hoặc nhánh staging, chạy kiểm tra, rồi hoán đổi hoặc merge một cách nguyên tử.</li>
+<li><strong>Model có phiên bản</strong>: công bố <code>fct_orders_v2</code> song song với <code>v1</code> và chuyển bên tiêu thụ trước khi bỏ <code>v1</code>.</li>
+<li><strong>Feature flag cho metric</strong>: phát hành định nghĩa metric mới ở trạng thái ẩn, so sánh, rồi mới mở ra.</li>
+</ul>
+<p><strong>Ví dụ cụ thể (job triển khai khi merge, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">on</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">push</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">branches</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">main</span>]
+<span style="color: #008000; font-weight: bold">jobs</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">deploy</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">runs-on</span>:<span style="color: #bbbbbb"> </span>ubuntu-latest
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">environment</span>:<span style="color: #bbbbbb"> </span>production<span style="color: #bbbbbb">        </span><span style="color: #3D7B7B; font-style: italic"># giữ secret prod; thêm required reviewer ở đây nếu muốn continuous *delivery*</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">steps</span>:
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">uses</span>:<span style="color: #bbbbbb"> </span>actions/checkout@v4
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>pip install -r requirements.lock
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>dbt build --target prod_staging --select state:modified+ --state prod-artifacts/
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>python scripts/audit_staging.py --max-row-change-pct 5
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>python scripts/publish.py --from prod_staging --to prod<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic"># hoán đổi nguyên tử</span>
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>python scripts/upload_manifest.py prod-artifacts/
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Tự động triển khai hoàn toàn những thay đổi viết lại lịch sử (định nghĩa doanh thu bị đổi âm thầm làm thay đổi số liệu năm ngoái); triển khai thành công trong khi backfill thất bại; không có đường rollback cho dữ liệu.</p>
+<p><strong>Kiểm định.</strong> Quyết định rõ loại thay đổi nào được triển khai liên tục (cột mới, test mới) và loại nào cần continuous delivery có cổng duyệt của con người (đổi định nghĩa metric, backfill, xóa dữ liệu). Diễn tập rollback.</p>
+<h2 id="data-as-code">Data as Code<a class="headerlink" href="#data-as-code" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Data as code áp dụng quy trình kiểu Git — nhánh, commit, tag, merge và revert — cho chính dữ liệu, không chỉ cho mã tạo ra nó. Với catalog hoặc table format có phiên bản, bạn có thể build trên một nhánh cô lập, kiểm định, rồi merge nguyên tử vào view production.</p>
+<p><strong>Cách hoạt động.</strong> Nhiều lớp cung cấp khả năng này:</p>
+<ul>
+<li><strong>Table format</strong>: Apache Iceberg hỗ trợ snapshot, nhánh và tag theo từng bảng; Delta Lake hỗ trợ time travel theo phiên bản.</li>
+<li><strong>Catalog có phiên bản</strong>: Project Nessie đánh phiên bản toàn bộ catalog các bảng Iceberg, nên một nhánh có thể chứa thay đổi phối hợp trên nhiều bảng và merge chúng cùng lúc.</li>
+<li><strong>Phiên bản trên object store</strong>: lakeFS cung cấp nhánh kiểu Git trên các file trong object storage.</li>
+</ul>
+<p>Mẫu phổ biến là <strong>write-audit-publish (WAP)</strong>: ghi vào nhánh, kiểm toán bằng data test, công bố bằng merge hoặc fast-forward.</p>
+<p><strong>Ví dụ cụ thể (minh họa, nhánh Iceberg với Spark SQL).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- 0. Một lần: bật write-audit-publish cho bảng</span>
+<span style="color: #008000; font-weight: bold">ALTER</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TABLE</span><span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">SET</span><span style="color: #bbbbbb"> </span>TBLPROPERTIES<span style="color: #bbbbbb"> </span>(<span style="color: #BA2121">&#39;write.wap.enabled&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;true&#39;</span>);
+
+<span style="color: #3D7B7B; font-style: italic">-- 1. Tạo nhánh kiểm toán cho lượt nạp hôm nay</span>
+<span style="color: #008000; font-weight: bold">ALTER</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TABLE</span><span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">CREATE</span><span style="color: #bbbbbb"> </span>BRANCH<span style="color: #bbbbbb"> </span>audit_20261117;
+
+<span style="color: #3D7B7B; font-style: italic">-- 2. Trỏ việc ghi vào nhánh (cấu hình session Spark), rồi chạy job như bình thường</span>
+<span style="color: #008000; font-weight: bold">SET</span><span style="color: #bbbbbb"> </span>spark.wap.branch<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>audit_20261117;
+<span style="color: #008000; font-weight: bold">INSERT</span><span style="color: #bbbbbb"> </span>OVERWRITE<span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>lake.staging.orders_20261117;
+
+<span style="color: #3D7B7B; font-style: italic">-- 3. Kiểm toán nhánh (đọc tường minh)</span>
+<span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>),<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #008000; font-weight: bold">distinct</span><span style="color: #bbbbbb"> </span>order_id)
+<span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">VERSION</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AS</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">OF</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;audit_20261117&#39;</span>;
+
+<span style="color: #3D7B7B; font-style: italic">-- 4. Công bố nguyên tử nếu kiểm tra đạt</span>
+<span style="color: #008000; font-weight: bold">CALL</span><span style="color: #bbbbbb"> </span>lake.<span style="color: #008000; font-weight: bold">system</span>.fast_forward(<span style="color: #BA2121">&#39;analytics.fct_orders&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;main&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;audit_20261117&#39;</span>);
+</code></pre></div>
+
+<p>Với thay đổi trải trên nhiều bảng (fact và dimension phải nhất quán với nhau), nhánh cấp catalog như của Nessie an toàn hơn nhánh theo từng bảng.</p>
+<p><strong>Kiểu lỗi.</strong> Nhánh để mở mãi và phân kỳ; bên đọc vô tình trỏ vào nhánh không phải main; chính sách lưu giữ hoặc hết hạn snapshot xóa mất phiên bản bạn định rollback về; cho rằng phân nhánh làm bản sao miễn phí với mọi engine (mức hỗ trợ khác nhau).</p>
+<p><strong>Kiểm định.</strong> Thử rollback (đặt lại <code>main</code> về snapshot trước) trên một bảng không phải production; giám sát số lượng và tuổi của nhánh; xác nhận mọi bên tiêu thụ, kể cả công cụ BI và trợ lý, đọc tường minh <code>main</code> hoặc một tag được ghim.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Dữ liệu có phiên bản cho phép ghim các lượt đánh giá vào một tag (ví dụ <code>eval_2026_11</code>) để thay đổi độ chính xác của trợ lý có thể quy về model, prompt hay dữ liệu. Nó cũng cho phép câu trả lời mang provenance như "tính từ snapshot 8812 của <code>fct_orders</code>".</p>
+<h2 id="infrastructure-as-code-iac">Infrastructure as Code (IaC)<a class="headerlink" href="#infrastructure-as-code-iac" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Infrastructure as code (hạ tầng dưới dạng mã) định nghĩa máy chủ, mạng, lưu trữ, cơ sở dữ liệu, quyền và dịch vụ managed trong các file có version control và áp dụng chúng bằng công cụ, thay vì bấm trên console.</p>
+<p><strong>Cách hoạt động.</strong> Công cụ có loại <strong>declarative</strong> (bạn mô tả trạng thái cuối mong muốn, công cụ tự tính thay đổi — Terraform/OpenTofu, AWS CloudFormation, Pulumi trong nhiều cách dùng) hoặc <strong>imperative</strong> (script thực hiện các bước theo thứ tự). Công cụ declarative so sánh trạng thái mong muốn, trạng thái đã ghi nhận và trạng thái thực, rồi lập kế hoạch cho phần chênh lệch. Lợi ích là môi trường tái lập được, code review cho thay đổi hạ tầng và vết kiểm toán.</p>
+<p><strong>Kiểu lỗi.</strong> <strong>Drift</strong>: ai đó sửa tài nguyên thủ công và mã không còn phản ánh thực tế; secret bị commit vào repository; một cấu hình khổng lồ nơi mọi thay đổi đều có thể ảnh hưởng tất cả; production và development được định nghĩa bằng copy-paste thay vì module dùng chung.</p>
+<p><strong>Kiểm định.</strong> Chạy <code>plan</code> trong CI cho mọi pull request và review nó; phát hiện drift theo lịch; quét cấu hình bằng công cụ chính sách (ví dụ kiểm tra bucket không công khai và đã bật mã hóa).</p>
+<h2 id="terraform">Terraform<a class="headerlink" href="#terraform" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Terraform, do HashiCorp tạo ra (nay thuộc IBM), là công cụ IaC declarative dùng HashiCorp Configuration Language (HCL). Sau khi đổi giấy phép năm 2023, bản fork cộng đồng <strong>OpenTofu</strong> trở thành lựa chọn mã nguồn mở với cú pháp phần lớn tương thích.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li><strong>Provider</strong> là plugin làm việc với API (AWS, Google Cloud, Azure, Snowflake, Databricks, Kubernetes và nhiều nữa).</li>
+<li><strong>Resource</strong> khai báo đối tượng cần quản lý; <strong>data source</strong> đọc đối tượng có sẵn; <strong>module</strong> đóng gói nhóm tái sử dụng.</li>
+<li><strong>State</strong> ghi nhận đối tượng thật nào tương ứng với resource nào. Hãy lưu nó ở remote backend có khóa, không bao giờ chỉ trên laptop.</li>
+<li><code>terraform plan</code> hiển thị thay đổi đề xuất; <code>terraform apply</code> thực thi chúng.</li>
+</ul>
+<p><strong>Ví dụ cụ thể (minh họa, lưu trữ và catalog lakehouse trên AWS).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000">terraform</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000">required_providers</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000">aws</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #687822">source</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;hashicorp/aws&quot;, version = &quot;~&gt; 5.0&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span>}
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">backend</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;s3&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #687822">bucket</span><span style="color: #bbbbbb">       </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;acme-tf-state&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #687822">key</span><span style="color: #bbbbbb">          </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;lakehouse/prod.tfstate&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #687822">region</span><span style="color: #bbbbbb">       </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;eu-west-1&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #687822">use_lockfile</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span><span style="color: #3D7B7B; font-style: italic">      # khóa state gốc trên S3 ở các phiên bản gần đây</span>
+<span style="color: #bbbbbb">  </span>}
+}
+
+<span style="color: #008000; font-weight: bold">resource</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">&quot;aws_s3_bucket&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;lake&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #687822">bucket</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;acme-lake-prod&quot;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000">tags</span><span style="color: #bbbbbb">   </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #687822">owner</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;data-platform&quot;, env = &quot;prod&quot;</span><span style="color: #bbbbbb"> </span>}
+}
+
+<span style="color: #008000; font-weight: bold">resource</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">&quot;aws_s3_bucket_versioning&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;lake&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #687822">bucket</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">aws_s3_bucket.lake.id</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000">versioning_configuration</span><span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #687822">status</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Enabled&quot;</span><span style="color: #bbbbbb"> </span>}
+}
+
+<span style="color: #008000; font-weight: bold">resource</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">&quot;aws_s3_bucket_public_access_block&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;lake&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #687822">bucket</span><span style="color: #bbbbbb">                  </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">aws_s3_bucket.lake.id</span>
+<span style="color: #bbbbbb">  </span><span style="color: #687822">block_public_acls</span><span style="color: #bbbbbb">       </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span>
+<span style="color: #bbbbbb">  </span><span style="color: #687822">block_public_policy</span><span style="color: #bbbbbb">     </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span>
+<span style="color: #bbbbbb">  </span><span style="color: #687822">ignore_public_acls</span><span style="color: #bbbbbb">      </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span>
+<span style="color: #bbbbbb">  </span><span style="color: #687822">restrict_public_buckets</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span>
+}
+
+<span style="color: #008000; font-weight: bold">resource</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">&quot;aws_glue_catalog_database&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;analytics&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #687822">name</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;analytics&quot;</span>
+}
+</code></pre></div>
+
+<p>Một job CI chạy <code>terraform fmt -check</code>, <code>terraform validate</code> và <code>terraform plan</code>, đăng plan lên pull request, và chỉ khi merge được duyệt mới chạy <code>apply</code> với credential production.</p>
+<p><strong>Kiểu lỗi.</strong> Plan hiển thị "hủy và tạo lại" một bucket lưu trữ hoặc cơ sở dữ liệu vì tên bị đổi (dùng <code>lifecycle { prevent_destroy = true }</code> cho kho dữ liệu quan trọng); nhiều lượt apply đồng thời làm hỏng state khi không có khóa; nâng phiên bản provider làm đổi hành vi; secret lọt vào file state (state phải được mã hóa và kiểm soát truy cập).</p>
+<p><strong>Kiểm định.</strong> Đọc mọi plan để tìm hành động <code>destroy</code> trước khi duyệt; ghim phiên bản provider; thử module trong tài khoản sandbox; chạy phát hiện drift theo lịch với <code>terraform plan -detailed-exitcode</code>.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Ranh giới truy cập của trợ lý chính là hạ tầng: role cơ sở dữ liệu chỉ đọc, quy tắc mạng, nơi lưu secret và thời hạn giữ log. Hãy định nghĩa chúng bằng Terraform để người review thấy chính xác trợ lý được chạm vào những gì, và để một lần vô tình cấp quyền ghi hiện ra như một diff cần review.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Đặt dbt project của Dự án 1, YAML semantic và một thư mục Terraform vào cùng một repository.</li>
+<li>Thêm workflow GitHub Actions để lint, build model đã đổi vào schema riêng cho từng PR, chạy test và chạy năm câu hỏi chuẩn của trợ lý.</li>
+<li>Mở ba pull request có lỗi cố ý (khóa trùng, tham chiếu downstream bị hỏng, bộ lọc metric sai) và xác nhận mỗi cái bị chặn.</li>
+<li>Hiện thực write-audit-publish bằng nhánh Iceberg, Nessie, lakeFS hoặc hoán đổi schema staging, và diễn tập một lần rollback.</li>
+<li>Quản lý một bucket lưu trữ và một role cơ sở dữ liệu chỉ đọc bằng Terraform; sửa thủ công một thứ và phát hiện drift.</li>
+</ol>
+<p><strong>Tiêu chí hoàn thành.</strong></p>
+<ul>
+<li>Link CI cho một pull request xanh và ba pull request cố ý đỏ.</li>
+<li>Chính sách bằng văn bản liệt kê loại thay đổi nào triển khai liên tục và loại nào cần cổng duyệt của con người.</li>
+<li>Bằng chứng một lần kiểm toán thất bại thành công (dữ liệu lỗi không bao giờ tới <code>main</code>) và một lần rollback thành công.</li>
+<li>Output Terraform plan cho quyền truy cập chỉ đọc của trợ lý, được review trong pull request, cùng kết quả phát hiện drift.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

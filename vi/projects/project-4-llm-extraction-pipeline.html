@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dự án 4 - Pipeline trích xuất LLM | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Trích xuất bản ghi có cấu trúc từ nguồn phi cấu trúc cùng bước kiểm định." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link active" style="" href="../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../projects/project-4-llm-extraction-pipeline.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="du-an-4-pipeline-trich-xuat-llm">Dự án 4 - Pipeline trích xuất LLM<a class="headerlink" href="#du-an-4-pipeline-trich-xuat-llm" title="Permanent link">&para;</a></h1>
+<h2 id="muc-tieu">Mục tiêu<a class="headerlink" href="#muc-tieu" title="Permanent link">&para;</a></h2>
+<p>Trích xuất một tập bản ghi nghiệp vụ xác định từ PDF, email, file văn bản hoặc ghi chú bán cấu trúc đại diện. Giữ đủ bằng chứng để người duyệt xác minh từng trường có tác động cao.</p>
+<h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>Nguồn phi cấu trúc
+-&gt; kiểm tra loại file và trích xuất văn bản
+-&gt; chuẩn hóa tất định, theo dõi trang/nguồn
+-&gt; model trích xuất theo schema
+-&gt; kiểm định cú pháp, nghiệp vụ và liên trường
+-&gt; duyệt / cách ly / chấp nhận
+-&gt; bản ghi kho dữ liệu có phiên bản
+</code></pre></div>
+
+<h2 id="hop-ong-au-ra">Hợp đồng đầu ra<a class="headerlink" href="#hop-ong-au-ra" title="Permanent link">&para;</a></h2>
+<p>Định nghĩa bản ghi trước khi viết prompt. Với từng trường, nêu kiểu, bắt buộc hay không, giá trị hợp lệ, quy tắc chuẩn hóa và xử lý khi nguồn không có thông tin. Biểu diễn thiếu dữ liệu bằng null hoặc trạng thái rõ ràng; không khuyến khích model đoán nội dung có vẻ hợp lý.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;record_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;mã nguồn hoặc ID ổn định được tạo&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;document_type&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;invoice&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;invoice_date&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-03-14&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;currency&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;USD&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;total_amount&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1250.00</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;supplier_name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Example Supplier&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;evidence&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;total_amount&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;page&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">2</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;quote&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Total due: $1,250.00&quot;</span>}
+<span style="color: #bbbbbb">  </span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;review_status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;needs_review&quot;</span>
+}
+</code></pre></div>
+
+<p>Đây là hợp đồng minh họa, không phải schema hóa đơn áp dụng chung. Gắn bằng chứng với offset, trang hoặc span văn bản ổn định để kiểm toán được chỉnh sửa.</p>
+<h2 id="o-tin-cay-va-quy-trinh-duyet">Độ tin cậy và quy trình duyệt<a class="headerlink" href="#o-tin-cay-va-quy-trinh-duyet" title="Permanent link">&para;</a></h2>
+<p>Làm xử lý idempotent bằng ID nguồn ổn định và content hash. Lưu phiên bản nguồn, parser, prompt, model, thời gian xử lý, lỗi kiểm định và quyết định người duyệt. Retry lỗi nhà cung cấp tạm thời với backoff có giới hạn; không retry vô hạn lỗi đầu vào hoặc schema cố định.</p>
+<p>Chuyển bản ghi dựa trên cả độ không chắc chắn lẫn mức tác động. Tên nhà cung cấp ít tin cậy có thể cần duyệt; khoản thanh toán giá trị cao cần duyệt ngay cả khi model tự tin. Hiệu chỉnh độ tin cậy bằng tập dữ liệu có nhãn, không coi điểm model tự báo là sự thật. Cách ly tài liệu sai định dạng hoặc ngoài hỗ trợ kèm lý do và đường replay.</p>
+<p>Đo precision/recall theo trường, độ chính xác tuyệt đối hoặc theo dung sai cho số, tỷ lệ schema lỗi, tỷ lệ cần duyệt, tỷ lệ chỉnh sửa, độ trễ và chi phí mỗi bản ghi được chấp nhận. Chia tập đánh giá theo nguồn hoặc thời gian để giảm rò rỉ từ tài liệu gần trùng lặp.</p>
+<h2 id="san-pham-ban-giao">Sản phẩm bàn giao<a class="headerlink" href="#san-pham-ban-giao" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Schema trích xuất</li>
+<li>Job parser</li>
+<li>Tầng kiểm định</li>
+<li>Hàng đợi lỗi</li>
+<li>Báo cáo duyệt</li>
+<li>ID nguồn ổn định và content hash để xử lý idempotent</li>
+<li>Bằng chứng theo trường và provenance xử lý</li>
+<li>Hàng đợi cách ly với retry có giới hạn và khả năng replay</li>
+<li>Tập đánh giá có nhãn cùng metric chất lượng theo trường</li>
+</ul>
+<h2 id="tieu-chi-nghiem-thu">Tiêu chí nghiệm thu<a class="headerlink" href="#tieu-chi-nghiem-thu" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Mọi đầu ra được kiểm định theo schema có phiên bản trước khi vào kho dữ liệu.</li>
+<li>Giá trị thiếu vẫn được biểu diễn là thiếu, không bị bịa.</li>
+<li>Người duyệt truy ngược được trường quan trọng về bằng chứng nguồn.</li>
+<li>Xử lý lại cùng phiên bản nguồn không sinh bản ghi trùng.</li>
+<li>Bản ghi tin cậy thấp hoặc tác động cao được chuyển duyệt theo quy tắc đã tài liệu hóa.</li>
+<li>Có thể tạm dừng hoặc rollback mà không mất tài liệu nguồn và lịch sử duyệt.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

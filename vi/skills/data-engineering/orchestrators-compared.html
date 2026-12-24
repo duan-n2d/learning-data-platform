@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>So sánh cron và các orchestrator | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Biết khi nào cron là đủ, và so sánh Airflow, Dagster, Prefect, Mage trong việc lập lịch pipeline lakehouse và warehouse." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/orchestrators-compared.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="so-sanh-cron-va-cac-orchestrator">So sánh cron và các orchestrator<a class="headerlink" href="#so-sanh-cron-va-cac-orchestrator" title="Permanent link">&para;</a></h1>
+<p><a href="orchestration.html">Điều phối pipeline</a> trình bày nguyên tắc: phụ thuộc, idempotency, retry, backfill. Trang này nói về công cụ. Nó bắt đầu với bộ lập lịch đơn giản nhất, giải thích chính xác nó thiếu gì, rồi so sánh bốn orchestrator trên cùng một pipeline nhỏ:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>extract_orders(day) -&gt; validate_orders(day) -&gt; build_marts(day) -&gt; refresh_semantic_cache
+</code></pre></div>
+
+<p>Mỗi bước xử lý một ngày nghiệp vụ UTC và ghi theo kiểu idempotent (ghi đè partition), nên có thể retry hoặc backfill an toàn.</p>
+<h2 id="cron">Cron<a class="headerlink" href="#cron" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Cron là daemon Unix chạy lệnh theo lịch thời gian. Mỗi dòng trong crontab có năm trường thời gian, theo sau là lệnh:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>┌ phút (0-59)
+│ ┌ giờ (0-23)
+│ │ ┌ ngày trong tháng (1-31)
+│ │ │ ┌ tháng (1-12)
+│ │ │ │ ┌ thứ trong tuần (0-6, Chủ nhật = 0)
+│ │ │ │ │
+15 2 * * *  command
+</code></pre></div>
+
+<p>Cú pháp năm trường này được dùng lại ở nhiều hệ thống — Kubernetes CronJob, <code>schedule</code> của GitHub Actions, bộ lập lịch trên cloud và mọi orchestrator trong trang này — nên rất đáng học cho chính xác.</p>
+<p><strong>Cách hoạt động.</strong> Daemon cron thức dậy mỗi phút, kiểm tra mục nào khớp thời điểm hiện tại và khởi chạy lệnh tương ứng. Chỉ vậy thôi. Nó không biết lượt trước đã xong, thành công hay vẫn đang chạy; nó không retry; nó không biết <code>build_marts</code> phụ thuộc vào <code>extract_orders</code>.</p>
+<p><strong>Ví dụ cụ thể (crontab minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Chạy theo UTC bất kể múi giờ cục bộ của máy chủ (cronie và một số bản khác hỗ trợ;</span>
+<span style="color: #3D7B7B; font-style: italic"># nếu không, hãy đặt múi giờ hệ thống hoặc tính ngày bên trong script)</span>
+<span style="color: #19177C">CRON_TZ</span><span style="color: #666666">=</span>UTC
+<span style="color: #3D7B7B; font-style: italic"># 02:15 UTC hằng ngày; flock ngăn các lượt chạy chồng nhau; output ghi vào log theo ngày</span>
+<span style="color: #666666">15</span><span style="color: #bbbbbb"> </span><span style="color: #666666">2</span><span style="color: #bbbbbb"> </span>*<span style="color: #bbbbbb"> </span>*<span style="color: #bbbbbb"> </span>*<span style="color: #bbbbbb"> </span>flock<span style="color: #bbbbbb"> </span>-n<span style="color: #bbbbbb"> </span>/tmp/orders.lock<span style="color: #bbbbbb"> </span>/opt/pipelines/run_orders.sh<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;</span><span style="color: #008000; font-weight: bold">$(</span>date<span style="color: #bbbbbb"> </span>-u<span style="color: #bbbbbb"> </span>-d<span style="color: #bbbbbb"> </span>yesterday<span style="color: #bbbbbb"> </span>+<span style="color: #AA5D1F; font-weight: bold">\%</span>F<span style="color: #008000; font-weight: bold">)</span><span style="color: #BA2121">&quot;</span><span style="color: #bbbbbb"> </span>&gt;&gt;<span style="color: #bbbbbb"> </span>/var/log/orders/<span style="color: #008000; font-weight: bold">$(</span>date<span style="color: #bbbbbb"> </span>-u<span style="color: #bbbbbb"> </span>+<span style="color: #AA5D1F; font-weight: bold">\%</span>F<span style="color: #008000; font-weight: bold">)</span>.log<span style="color: #bbbbbb"> </span><span style="color: #666666">2</span>&gt;&amp;<span style="color: #666666">1</span>
+</code></pre></div>
+
+<p>Lưu ý ký tự <code>%</code> đã được escape: trong crontab, <code>%</code> không escape sẽ bị đổi thành ký tự xuống dòng.</p>
+<p><strong>Kiểu lỗi.</strong></p>
+<ul>
+<li><em>Chồng lượt</em>: một lượt chậm vẫn đang chạy khi lượt kế tiếp bắt đầu; không có khóa thì cả hai cùng ghi một partition.</li>
+<li><em>Lỗi âm thầm</em>: exit code khác 0 nằm trong log không ai đọc, hoặc trong mail cục bộ.</li>
+<li><em>Bỏ lỡ lượt chạy</em>: nếu máy tắt lúc 02:15, lượt đó đơn giản là không xảy ra (không chạy bù).</li>
+<li><em>Múi giờ và DST</em>: lịch theo giờ địa phương chạy hai lần hoặc không chạy quanh thời điểm đổi giờ mùa hè.</li>
+<li><em>Ngày trong tháng và thứ trong tuần</em>: khi cả hai đều bị giới hạn, đa số bản cron chạy khi <em>một trong hai</em> khớp, điều khiến nhiều người bất ngờ.</li>
+<li><em>Phụ thuộc ẩn</em>: nối job theo giờ ("extract lúc 2:00, transform lúc 3:00") sẽ hỏng ngay lần đầu extract mất 61 phút.</li>
+</ul>
+<p><strong>Kiểm định.</strong> Kiểm tra biểu thức bằng công cụ in ra các thời điểm chạy kế tiếp; cho script trả exit code khác 0 khi lỗi và gửi tới cảnh báo; ghi heartbeat (ngày thành công gần nhất) để một bộ giám sát kiểm tra độ mới.</p>
+<p><strong>Khi nào cron là đủ, khi nào orchestrator thắng.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cron là ổn</th>
+<th>Dùng orchestrator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một job độc lập (ví dụ vacuum hoặc compaction hằng đêm)</td>
+<td>Nhiều bước có phụ thuộc</td>
+</tr>
+<tr>
+<td>Thỉnh thoảng lỡ một lượt là chấp nhận được</td>
+<td>Lượt bị lỡ phải được phát hiện và chạy bù</td>
+</tr>
+<tr>
+<td>Log trên một máy là đủ</td>
+<td>Nhiều người cần lịch sử chạy, lineage và giao diện</td>
+</tr>
+<tr>
+<td>Không có backfill</td>
+<td>Backfill theo khoảng ngày với concurrency được kiểm soát</td>
+</tr>
+<tr>
+<td>Không cần phản ứng khi dữ liệu đến</td>
+<td>Kích hoạt theo sự kiện hoặc theo dữ liệu</td>
+</tr>
+</tbody>
+</table>
+<p>Lộ trình thực dụng: bắt đầu với cron cộng các chốt chặn ở trên cho một job, và chuyển sang orchestrator khi thêm bước phụ thuộc thứ hai.</p>
+<h2 id="buc-tranh-cac-orchestrator">Bức tranh các orchestrator<a class="headerlink" href="#buc-tranh-cac-orchestrator" title="Permanent link">&para;</a></h2>
+<p><strong>Airflow</strong> (Apache) là orchestrator được triển khai rộng rãi nhất. Bạn định nghĩa DAG gồm các task bằng Python; scheduler kích hoạt lượt chạy theo data interval; executor chạy task trên worker, Celery hoặc pod Kubernetes. Nó có hệ sinh thái provider package rất lớn. Airflow 3 (phát hành 2025) làm lại nhiều phần, gồm đánh phiên bản DAG và đổi tên "dataset" thành "asset" cho lập lịch theo dữ liệu — hãy xác nhận nền tảng của bạn chạy phiên bản chính nào trước khi chép ví dụ.</p>
+<p><strong>Chọn operator cho Airflow.</strong> Cùng một task Airflow có thể chạy logic nghiệp vụ qua các operator khác nhau, và lựa chọn thực chất là mã chạy ở đâu và bị ràng buộc với gì:</p>
+<ul>
+<li><strong>PythonOperator</strong> chạy logic nghiệp vụ ngay trong tiến trình worker Airflow. Đơn giản nhất để viết và debug, nhưng ràng buộc chặt mã của bạn với chính môi trường Python và dependency đã cài trên worker Airflow, nên xung đột phiên bản thư viện giữa hai task trở thành vấn đề triển khai Airflow. <em>Khuyến nghị:</em> đội nhỏ dùng một stack Python duy nhất, được kiểm soát tốt.</li>
+<li><strong>DockerOperator</strong> chạy task trong container riêng, tách dependency của task khỏi môi trường worker. Cần Docker khả dụng cho (hoặc truy cập được từ) worker, và thêm bước build image/registry vào vòng lặp phát triển. <em>Khuyến nghị:</em> đội cần cách ly dependency nhưng đã quản lý image container sẵn và chưa cần đến Kubernetes đầy đủ.</li>
+<li><strong>KubernetesPodOperator</strong> chạy task như một pod Kubernetes riêng với image, resource request và vòng đời riêng. Cho cách ly mạnh nhất và cho phép đội đóng góp task bằng bất kỳ ngôn ngữ hay image nào, không chỉ Python, đổi lại là độ phức tạp hạ tầng tăng thêm và độ trễ khởi động pod ở mỗi lần chạy task. <em>Khuyến nghị:</em> đội đa ngôn ngữ, hoặc bất kỳ đội nào gặp xung đột dependency nặng giữa các task mà một mình DockerOperator không giải quyết gọn gàng.</li>
+</ul>
+<p><strong>Dagster</strong> hướng asset: bạn khai báo các dataset (asset) mà mã tạo ra, phụ thuộc, partition và check của chúng. Lịch sử chạy được tổ chức quanh asset, nên độ mới và lineage hiển thị sẵn.</p>
+<p><strong>Dagster và công cụ cho AI agent.</strong> Dagster đã đầu tư để đồ thị asset của nó dễ đọc với AI agent và dễ bảo trì ở mức ít code hơn. Nó cung cấp một MCP server phơi bày đồ thị asset, catalog và trạng thái run/check để một AI agent có thể trả lời "bảng này được nuôi bởi gì" hay "vì sao asset này lỗi" mà không cần con người lần theo mã thủ công. Nó cũng hỗ trợ <strong>Dagster Components</strong>: định nghĩa asset viết bằng YAML thay vì Python, nhằm để một agent (hoặc người đóng góp không rành Python) có thể khai báo asset mới mà không cần viết đầy đủ definition bằng tay. Xem cả hai là công cụ hỗ trợ năng suất, không thay thế việc review những gì được triển khai: một component hay asset do agent viết vẫn cần cùng mức chủ sở hữu, check và review thay đổi như mã viết tay.</p>
+<p><strong>Các lựa chọn triển khai Dagster.</strong> Dagster chạy production có thể theo nhiều cách, mỗi cách đánh đổi quyền kiểm soát với công sức vận hành khác nhau:</p>
+<ul>
+<li><strong>Tự vận hành trên Kubernetes qua Helm</strong> — toàn quyền kiểm soát hạ tầng, phiên bản và ranh giới mạng, đổi lại phải tự vận hành và nâng cấp cluster.</li>
+<li><strong>Docker Compose</strong> — lựa chọn tự vận hành nhẹ hơn cho quy mô nhỏ hoặc một máy chủ duy nhất; đơn giản hơn Kubernetes nhưng ít đảm bảo về scale và cách ly hơn.</li>
+<li><strong>AWS ECS</strong> — tự vận hành trên nền container orchestration managed; ít gánh nặng vận hành Kubernetes hơn, nhưng vẫn là tài khoản AWS và chi phí bạn phải quản lý.</li>
+<li><strong>Dagster+ (managed)</strong> — dịch vụ hosted của chính Dagster; dựng nhanh nhất và ít gánh nặng vận hành nhất, nhưng ít kiểm soát vị trí hạ tầng, thời điểm nâng cấp và ranh giới mạng hơn so với tự vận hành.</li>
+</ul>
+<p>Cả hai được trình bày ở mức khái niệm trong <a href="orchestration.html">Điều phối pipeline</a>. Hai công cụ dưới đây là lựa chọn mới hơn với trải nghiệm sử dụng khác.</p>
+<h2 id="prefect">Prefect<a class="headerlink" href="#prefect" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Prefect là orchestrator workflow Python mã nguồn mở (có dịch vụ cloud thương mại). Mục tiêu thiết kế là làm cho hàm Python thông thường có thể quan sát, retry và lập lịch với ít thủ tục nhất.</p>
+<p><strong>Cách hoạt động.</strong> Bạn gắn decorator <code>@flow</code> và <code>@task</code> cho hàm. Flow có thể gọi task và flow khác bằng luồng điều khiển Python bình thường — vòng lặp, điều kiện, fan-out động — thay vì khai báo trước một đồ thị tĩnh. Retry, timeout, cache và lưu kết quả được cấu hình trên decorator. Một <strong>deployment</strong> gắn lịch (cron, khoảng thời gian) hoặc trigger theo sự kiện cho flow; <strong>work pool</strong> và <strong>worker</strong> quyết định lượt chạy thực thi ở đâu (tiến trình cục bộ, Docker, Kubernetes, container serverless). Prefect cũng có hệ thống sự kiện và automation (ví dụ "nếu flow này lỗi hai lần, thông báo và tạm dừng").</p>
+<p><strong>Ví dụ cụ thể (minh họa, kiểu Prefect 3).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">datetime</span> <span style="color: #008000; font-weight: bold">import</span> date, timedelta
+<span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">prefect</span> <span style="color: #008000; font-weight: bold">import</span> flow, task, get_run_logger
+
+<span style="color: #AA22FF">@task</span>(retries<span style="color: #666666">=3</span>, retry_delay_seconds<span style="color: #666666">=</span>[<span style="color: #666666">10</span>, <span style="color: #666666">60</span>, <span style="color: #666666">300</span>], timeout_seconds<span style="color: #666666">=900</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">extract_orders</span>(day: date) <span style="color: #666666">-&gt;</span> <span style="color: #008000">str</span>:
+    <span style="color: #3D7B7B; font-style: italic"># ghi s3://lake/raw/orders/dt=&lt;day&gt;/ theo kiểu ghi đè</span>
+    <span style="color: #008000; font-weight: bold">return</span> <span style="color: #BA2121">f&quot;s3://lake/raw/orders/dt=</span><span style="color: #A45A77; font-weight: bold">{</span>day<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">&quot;</span>
+
+<span style="color: #AA22FF">@task</span>
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">validate_orders</span>(path: <span style="color: #008000">str</span>) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    <span style="color: #666666">...</span>  <span style="color: #3D7B7B; font-style: italic"># raise ValueError khi vi phạm hợp đồng: lỗi tất định nên không retry</span>
+
+<span style="color: #AA22FF">@task</span>(retries<span style="color: #666666">=1</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">build_marts</span>(day: date) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    <span style="color: #666666">...</span>  <span style="color: #3D7B7B; font-style: italic"># ví dụ dbt build --select marts --vars &#39;{day: ...}&#39;</span>
+
+<span style="color: #AA22FF">@flow</span>(log_prints<span style="color: #666666">=</span><span style="color: #008000; font-weight: bold">True</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">daily_orders</span>(day: date <span style="color: #666666">|</span> <span style="color: #008000; font-weight: bold">None</span> <span style="color: #666666">=</span> <span style="color: #008000; font-weight: bold">None</span>) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    day <span style="color: #666666">=</span> day <span style="color: #AA22FF; font-weight: bold">or</span> date<span style="color: #666666">.</span>today() <span style="color: #666666">-</span> timedelta(days<span style="color: #666666">=1</span>)
+    path <span style="color: #666666">=</span> extract_orders(day)
+    validate_orders(path)
+    build_marts(day)
+    get_run_logger()<span style="color: #666666">.</span>info(<span style="color: #BA2121">&quot;published </span><span style="color: #A45A77; font-weight: bold">%s</span><span style="color: #BA2121">&quot;</span>, day)
+
+<span style="color: #008000; font-weight: bold">if</span> <span style="color: #19177C">__name__</span> <span style="color: #666666">==</span> <span style="color: #BA2121">&quot;__main__&quot;</span>:
+    daily_orders<span style="color: #666666">.</span>serve(name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;daily-orders&quot;</span>, cron<span style="color: #666666">=</span><span style="color: #BA2121">&quot;15 2 * * *&quot;</span>)  <span style="color: #3D7B7B; font-style: italic"># mặc định lập lịch theo UTC</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Logic Python động khiến đồ thị khó suy luận; dựa vào kết quả trong bộ nhớ vốn mất khi worker khởi động lại (hãy lưu kết quả hoặc truyền tham chiếu tới lưu trữ bền vững); retry lỗi kiểm định vốn không bao giờ thành công; deployment trôi lệch khỏi mã trong Git.</p>
+<p><strong>Kiểm định.</strong> Unit test các hàm task như Python thuần; chạy flow cục bộ với một ngày fixture; kiểm tra rằng lỗi cưỡng bức trong <code>validate_orders</code> dừng flow mà không retry; giữ định nghĩa deployment (ví dụ <code>prefect.yaml</code>) trong version control.</p>
+<h2 id="mage">Mage<a class="headerlink" href="#mage" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Mage là công cụ pipeline dữ liệu mã nguồn mở (có bản Pro thương mại) kết hợp trình soạn thảo kiểu notebook trên trình duyệt với bộ lập lịch. Pipeline được dựng từ các <strong>block</strong> — data loader, transformer, data exporter, sensor và block SQL hoặc dbt — chạy tuần tự và truyền data frame cho nhau.</p>
+<p><strong>Cách hoạt động.</strong> Mỗi block là một file Python, SQL hoặc R trong thư mục dự án, được gắn decorator để khai báo vai trò, kèm các hàm <code>@test</code> tùy chọn chạy sau block. Bạn có thể chạy từng block tương tác và xem output, phù hợp cho khám phá. <strong>Trigger</strong> chạy pipeline theo lịch, theo sự kiện hoặc qua lời gọi API. Vì mặc định block truyền dữ liệu trong bộ nhớ, nó phù hợp nhất với dữ liệu nhỏ đến trung bình hoặc khi block đẩy việc tính toán xuống một engine.</p>
+<p><strong>Ví dụ cụ thể (block transformer của Mage, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">if</span> <span style="color: #BA2121">&#39;transformer&#39;</span> <span style="color: #AA22FF; font-weight: bold">not</span> <span style="color: #AA22FF; font-weight: bold">in</span> <span style="color: #008000">globals</span>():
+    <span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">mage_ai.data_preparation.decorators</span> <span style="color: #008000; font-weight: bold">import</span> transformer
+<span style="color: #008000; font-weight: bold">if</span> <span style="color: #BA2121">&#39;test&#39;</span> <span style="color: #AA22FF; font-weight: bold">not</span> <span style="color: #AA22FF; font-weight: bold">in</span> <span style="color: #008000">globals</span>():
+    <span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">mage_ai.data_preparation.decorators</span> <span style="color: #008000; font-weight: bold">import</span> test
+
+<span style="color: #AA22FF">@transformer</span>
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">keep_paid_orders</span>(df, <span style="color: #666666">*</span>args, <span style="color: #666666">**</span>kwargs):
+    paid <span style="color: #666666">=</span> df[df[<span style="color: #BA2121">&quot;payment_status&quot;</span>] <span style="color: #666666">==</span> <span style="color: #BA2121">&quot;paid&quot;</span>]<span style="color: #666666">.</span>drop_duplicates(<span style="color: #BA2121">&quot;order_id&quot;</span>)
+    <span style="color: #008000; font-weight: bold">return</span> paid
+
+<span style="color: #AA22FF">@test</span>
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">test_unique_and_non_negative</span>(output, <span style="color: #666666">*</span>args) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    <span style="color: #008000; font-weight: bold">assert</span> output[<span style="color: #BA2121">&quot;order_id&quot;</span>]<span style="color: #666666">.</span>is_unique, <span style="color: #BA2121">&quot;duplicate order_id&quot;</span>
+    <span style="color: #008000; font-weight: bold">assert</span> (output[<span style="color: #BA2121">&quot;amount_usd&quot;</span>] <span style="color: #666666">&gt;=</span> <span style="color: #666666">0</span>)<span style="color: #666666">.</span>all(), <span style="color: #BA2121">&quot;negative amount&quot;</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Trạng thái tương tác kiểu notebook khác với một lượt chạy theo lịch sạch sẽ; data frame lớn truyền giữa các block làm cạn bộ nhớ; logic nghiệp vụ nằm trong giao diện công cụ thay vì trong mã đã review; ít tích hợp và cộng đồng nhỏ hơn Airflow.</p>
+<p><strong>Kiểm định.</strong> Chạy mọi pipeline từ đầu đến cuối từ trạng thái sạch trong CI; giữ test của block có ý nghĩa (tính duy nhất, khoảng giá trị, số dòng); kiểm tra rằng thư mục dự án, không phải giao diện, là nguồn sự thật trong Git.</p>
+<h2 id="at-canh-nhau">Đặt cạnh nhau<a class="headerlink" href="#at-canh-nhau" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Airflow</th>
+<th>Dagster</th>
+<th>Prefect</th>
+<th>Mage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstraction cốt lõi</td>
+<td>DAG task theo data interval</td>
+<td>Software-defined asset</td>
+<td>Flow và task Python</td>
+<td>Block trong pipeline</td>
+</tr>
+<tr>
+<td>Định nghĩa đồ thị</td>
+<td>Tĩnh (có dynamic mapping)</td>
+<td>Phụ thuộc giữa asset</td>
+<td>Động, Python lúc chạy</td>
+<td>Block có thứ tự, kiểu notebook</td>
+</tr>
+<tr>
+<td>Backfill</td>
+<td>Có sẵn, theo data interval</td>
+<td>Nhận biết partition</td>
+<td>Qua lượt chạy có tham số</td>
+<td>Có hỗ trợ, ít trọng tâm hơn</td>
+</tr>
+<tr>
+<td>Nhận biết dữ liệu</td>
+<td>Asset (Airflow 3), sensor</td>
+<td>Gốc (độ mới, check, lineage)</td>
+<td>Sự kiện và automation</td>
+<td>Test của block, sensor</td>
+</tr>
+<tr>
+<td>Thế mạnh điển hình</td>
+<td>Hệ sinh thái, độ chín, dễ tuyển người</td>
+<td>Lineage asset và chất lượng</td>
+<td>Python ít thủ tục</td>
+<td>Dựng nhanh, tương tác</td>
+</tr>
+<tr>
+<td>Rủi ro điển hình</td>
+<td>Phức tạp vận hành, task mọc tràn lan</td>
+<td>Phải học mô hình asset</td>
+<td>Đồ thị khó rõ khi quá động</td>
+<td>Quy mô và kỷ luật production</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cách chọn.</strong> Liệt kê điều bắt buộc — kiểu backfill, nhận biết dữ liệu, đích triển khai (Kubernetes, dịch vụ managed), kỹ năng đội, hệ sinh thái sẵn có — và dựng cùng pipeline ba bước ở hai ứng viên hàng đầu. Đo thời gian để thêm một check thất bại, chạy backfill bảy ngày và tìm ra vì sao một lượt chạy lỗi. Năng lực sản phẩm thay đổi nhanh; hãy kiểm tra tài liệu hiện hành thay vì dựa vào bảng so sánh, kể cả bảng này.</p>
+<h2 id="lien-he-voi-tro-ly-phan-tich-co-quan-tri">Liên hệ với trợ lý phân tích có quản trị<a class="headerlink" href="#lien-he-voi-tro-ly-phan-tich-co-quan-tri" title="Permanent link">&para;</a></h2>
+<p>Trợ lý chỉ đáng tin bằng dữ liệu được chứng nhận mới nhất của nó. Dù chọn orchestrator nào, hãy cho nó công bố trạng thái máy đọc được — "<code>fct_orders</code> đầy đủ đến 2026-11-16, các check đạt" — để trợ lý đọc trước khi trả lời. Nếu lượt chạy gần nhất lỗi hoặc trễ, trợ lý nên nói rõ ("dữ liệu cập nhật đến 2026-11-15") thay vì âm thầm trả lời từ bảng cũ. Làm mới cache của semantic layer nên là bước cuối của pipeline, không phải một job riêng chạy theo giờ.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lập lịch <code>run_orders.sh</code> bằng cron, có khóa, xử lý UTC, exit code khi lỗi và file heartbeat. Cho nó lỗi một lần và xác nhận bạn sẽ phát hiện được.</li>
+<li>Hiện thực cùng pipeline bốn bước bằng hai trong số Airflow, Dagster, Prefect hoặc Mage (đều chạy được cục bộ hoặc trong Docker).</li>
+<li>Ở mỗi công cụ, mô phỏng lỗi tạm thời trong <code>extract_orders</code> (retry thành công) và lỗi hợp đồng trong <code>validate_orders</code> (không retry, thông báo lỗi rõ).</li>
+<li>Backfill từ 2026-11-01 đến 2026-11-07 với tối đa hai ngày chạy đồng thời và xác nhận partition không bị nhân đôi.</li>
+<li>Xuất một file hoặc bảng trạng thái độ mới ở cuối mỗi lượt chạy.</li>
+</ol>
+<p><strong>Tiêu chí hoàn thành.</strong></p>
+<ul>
+<li>Thiết lập cron có cơ chế phát hiện lỗi được tài liệu hóa, và lý do bằng văn bản cho việc vượt ra ngoài cron.</li>
+<li>Hai hiện thực chạy được với retry, một lỗi kiểm định không retry và một backfill thành công.</li>
+<li>Số dòng mỗi partition giống hệt nhau sau khi chạy backfill hai lần.</li>
+<li>Quyết định chọn công cụ một trang kèm thời gian đo được cho ba việc ở trên.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

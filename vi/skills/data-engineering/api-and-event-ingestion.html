@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ingestion từ API và sự kiện | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Kéo dữ liệu từ REST và GraphQL API, nhận webhook an toàn, và hiểu event sourcing như một nguồn lịch sử phân tích." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/api-and-event-ingestion.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="ingestion-tu-api-va-su-kien">Ingestion từ API và sự kiện<a class="headerlink" href="#ingestion-tu-api-va-su-kien" title="Permanent link">&para;</a></h1>
+<p>Nhiều nguồn không phải database mà bạn đọc trực tiếp được: chúng là sản phẩm SaaS và service nội bộ cung cấp API hoặc đẩy event. Bài này bao gồm việc kéo (REST, GraphQL), được đẩy tới (webhook), và một mẫu thiết kế phía nguồn, event sourcing, làm thay đổi ý nghĩa của "lịch sử".</p>
+<p>Giả định: một CRM SaaS có REST API và webhook, một service GraphQL nội bộ, và vùng nạp raw trên Iceberg hoặc warehouse. Endpoint, header và payload chỉ mang tính <strong>minh họa</strong>.</p>
+<h2 id="rest-api">REST API<a class="headerlink" href="#rest-api" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> REST API là giao diện web cung cấp các <em>tài nguyên</em> (khách hàng, đơn hàng) tại các URL và thao tác với chúng bằng phương thức HTTP tiêu chuẩn. REST là phong cách kiến trúc với các ràng buộc như tách client-server, không trạng thái (mỗi request mang đủ thông tin cần thiết, kể cả xác thực), có thể cache và giao diện đồng nhất.</p>
+<p><strong>Cách hoạt động khi ingestion.</strong> Bạn chủ yếu dùng <code>GET</code> trên endpoint tập hợp và theo quy ước của API về:</p>
+<ul>
+<li><strong>Xác thực:</strong> API key, token OAuth 2.0 hết hạn và cần làm mới.</li>
+<li><strong>Phân trang:</strong> offset/limit (đơn giản nhưng không ổn định khi dữ liệu thay đổi trong lúc phân trang), số trang, hoặc cursor (token mờ cho trang kế tiếp; ổn định và được ưu tiên).</li>
+<li><strong>Lọc:</strong> tham số kiểu <code>updated_since</code> cho tải incremental.</li>
+<li><strong>Mã trạng thái:</strong> <code>200</code> thành công, <code>4xx</code> lỗi phía client (<code>401</code> xác thực, <code>404</code> không tồn tại, <code>429</code> bị giới hạn tốc độ), <code>5xx</code> lỗi phía server.</li>
+</ul>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #0000FF">GET</span> <span style="color: #0000FF; font-weight: bold">/v1/contacts?updated_since=2026-11-16T00:00:00Z&amp;limit=100&amp;cursor=eyJpZCI6MTIzfQ</span> <span style="color: #008000; font-weight: bold">HTTP</span><span style="color: #666666">/1.1</span>
+<span style="color: #687822">Authorization</span><span style="color: #666666">:</span> Bearer &lt;token&gt;
+<span style="color: #687822">Accept</span><span style="color: #666666">:</span> application/json
+
+HTTP/1.1 200 OK
+X-RateLimit-Remaining: 42
+{&quot;data&quot;: [...], &quot;next_cursor&quot;: &quot;eyJpZCI6MjIzfQ&quot;}
+</code></pre></div>
+
+<p><strong>Điểm yếu với dữ liệu khối lớn.</strong> Mỗi request một tập record, giới hạn kích thước trang và giới hạn tốc độ khiến tải toàn bộ lịch sử rất chậm. Nhiều API có endpoint bulk export (job bất đồng bộ sinh ra file); ưu tiên dùng chúng cho backfill.</p>
+<p><strong>Kiểu lỗi.</strong> Phân trang offset bỏ sót hoặc nhân đôi dòng khi có record mới được chèn trong lúc tải; bộ lọc <code>updated_since</code> với độ chính xác theo giây bỏ sót record cập nhật trong cùng giây ở ranh giới; record đã xóa không bao giờ xuất hiện trong endpoint danh sách; đổi phiên bản API làm thay đổi kiểu dữ liệu của trường.</p>
+<h2 id="graphql">GraphQL<a class="headerlink" href="#graphql" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> GraphQL là ngôn ngữ truy vấn và runtime mã nguồn mở cho API. Client gửi truy vấn tới một endpoint duy nhất và nhận đúng những trường đã yêu cầu, có hình dạng giống truy vấn, được kiểm tra theo schema có kiểu.</p>
+<p><strong>Cách hoạt động khi ingestion.</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">query</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF">Orders</span>(<span style="color: #19177C">$after</span>:<span style="color: #bbbbbb"> </span><span style="color: #008000">String</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">$since</span>:<span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">DateTime</span>!)<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span>orders(first:<span style="color: #bbbbbb"> </span><span style="color: #666666">100</span>,<span style="color: #bbbbbb"> </span>after:<span style="color: #bbbbbb"> </span><span style="color: #19177C">$after</span>,<span style="color: #bbbbbb"> </span>filter:<span style="color: #bbbbbb"> </span>{updatedAt:<span style="color: #bbbbbb"> </span>{gte:<span style="color: #bbbbbb"> </span><span style="color: #19177C">$since</span>}})<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span>pageInfo<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span>hasNextPage<span style="color: #bbbbbb"> </span>endCursor<span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">    </span>edges<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span>node<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span>id<span style="color: #bbbbbb"> </span>status<span style="color: #bbbbbb"> </span>totalCents<span style="color: #bbbbbb"> </span>updatedAt<span style="color: #bbbbbb"> </span>customer<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span>id<span style="color: #bbbbbb"> </span>}<span style="color: #bbbbbb"> </span>}<span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span>}
+}
+</code></pre></div>
+
+<p>Lặp khi <code>pageInfo.hasNextPage</code> còn true, truyền <code>endCursor</code> vào <code>after</code>. Nhiều GraphQL API theo quy ước "connections" dựa trên cursor này.</p>
+<p><strong>Đánh đổi.</strong> Chỉ lấy trường cần thiết và đối tượng liên quan trong một request giúp giảm over-fetching. Nhưng giới hạn tốc độ thường dựa trên <em>chi phí truy vấn</em> (điểm theo trường và kích thước trang) thay vì số request, truy vấn lồng sâu có thể đắt hoặc bị từ chối, và lỗi thường được trả về với HTTP <code>200</code> trong mảng <code>errors</code> cùng <code>data</code> không đầy đủ.</p>
+<p><strong>Kiểu lỗi.</strong> Xem HTTP 200 là thành công và nạp dữ liệu thiếu; trường bị deprecate rồi bị xóa; danh sách lồng trong một node bị cắt âm thầm ở giới hạn trang riêng của nó (ví dụ chỉ 10 line item đầu tiên).</p>
+<h2 id="api-integration">API Integration<a class="headerlink" href="#api-integration" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> API integration là việc kết nối các hệ thống qua API của chúng. Với đội dữ liệu, đó là xây và vận hành việc trích xuất đáng tin cậy từ API vào lakehouse, bao gồm xác thực, phân trang, giới hạn, trạng thái incremental và xử lý schema.</p>
+<p><strong>Cách xây (checklist).</strong></p>
+<ol>
+<li><strong>Thông tin xác thực:</strong> lưu secret trong secret manager; dùng phạm vi quyền tối thiểu; lên kế hoạch làm mới và xoay vòng token.</li>
+<li><strong>Trạng thái incremental:</strong> lưu cursor hoặc high-water mark <em>sau khi</em> dữ liệu đã được ghi bền vững, không bao giờ trước đó.</li>
+<li><strong>Giới hạn tốc độ:</strong> tôn trọng <code>429</code> và <code>Retry-After</code>; dùng exponential backoff có jitter; giới hạn mức song song.</li>
+<li><strong>Idempotency:</strong> nạp phản hồi raw cùng khóa record ổn định và metadata request (endpoint, tham số, thời điểm lấy), rồi khử trùng phía sau.</li>
+<li><strong>Delete:</strong> dùng endpoint record đã xóa, webhook, hoặc đối soát định kỳ toàn bộ khóa.</li>
+<li><strong>Giữ raw:</strong> giữ JSON raw (hoặc bảng raw có kiểu) để thay đổi logic parse có thể replay mà không gọi lại API.</li>
+</ol>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Minh họa vòng retry tôn trọng giới hạn tốc độ.</span>
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">random</span><span style="color: #666666">,</span> <span style="color: #0000FF; font-weight: bold">time</span><span style="color: #666666">,</span> <span style="color: #0000FF; font-weight: bold">requests</span>
+
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">get_with_backoff</span>(session, url, params, max_attempts<span style="color: #666666">=6</span>):
+    <span style="color: #008000; font-weight: bold">for</span> attempt <span style="color: #AA22FF; font-weight: bold">in</span> <span style="color: #008000">range</span>(max_attempts):
+        resp <span style="color: #666666">=</span> session<span style="color: #666666">.</span>get(url, params<span style="color: #666666">=</span>params, timeout<span style="color: #666666">=30</span>)
+        <span style="color: #008000; font-weight: bold">if</span> resp<span style="color: #666666">.</span>status_code <span style="color: #666666">==</span> <span style="color: #666666">429</span> <span style="color: #AA22FF; font-weight: bold">or</span> resp<span style="color: #666666">.</span>status_code <span style="color: #666666">&gt;=</span> <span style="color: #666666">500</span>:
+            wait <span style="color: #666666">=</span> <span style="color: #008000">float</span>(resp<span style="color: #666666">.</span>headers<span style="color: #666666">.</span>get(<span style="color: #BA2121">&quot;Retry-After&quot;</span>, <span style="color: #666666">2</span> <span style="color: #666666">**</span> attempt))
+            time<span style="color: #666666">.</span>sleep(wait <span style="color: #666666">+</span> random<span style="color: #666666">.</span>uniform(<span style="color: #666666">0</span>, <span style="color: #666666">1</span>))
+            <span style="color: #008000; font-weight: bold">continue</span>
+        resp<span style="color: #666666">.</span>raise_for_status()  <span style="color: #3D7B7B; font-style: italic"># 4xx khác 429 phải lỗi rõ ràng, không retry</span>
+        <span style="color: #008000; font-weight: bold">return</span> resp<span style="color: #666666">.</span>json()
+    <span style="color: #008000; font-weight: bold">raise</span> <span style="color: #CB3F38; font-weight: bold">RuntimeError</span>(<span style="color: #BA2121">f&quot;gave up after </span><span style="color: #A45A77; font-weight: bold">{</span>max_attempts<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121"> attempts: </span><span style="color: #A45A77; font-weight: bold">{</span>url<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">&quot;</span>)
+</code></pre></div>
+
+<p>Các thư viện và công cụ như dlt, Airbyte và Fivetran hiện thực phần lớn những điều này (xem <a href="managed-and-open-ingestion-tools.html">công cụ ingestion managed và mã nguồn mở</a>); checklist vẫn là cách bạn đánh giá chúng.</p>
+<p><strong>Kiểm định.</strong> So sánh số lượng cho một khoảng đã đóng với UI hoặc API báo cáo của nhà cung cấp; kiểm tra khóa trùng; cảnh báo khi một nguồn vốn thay đổi hằng ngày lại nạp 0 dòng.</p>
+<h2 id="webhook">Webhook<a class="headerlink" href="#webhook" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Webhook là HTTP callback: khi có sự kiện ở hệ thống nguồn, nó gửi HTTP <code>POST</code> kèm payload event tới URL bạn đã đăng ký. Webhook đảo chiều API từ kéo sang đẩy.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ol>
+<li>Bạn đăng ký một endpoint và các loại event muốn nhận.</li>
+<li>Nhà cung cấp gửi event, thường được ký bằng secret chung (ví dụ header chữ ký HMAC-SHA256) và kèm event ID và timestamp.</li>
+<li>Endpoint của bạn xác minh chữ ký, lưu event raw bền vững (queue hoặc object storage) và trả <code>2xx</code> nhanh. Việc xử lý diễn ra bất đồng bộ.</li>
+<li>Nếu bạn không trả <code>2xx</code> kịp, nhà cung cấp retry với backoff trong một khoảng giới hạn, sau đó có thể vô hiệu hóa endpoint.</li>
+</ol>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Minh họa receiver: xác minh, lưu, xác nhận. Không xử lý trực tiếp tại đây.</span>
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">hashlib</span><span style="color: #666666">,</span> <span style="color: #0000FF; font-weight: bold">hmac</span>
+
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">handle</span>(request, secret: <span style="color: #008000">bytes</span>, queue):
+    body <span style="color: #666666">=</span> request<span style="color: #666666">.</span>body  <span style="color: #3D7B7B; font-style: italic"># byte raw, trước khi parse JSON</span>
+    expected <span style="color: #666666">=</span> hmac<span style="color: #666666">.</span>new(secret, body, hashlib<span style="color: #666666">.</span>sha256)<span style="color: #666666">.</span>hexdigest()
+    <span style="color: #008000; font-weight: bold">if</span> <span style="color: #AA22FF; font-weight: bold">not</span> hmac<span style="color: #666666">.</span>compare_digest(expected, request<span style="color: #666666">.</span>headers<span style="color: #666666">.</span>get(<span style="color: #BA2121">&quot;X-Signature&quot;</span>, <span style="color: #BA2121">&quot;&quot;</span>)):
+        <span style="color: #008000; font-weight: bold">return</span> <span style="color: #666666">401</span>
+    queue<span style="color: #666666">.</span>send(body, dedupe_id<span style="color: #666666">=</span>request<span style="color: #666666">.</span>headers[<span style="color: #BA2121">&quot;X-Event-Id&quot;</span>])
+    <span style="color: #008000; font-weight: bold">return</span> <span style="color: #666666">200</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Webhook thường là <em>at-least-once</em> và <em>không có thứ tự</em>: cùng một event có thể đến hai lần, và <code>updated</code> có thể đến trước <code>created</code>. Endpoint ngừng hoạt động lâu hơn khoảng retry sẽ mất event. Xử lý đồng bộ chậm gây timeout và bão retry. Thiếu kiểm tra chữ ký hoặc dung sai timestamp cho phép request giả mạo hoặc phát lại.</p>
+<p><strong>Kiểm định và khôi phục.</strong> Khử trùng theo event ID; áp dụng cập nhật theo version hoặc timestamp nguồn, không theo thứ tự đến; chạy đối soát API (kéo) định kỳ để bắt event bị lỡ; dùng API replay hoặc danh sách event của nhà cung cấp sau sự cố.</p>
+<h2 id="event-sourcing">Event Sourcing<a class="headerlink" href="#event-sourcing" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Event sourcing là mẫu thiết kế ứng dụng trong đó hệ thống ghi nhận chuẩn là một log append-only của các domain event (<code>OrderPlaced</code>, <code>ItemAdded</code>, <code>OrderPaid</code>) thay vì các dòng có thể sửa. Trạng thái hiện tại được suy ra bằng cách replay (fold) các event của một thực thể.</p>
+<p><strong>Cách hoạt động.</strong> Command được kiểm tra với trạng thái hiện tại và, nếu được chấp nhận, sinh event mới ghi nối vào stream của thực thể với số version tăng dần. Read model (<em>projection</em>) được xây bằng cách tiêu thụ event, thường đi cùng CQRS (tách model ghi và model đọc). Snapshot lưu trạng thái tại một version để tránh replay stream dài.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Minh họa fold: trạng thái là hàm của các event có thứ tự.</span>
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">apply</span>(state, event):
+    <span style="color: #008000; font-weight: bold">match</span> event[<span style="color: #BA2121">&quot;type&quot;</span>]:
+        <span style="color: #008000; font-weight: bold">case</span> <span style="color: #BA2121">&quot;OrderPlaced&quot;</span>: <span style="color: #008000; font-weight: bold">return</span> {<span style="color: #BA2121">&quot;status&quot;</span>: <span style="color: #BA2121">&quot;placed&quot;</span>, <span style="color: #BA2121">&quot;total&quot;</span>: <span style="color: #666666">0</span>}
+        <span style="color: #008000; font-weight: bold">case</span> <span style="color: #BA2121">&quot;ItemAdded&quot;</span>:   <span style="color: #008000; font-weight: bold">return</span> {<span style="color: #666666">**</span>state, <span style="color: #BA2121">&quot;total&quot;</span>: state[<span style="color: #BA2121">&quot;total&quot;</span>] <span style="color: #666666">+</span> event[<span style="color: #BA2121">&quot;price_cents&quot;</span>]}
+        <span style="color: #008000; font-weight: bold">case</span> <span style="color: #BA2121">&quot;OrderPaid&quot;</span>:   <span style="color: #008000; font-weight: bold">return</span> {<span style="color: #666666">**</span>state, <span style="color: #BA2121">&quot;status&quot;</span>: <span style="color: #BA2121">&quot;paid&quot;</span>}
+    <span style="color: #008000; font-weight: bold">return</span> state
+</code></pre></div>
+
+<p><strong>Event sourcing so với CDC.</strong> CDC capture tác động mức dòng của transaction lên bảng (<code>status</code> đổi từ <code>pending</code> sang <code>paid</code>). Event sourcing ghi lại <em>ý định và ý nghĩa</em> (<code>OrderPaid</code> kèm phương thức thanh toán). Với phân tích, hệ thống event-sourced là nguồn lịch sử tuyệt vời, nhưng event của nó là model nội bộ: hãy công bố integration event đã chọn lọc hoặc một hợp đồng thay vì lộ mọi loại event nội bộ.</p>
+<p><strong>Kiểu lỗi.</strong> Schema event tiến hóa qua nhiều năm, nên event cũ cần upcasting hoặc handler theo version; projection dựng lại bằng mã đã đổi cho ra số khác trước; xóa dữ liệu cá nhân khỏi log bất biến cần có kế hoạch (crypto-shredding hoặc lưu PII riêng); replay một stream lớn có thể mất hàng giờ.</p>
+<p><strong>Kiểm định.</strong> Dựng lại projection từ đầu trong môi trường thử và so sánh với projection đang chạy; kiểm tra chuỗi version của từng stream không bị đứt quãng.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Viết extractor incremental cho một REST API phân trang (hoặc mock cục bộ) dùng phân trang cursor, tôn trọng <code>429</code> với <code>Retry-After</code>, và chỉ lưu cursor sau khi ghi thành công. Kill giữa chừng và chứng minh nó tiếp tục mà không thiếu hay trùng.</li>
+<li>Viết cùng phần trích xuất đó với một GraphQL endpoint dùng truy vấn kiểu connections. Làm loader thất bại khi phản hồi chứa <code>errors</code>, kể cả khi HTTP 200.</li>
+<li>Xây webhook receiver xác minh chữ ký HMAC, lưu event raw và khử trùng theo event ID. Gửi cùng một event hai lần và một event <code>updated</code> trước <code>created</code>; chứng minh trạng thái cuối cùng đúng.</li>
+<li>Mô hình hóa một stream đơn hàng event-sourced nhỏ, xây projection, đổi logic projection, dựng lại và giải thích sự khác biệt.</li>
+</ol>
+<h2 id="tieu-chi-hoan-thanh">Tiêu chí hoàn thành<a class="headerlink" href="#tieu-chi-hoan-thanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Extractor API của bạn xử lý xác thực, phân trang, giới hạn tốc độ, trạng thái incremental và delete, và bạn giải thích được từng lựa chọn.</li>
+<li>Loader xem phản hồi thiếu hoặc có lỗi là thất bại và giữ payload raw để replay.</li>
+<li>Đường webhook được xác minh, idempotent, chịu được sai thứ tự và có đối soát bằng kéo dữ liệu.</li>
+<li>Bạn giải thích được khi nào event từ event sourcing, event CDC và snapshot API cho đúng loại lịch sử cần thiết.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pipeline Orchestration | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Schedule data work with clear dependencies, retries, backfills, and recovery." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/orchestration.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="pipeline-orchestration">Pipeline Orchestration<a class="headerlink" href="#pipeline-orchestration" title="Permanent link">&para;</a></h1>
+<p>An orchestrator coordinates work; it should not hide business logic inside a maze of task definitions. Keep tasks small enough to observe and recover, but not so small that scheduling overhead dominates the pipeline.</p>
+<h2 id="model-the-dependency-graph">Model the dependency graph<a class="headerlink" href="#model-the-dependency-graph" title="Permanent link">&para;</a></h2>
+<p>Represent real dependencies explicitly. For example, ingest a source partition, validate it, transform staging, build marts, run reconciliation, then publish. Independent sources can run concurrently if resource limits and downstream expectations allow it.</p>
+<p>A task should have a clear input, output, owner, timeout, and failure category. Prefer passing references to durable data over passing large payloads through orchestration metadata.</p>
+<h2 id="dags-assets-and-execution-styles">DAGs, assets, and execution styles<a class="headerlink" href="#dags-assets-and-execution-styles" title="Permanent link">&para;</a></h2>
+<p>A task-centric DAG describes operations and their dependencies. An asset-oriented workflow centers on produced datasets or other durable outputs, their lineage, and the checks that make them usable. Both can work; choose the abstraction that makes ownership, freshness, and recovery easiest to understand.</p>
+<p>Imperative orchestration spells out how to execute steps. Declarative orchestration describes desired outputs, dependencies, and conditions while a tool plans execution. Functional data engineering favors deterministic transformations of explicit inputs into versioned outputs; isolate side effects such as network calls and writes at the edges. These ideas complement one another but do not remove the need for idempotency and operational checks.</p>
+<p>Tools occupy different, overlapping roles. Airflow is commonly used to schedule task graphs; Dagster emphasizes software-defined data assets and their observability; dbt and SQLMesh focus on versioned analytical transformations and model dependencies; notebooks are useful for exploration but need additional controls before production scheduling. Check current product capabilities and deployment constraints instead of selecting by label alone.</p>
+<h2 id="idempotency-and-retries">Idempotency and retries<a class="headerlink" href="#idempotency-and-retries" title="Permanent link">&para;</a></h2>
+<p>Design tasks so retrying the same input produces the same committed result. Use stable keys, partition replacement, transactional writes, or merge semantics appropriate to the destination. Retries are for transient failures such as timeouts or temporary service errors; deterministic invalid input should fail clearly rather than retry forever.</p>
+<p>Use bounded exponential backoff and jitter for transient dependencies. Make retry count and timeout visible. A task that finishes after its caller timed out may still have written data, so use idempotent outputs and reconciliation rather than assuming failure means no side effects.</p>
+<h2 id="backfills-and-schedules">Backfills and schedules<a class="headerlink" href="#backfills-and-schedules" title="Permanent link">&para;</a></h2>
+<p>Distinguish event time from processing time. A daily run should declare which business interval it processes and which timezone defines the boundary. Backfills should use the same transformation code as scheduled runs, with an explicit date range and controlled concurrency.</p>
+<p>For late-arriving data, use a documented lookback or correction process. Do not rely on a single ever-advancing watermark if the source can revise older records.</p>
+<p><strong>Backfill failure modes.</strong> Running a backfill is not the same operation as running a normal scheduled interval repeated many times; it fails in its own ways:</p>
+<ul>
+<li><strong>Resource overload:</strong> too many backfill tasks running concurrently compete for the cluster or warehouse capacity that regular scheduled runs need, so a backfill can starve the pipelines it was meant to repair. Mitigate with concurrency limits or dedicated pools that cap how many backfill tasks run at once, separate from the capacity reserved for scheduled runs.</li>
+<li><strong>Cost overload:</strong> reprocessing weeks or months of data at once can spike compute or warehouse cost well beyond what a single scheduled run costs, often without anyone noticing until the bill arrives. Mitigate by chunking the backfill into smaller date ranges and monitoring cost as each chunk completes, instead of launching the full range at once.</li>
+<li><strong>"Lost in the middle" on partial failure:</strong> a long-running backfill fails partway through, and it becomes unclear which date ranges succeeded, which failed, and which never ran at all. Mitigate with idempotent writes plus an explicit per-chunk completion log or checkpoint, so a retry can determine exactly what is missing and reprocess only that, rather than the whole range or nothing.</li>
+</ul>
+<h2 id="operational-signals">Operational signals<a class="headerlink" href="#operational-signals" title="Permanent link">&para;</a></h2>
+<p>Track run start/end, task attempts, input/output counts, freshness, duration, and failure category. Alert on missed delivery expectations and persistent failures, not on every transient retry. Link alerts to a runbook with an owner, safe retry steps, and escalation guidance.</p>
+<h2 id="go-deeper">Go deeper<a class="headerlink" href="#go-deeper" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="orchestrators-compared.html">Cron and orchestrators compared</a>: when cron is enough, and Airflow, Dagster, Prefect, and Mage side by side.</li>
+<li><a href="dataops-ci-cd-and-iac.html">DataOps, CI/CD, and infrastructure as code</a>: CI/CD for data, continuous deployment, data as code, and Terraform.</li>
+<li><a href="containers-and-kubernetes-for-data.html">Containers and Kubernetes for data</a>: Docker images for pipeline tasks and running them on Kubernetes.</li>
+</ul>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Draw a DAG for daily orders and customer data feeding a revenue mart. Mark tasks that may run in parallel, define an idempotency strategy for each write, and simulate a failure after staging but before publication. Show how a retry avoids duplicate facts and how the incident is detected.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

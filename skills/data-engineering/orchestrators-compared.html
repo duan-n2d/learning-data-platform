@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cron and Orchestrators Compared | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Know when cron is enough, and compare Airflow, Dagster, Prefect, and Mage for scheduling lakehouse and warehouse pipelines." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/orchestrators-compared.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="cron-and-orchestrators-compared">Cron and Orchestrators Compared<a class="headerlink" href="#cron-and-orchestrators-compared" title="Permanent link">&para;</a></h1>
+<p><a href="orchestration.html">Pipeline orchestration</a> covers the principles: dependencies, idempotency, retries, backfills. This page is about tools. It starts with the simplest scheduler that exists, explains exactly what it lacks, and then compares four orchestrators using the same small pipeline:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>extract_orders(day) -&gt; validate_orders(day) -&gt; build_marts(day) -&gt; refresh_semantic_cache
+</code></pre></div>
+
+<p>Each step processes one UTC business day and writes idempotently (partition overwrite), so it can be retried or backfilled safely.</p>
+<h2 id="cron">Cron<a class="headerlink" href="#cron" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Cron is the Unix daemon that runs commands on a time-based schedule. Each line in a crontab has five time fields followed by a command:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>┌ minute (0-59)
+│ ┌ hour (0-23)
+│ │ ┌ day of month (1-31)
+│ │ │ ┌ month (1-12)
+│ │ │ │ ┌ day of week (0-6, Sunday = 0)
+│ │ │ │ │
+15 2 * * *  command
+</code></pre></div>
+
+<p>The same five-field syntax is reused by many systems — Kubernetes CronJobs, GitHub Actions <code>schedule</code>, cloud schedulers, and every orchestrator on this page — so it is worth learning precisely.</p>
+<p><strong>How it works.</strong> The cron daemon wakes up every minute, checks which entries match the current time, and starts those commands. That is all. It does not know whether the previous run finished, succeeded, or is still running; it does not retry; it does not know that <code>build_marts</code> depends on <code>extract_orders</code>.</p>
+<p><strong>Concrete example (illustrative crontab).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Run in UTC regardless of the server&#39;s local timezone (supported by cronie and some others;</span>
+<span style="color: #3D7B7B; font-style: italic"># otherwise set the system timezone or compute the date inside the script)</span>
+<span style="color: #19177C">CRON_TZ</span><span style="color: #666666">=</span>UTC
+<span style="color: #3D7B7B; font-style: italic"># 02:15 UTC daily; flock prevents overlapping runs; output goes to a dated log</span>
+<span style="color: #666666">15</span><span style="color: #bbbbbb"> </span><span style="color: #666666">2</span><span style="color: #bbbbbb"> </span>*<span style="color: #bbbbbb"> </span>*<span style="color: #bbbbbb"> </span>*<span style="color: #bbbbbb"> </span>flock<span style="color: #bbbbbb"> </span>-n<span style="color: #bbbbbb"> </span>/tmp/orders.lock<span style="color: #bbbbbb"> </span>/opt/pipelines/run_orders.sh<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;</span><span style="color: #008000; font-weight: bold">$(</span>date<span style="color: #bbbbbb"> </span>-u<span style="color: #bbbbbb"> </span>-d<span style="color: #bbbbbb"> </span>yesterday<span style="color: #bbbbbb"> </span>+<span style="color: #AA5D1F; font-weight: bold">\%</span>F<span style="color: #008000; font-weight: bold">)</span><span style="color: #BA2121">&quot;</span><span style="color: #bbbbbb"> </span>&gt;&gt;<span style="color: #bbbbbb"> </span>/var/log/orders/<span style="color: #008000; font-weight: bold">$(</span>date<span style="color: #bbbbbb"> </span>-u<span style="color: #bbbbbb"> </span>+<span style="color: #AA5D1F; font-weight: bold">\%</span>F<span style="color: #008000; font-weight: bold">)</span>.log<span style="color: #bbbbbb"> </span><span style="color: #666666">2</span>&gt;&amp;<span style="color: #666666">1</span>
+</code></pre></div>
+
+<p>Note the escaped <code>%</code>: in a crontab, an unescaped <code>%</code> is turned into a newline.</p>
+<p><strong>Failure modes.</strong></p>
+<ul>
+<li><em>Overlap</em>: a slow run is still going when the next one starts; without a lock both write the same partition.</li>
+<li><em>Silent failure</em>: a non-zero exit code goes to a log nobody reads, or to local mail.</li>
+<li><em>Missed runs</em>: if the machine is down at 02:15, that run simply never happens (no catch-up).</li>
+<li><em>Timezone and DST</em>: local-time schedules run twice or not at all around daylight-saving changes.</li>
+<li><em>Day-of-month and day-of-week</em>: when both are restricted, most cron implementations run when <em>either</em> matches, which surprises people.</li>
+<li><em>Hidden dependencies</em>: chaining jobs by time ("extract at 2:00, transform at 3:00") breaks the first time extract takes 61 minutes.</li>
+</ul>
+<p><strong>Validation.</strong> Check expressions with a tool that prints the next run times; make scripts exit non-zero on failure and send that to an alert; write a heartbeat (last successful date) that a monitor checks for freshness.</p>
+<p><strong>When cron is enough, and when an orchestrator wins.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cron is fine</th>
+<th>Use an orchestrator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One self-contained job (e.g. a nightly vacuum or compaction)</td>
+<td>Several steps with dependencies</td>
+</tr>
+<tr>
+<td>Missing a run occasionally is acceptable</td>
+<td>Missed runs must be detected and caught up</td>
+</tr>
+<tr>
+<td>Logs on one machine are enough</td>
+<td>Run history, lineage, and a UI are needed by several people</td>
+</tr>
+<tr>
+<td>No backfills</td>
+<td>Backfills over date ranges with controlled concurrency</td>
+</tr>
+<tr>
+<td>No need to react to data arriving</td>
+<td>Event- or data-driven triggers</td>
+</tr>
+</tbody>
+</table>
+<p>A pragmatic path: start with cron plus the guards above for one job, and move to an orchestrator when you add the second dependent step.</p>
+<h2 id="the-orchestrator-landscape">The orchestrator landscape<a class="headerlink" href="#the-orchestrator-landscape" title="Permanent link">&para;</a></h2>
+<p><strong>Airflow</strong> (Apache) is the most widely deployed orchestrator. You define DAGs of tasks in Python; a scheduler triggers runs per data interval; executors run tasks on workers, Celery, or Kubernetes pods. It has a very large ecosystem of provider packages. Airflow 3 (released 2025) reworked several areas, including DAG versioning and renaming "datasets" to "assets" for data-aware scheduling — confirm which major version your platform runs before copying examples.</p>
+<p><strong>Airflow operator choice.</strong> The same Airflow task can run its business logic through different operators, and the choice is really about where the code executes and what it is coupled to:</p>
+<ul>
+<li><strong>PythonOperator</strong> runs the task's business logic inline in the Airflow worker process. It is the simplest to write and debug, but it couples your code tightly to the Airflow worker's own Python environment and installed dependencies, so a library version conflict between two tasks becomes an Airflow deployment problem. <em>Recommendation:</em> a small team on a single, well-controlled Python stack.</li>
+<li><strong>DockerOperator</strong> runs the task in its own container, decoupling the task's dependencies from the worker's environment. It needs Docker available to (or reachable from) the worker, and adds image-build and registry steps to the development loop. <em>Recommendation:</em> teams that need dependency isolation but already manage container images and don't need full Kubernetes.</li>
+<li><strong>KubernetesPodOperator</strong> runs the task as its own Kubernetes pod with its own image, resource requests, and lifecycle. It gives the strongest isolation and lets teams contribute tasks in any language or image, not just Python, at the cost of added infrastructure complexity and pod-startup latency on every task run. <em>Recommendation:</em> mixed-language teams, or any team hitting heavy dependency conflicts between tasks that DockerOperator alone does not resolve cleanly.</li>
+</ul>
+<p><strong>Dagster</strong> is asset-oriented: you declare the datasets (assets) your code produces, their dependencies, partitions, and checks. Run history is organized around assets, which makes freshness and lineage visible by default.</p>
+<p><strong>Dagster and AI-agent tooling.</strong> Dagster has invested in making its asset graph legible to AI agents and lower-code to maintain. It ships an MCP server that exposes the asset graph, catalog, and run/check status so an AI agent can answer "what feeds this table" or "why did this asset fail" without a human tracing code by hand. It also supports <strong>Dagster Components</strong>: asset definitions expressed in YAML rather than Python, aimed at letting an agent (or a less Python-fluent contributor) declare a new asset without writing a full definition by hand. Treat both as productivity aids, not a replacement for reviewing what gets deployed: a component or an agent-authored asset still needs the same ownership, checks, and change review as hand-written code.</p>
+<p><strong>Dagster deployment options.</strong> Production Dagster can run several ways, each with a different control-versus-effort tradeoff:</p>
+<ul>
+<li><strong>Self-hosted on Kubernetes via Helm</strong> — full control over infrastructure, versions, and network boundaries, at the cost of operating and upgrading the cluster yourself.</li>
+<li><strong>Docker Compose</strong> — a lighter self-hosted option for smaller setups or a single host; simpler than Kubernetes but with fewer scaling and isolation guarantees.</li>
+<li><strong>AWS ECS</strong> — self-hosted on managed container orchestration; less Kubernetes operational overhead, still your AWS account and cost to manage.</li>
+<li><strong>Dagster+ (managed)</strong> — Dagster's own hosted offering; fastest to stand up and least operational burden, but less control over infrastructure placement, upgrade timing, and network boundaries than self-hosting.</li>
+</ul>
+<p>Both are covered conceptually in <a href="orchestration.html">Pipeline orchestration</a>. The two tools below are newer alternatives with different ergonomics.</p>
+<h2 id="prefect">Prefect<a class="headerlink" href="#prefect" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Prefect is an open-source Python workflow orchestrator (with a commercial cloud offering). Its design goal is to make ordinary Python functions observable, retryable, and schedulable with minimal ceremony.</p>
+<p><strong>How it works.</strong> You decorate functions with <code>@flow</code> and <code>@task</code>. Flows can call tasks and other flows with normal Python control flow — loops, conditionals, dynamic fan-out — rather than declaring a static graph up front. Retries, timeouts, caching, and result persistence are configured on decorators. A <strong>deployment</strong> attaches a schedule (cron, interval) or event trigger to a flow; <strong>work pools</strong> and <strong>workers</strong> decide where runs execute (a local process, Docker, Kubernetes, serverless containers). Prefect also has an event system and automations (for example "if this flow fails twice, notify and pause").</p>
+<p><strong>Concrete example (illustrative, Prefect 3-style).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">datetime</span> <span style="color: #008000; font-weight: bold">import</span> date, timedelta
+<span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">prefect</span> <span style="color: #008000; font-weight: bold">import</span> flow, task, get_run_logger
+
+<span style="color: #AA22FF">@task</span>(retries<span style="color: #666666">=3</span>, retry_delay_seconds<span style="color: #666666">=</span>[<span style="color: #666666">10</span>, <span style="color: #666666">60</span>, <span style="color: #666666">300</span>], timeout_seconds<span style="color: #666666">=900</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">extract_orders</span>(day: date) <span style="color: #666666">-&gt;</span> <span style="color: #008000">str</span>:
+    <span style="color: #3D7B7B; font-style: italic"># writes s3://lake/raw/orders/dt=&lt;day&gt;/ with overwrite semantics</span>
+    <span style="color: #008000; font-weight: bold">return</span> <span style="color: #BA2121">f&quot;s3://lake/raw/orders/dt=</span><span style="color: #A45A77; font-weight: bold">{</span>day<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">&quot;</span>
+
+<span style="color: #AA22FF">@task</span>
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">validate_orders</span>(path: <span style="color: #008000">str</span>) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    <span style="color: #666666">...</span>  <span style="color: #3D7B7B; font-style: italic"># raise ValueError on contract violation: deterministic, so no retries</span>
+
+<span style="color: #AA22FF">@task</span>(retries<span style="color: #666666">=1</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">build_marts</span>(day: date) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    <span style="color: #666666">...</span>  <span style="color: #3D7B7B; font-style: italic"># e.g. dbt build --select marts --vars &#39;{day: ...}&#39;</span>
+
+<span style="color: #AA22FF">@flow</span>(log_prints<span style="color: #666666">=</span><span style="color: #008000; font-weight: bold">True</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">daily_orders</span>(day: date <span style="color: #666666">|</span> <span style="color: #008000; font-weight: bold">None</span> <span style="color: #666666">=</span> <span style="color: #008000; font-weight: bold">None</span>) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    day <span style="color: #666666">=</span> day <span style="color: #AA22FF; font-weight: bold">or</span> date<span style="color: #666666">.</span>today() <span style="color: #666666">-</span> timedelta(days<span style="color: #666666">=1</span>)
+    path <span style="color: #666666">=</span> extract_orders(day)
+    validate_orders(path)
+    build_marts(day)
+    get_run_logger()<span style="color: #666666">.</span>info(<span style="color: #BA2121">&quot;published </span><span style="color: #A45A77; font-weight: bold">%s</span><span style="color: #BA2121">&quot;</span>, day)
+
+<span style="color: #008000; font-weight: bold">if</span> <span style="color: #19177C">__name__</span> <span style="color: #666666">==</span> <span style="color: #BA2121">&quot;__main__&quot;</span>:
+    daily_orders<span style="color: #666666">.</span>serve(name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;daily-orders&quot;</span>, cron<span style="color: #666666">=</span><span style="color: #BA2121">&quot;15 2 * * *&quot;</span>)  <span style="color: #3D7B7B; font-style: italic"># schedule in UTC by default</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Dynamic Python logic that makes the graph hard to reason about; relying on in-memory results that disappear when a worker restarts (persist results or pass references to durable storage); retries on validation errors that can never succeed; deployments drifting from the code in Git.</p>
+<p><strong>Validation.</strong> Unit-test task functions as plain Python; run the flow locally against a fixture day; check that a forced failure in <code>validate_orders</code> stops the flow without retries; keep deployment definitions (e.g. <code>prefect.yaml</code>) in version control.</p>
+<h2 id="mage">Mage<a class="headerlink" href="#mage" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Mage is an open-source data pipeline tool (with a commercial Pro edition) that combines a notebook-style browser editor with a scheduler. Pipelines are built from <strong>blocks</strong> — data loaders, transformers, data exporters, sensors, and SQL or dbt blocks — that run in sequence and pass data frames between them.</p>
+<p><strong>How it works.</strong> Each block is a Python, SQL, or R file in a project directory, decorated to declare its role, with optional <code>@test</code> functions that run after the block. You can run a block interactively and see its output, which suits exploration. <strong>Triggers</strong> run pipelines on a schedule, on an event, or through an API call. Because blocks pass data in memory by default, it is most comfortable for small to medium data or when blocks push work down to an engine.</p>
+<p><strong>Concrete example (illustrative Mage transformer block).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">if</span> <span style="color: #BA2121">&#39;transformer&#39;</span> <span style="color: #AA22FF; font-weight: bold">not</span> <span style="color: #AA22FF; font-weight: bold">in</span> <span style="color: #008000">globals</span>():
+    <span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">mage_ai.data_preparation.decorators</span> <span style="color: #008000; font-weight: bold">import</span> transformer
+<span style="color: #008000; font-weight: bold">if</span> <span style="color: #BA2121">&#39;test&#39;</span> <span style="color: #AA22FF; font-weight: bold">not</span> <span style="color: #AA22FF; font-weight: bold">in</span> <span style="color: #008000">globals</span>():
+    <span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">mage_ai.data_preparation.decorators</span> <span style="color: #008000; font-weight: bold">import</span> test
+
+<span style="color: #AA22FF">@transformer</span>
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">keep_paid_orders</span>(df, <span style="color: #666666">*</span>args, <span style="color: #666666">**</span>kwargs):
+    paid <span style="color: #666666">=</span> df[df[<span style="color: #BA2121">&quot;payment_status&quot;</span>] <span style="color: #666666">==</span> <span style="color: #BA2121">&quot;paid&quot;</span>]<span style="color: #666666">.</span>drop_duplicates(<span style="color: #BA2121">&quot;order_id&quot;</span>)
+    <span style="color: #008000; font-weight: bold">return</span> paid
+
+<span style="color: #AA22FF">@test</span>
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">test_unique_and_non_negative</span>(output, <span style="color: #666666">*</span>args) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    <span style="color: #008000; font-weight: bold">assert</span> output[<span style="color: #BA2121">&quot;order_id&quot;</span>]<span style="color: #666666">.</span>is_unique, <span style="color: #BA2121">&quot;duplicate order_id&quot;</span>
+    <span style="color: #008000; font-weight: bold">assert</span> (output[<span style="color: #BA2121">&quot;amount_usd&quot;</span>] <span style="color: #666666">&gt;=</span> <span style="color: #666666">0</span>)<span style="color: #666666">.</span>all(), <span style="color: #BA2121">&quot;negative amount&quot;</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Notebook-style interactive state that differs from a clean scheduled run; large data frames passed between blocks exhausting memory; business logic in the tool's UI rather than in reviewed code; fewer integrations and a smaller community than Airflow.</p>
+<p><strong>Validation.</strong> Run every pipeline end to end from a clean start in CI; keep block tests meaningful (uniqueness, ranges, row counts); check that the project directory, not the UI, is the source of truth in Git.</p>
+<h2 id="side-by-side">Side-by-side<a class="headerlink" href="#side-by-side" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Airflow</th>
+<th>Dagster</th>
+<th>Prefect</th>
+<th>Mage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core abstraction</td>
+<td>Task DAG per data interval</td>
+<td>Software-defined assets</td>
+<td>Python flows and tasks</td>
+<td>Blocks in a pipeline</td>
+</tr>
+<tr>
+<td>Graph definition</td>
+<td>Static (dynamic mapping available)</td>
+<td>Asset dependencies</td>
+<td>Dynamic, runtime Python</td>
+<td>Ordered blocks, notebook-style</td>
+</tr>
+<tr>
+<td>Backfills</td>
+<td>Built-in, by data interval</td>
+<td>Partition-aware</td>
+<td>By parameterized runs</td>
+<td>Supported, less central</td>
+</tr>
+<tr>
+<td>Data awareness</td>
+<td>Assets (Airflow 3), sensors</td>
+<td>Native (freshness, checks, lineage)</td>
+<td>Events and automations</td>
+<td>Block tests, sensors</td>
+</tr>
+<tr>
+<td>Typical strength</td>
+<td>Ecosystem, maturity, hiring</td>
+<td>Asset lineage and quality</td>
+<td>Low-ceremony Python</td>
+<td>Fast interactive building</td>
+</tr>
+<tr>
+<td>Typical risk</td>
+<td>Operational complexity, task-centric sprawl</td>
+<td>Learning the asset model</td>
+<td>Graph clarity with heavy dynamism</td>
+<td>Scale and production discipline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to choose.</strong> List your must-haves — backfill style, data awareness, deployment target (Kubernetes, managed service), team skills, existing ecosystem — and build the same three-step pipeline in your top two candidates. Measure how long it takes to add a failing check, run a seven-day backfill, and find out why a run failed. Product capabilities change quickly; verify current documentation rather than relying on comparison tables, including this one.</p>
+<h2 id="connection-to-the-governed-analytics-assistant">Connection to the governed analytics assistant<a class="headerlink" href="#connection-to-the-governed-analytics-assistant" title="Permanent link">&para;</a></h2>
+<p>The assistant is only as trustworthy as its freshest certified data. Whatever orchestrator you choose, make it publish a machine-readable status — "<code>fct_orders</code> complete through 2026-11-16, checks passed" — that the assistant reads before answering. If the latest run failed or is late, the assistant should say so ("data is current through 2026-11-15") rather than answer silently from stale tables. Refreshing the semantic-layer cache should be the last step of the pipeline, not a separate clock-based job.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Schedule <code>run_orders.sh</code> with cron, including a lock, UTC handling, failure exit codes, and a heartbeat file. Make it fail once and confirm you would notice.</li>
+<li>Implement the same four-step pipeline in two of Airflow, Dagster, Prefect, or Mage (all can run locally or in Docker).</li>
+<li>In each, simulate a transient failure in <code>extract_orders</code> (retry succeeds) and a contract failure in <code>validate_orders</code> (no retry, clear error).</li>
+<li>Backfill 2026-11-01 to 2026-11-07 with at most two concurrent days and confirm partitions are not duplicated.</li>
+<li>Emit a freshness status file or table at the end of each run.</li>
+</ol>
+<p><strong>Completion criteria.</strong></p>
+<ul>
+<li>A cron setup with documented failure detection, and a written reason for moving beyond it.</li>
+<li>Two working implementations with retries, a non-retried validation failure, and a successful backfill.</li>
+<li>Row counts per partition identical after running the backfill twice.</li>
+<li>A one-page tool decision with the measured times for the three tasks above.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

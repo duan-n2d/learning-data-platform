@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dự án 2 - Chatbot Text2SQL | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Xây chatbot chuyển câu hỏi nghiệp vụ thành SQL đã kiểm định." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link active" style="" href="../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../projects/project-2-text2sql-chatbot.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="du-an-2-chatbot-text2sql">Dự án 2 - Chatbot Text2SQL<a class="headerlink" href="#du-an-2-chatbot-text2sql" title="Permanent link">&para;</a></h1>
+<h2 id="muc-tieu">Mục tiêu<a class="headerlink" href="#muc-tieu" title="Permanent link">&para;</a></h2>
+<p>Xây trợ lý phân tích nhỏ, trả lời một tập câu hỏi nghiệp vụ giới hạn dựa trên mart của Dự án 1. Xem đây là sản phẩm chỉ đọc có giới hạn rõ ràng, không phải giao diện SQL đa năng.</p>
+<h2 id="vi-sao-can-du-an-nay">Vì sao cần dự án này?<a class="headerlink" href="#vi-sao-can-du-an-nay" title="Permanent link">&para;</a></h2>
+<p>Text2SQL không chỉ là sinh SQL. Hệ thống cần logic nghiệp vụ đúng, định nghĩa đáng tin cậy và kiểm định trước khi chạy. Một câu trả lời trôi chảy vẫn có thể sai nếu chọn nhầm metric, ngày hoặc đường join.</p>
+<h2 id="kien-truc">Kiến trúc<a class="headerlink" href="#kien-truc" title="Permanent link">&para;</a></h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>Câu hỏi người dùng
+-&gt; tra cứu ngữ cảnh ngữ nghĩa
+-&gt; sinh SQL
+-&gt; parse và kiểm định chính sách
+-&gt; dry-run / ước tính chi phí
+-&gt; thực thi trên kho dữ liệu chỉ đọc
+-&gt; định dạng kết quả kèm provenance
+</code></pre></div>
+
+<h2 id="xac-inh-pham-vi-uoc-ho-tro">Xác định phạm vi được hỗ trợ<a class="headerlink" href="#xac-inh-pham-vi-uoc-ho-tro" title="Permanent link">&para;</a></h2>
+<p>Bắt đầu với 3-5 metric đã được rà soát và một vài dimension. Với mỗi metric, ghi lại:</p>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Câu hỏi cần chốt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tên và chủ sở hữu</td>
+<td>Ai duyệt thay đổi định nghĩa?</td>
+</tr>
+<tr>
+<td>Grain</td>
+<td>Metric tính theo đơn, dòng hàng, khách hay ngày?</td>
+</tr>
+<tr>
+<td>Biểu thức</td>
+<td>Model và cột đáng tin nào hiện thực metric?</td>
+</tr>
+<tr>
+<td>Bộ lọc</td>
+<td>Loại trạng thái, kênh hay bản ghi thử nghiệm nào?</td>
+</tr>
+<tr>
+<td>Cơ sở thời gian</td>
+<td>Timestamp nào xác định kỳ báo cáo?</td>
+</tr>
+<tr>
+<td>Tính cộng gộp</td>
+<td>Có thể cộng theo thời gian, khách hàng, tiền tệ không?</td>
+</tr>
+<tr>
+<td>Ví dụ</td>
+<td>Câu hỏi tự nhiên nào và kết quả kỳ vọng nào là chuẩn?</td>
+</tr>
+</tbody>
+</table>
+<p>Không để model tự nghĩ ra đường join. Chỉ cung cấp quan hệ đã khai báo trong mô hình ngữ nghĩa; metric mơ hồ phải nằm ngoài phạm vi cho tới khi chủ sở hữu giải quyết.</p>
+<h2 id="ranh-gioi-kiem-inh">Ranh giới kiểm định<a class="headerlink" href="#ranh-gioi-kiem-inh" title="Permanent link">&para;</a></h2>
+<p>Dùng SQL parser và danh tính database chỉ có quyền trên schema được duyệt. Validator phải từ chối nhiều statement, thao tác ghi, DDL, relation ngoài danh sách, cột lạ và truy vấn không giới hạn. Kiểm tra từ khóa đơn thuần không phải ranh giới bảo mật: cú pháp lồng nhau và khác biệt dialect cần parser cùng quyền database làm nhiều lớp phòng vệ.</p>
+<p>Trước khi chạy, đặt timeout và giới hạn số dòng; dùng dry-run hoặc query-plan của kho nếu có. Không đưa thông tin xác thực cho model. Ghi log câu hỏi, mã ngữ cảnh ngữ nghĩa, phiên bản model/prompt, kết quả kiểm định, query ID và độ trễ; hạn chế lưu nội dung nhạy cảm trong truy vấn/kết quả.</p>
+<h2 id="ke-hoach-anh-gia">Kế hoạch đánh giá<a class="headerlink" href="#ke-hoach-anh-gia" title="Permanent link">&para;</a></h2>
+<p>Tạo bộ câu hỏi có phiên bản, kèm metric, bộ lọc, khoảng thời gian và kết quả kỳ vọng. Bao gồm:</p>
+<ul>
+<li>Tra cứu trực tiếp, so sánh thời gian, xếp hạng và nhiều bộ lọc.</li>
+<li>Cách diễn đạt mơ hồ cần hỏi lại.</li>
+<li>Metric không hỗ trợ và bảng ngoài phạm vi cần bị từ chối.</li>
+<li>Ngày biên, kết quả rỗng, NULL và trường hợp đồng hạng.</li>
+<li>Đầu vào tìm cách ghi đè quy tắc hoặc yêu cầu dữ liệu riêng tư.</li>
+</ul>
+<p>Theo dõi riêng tỷ lệ thực thi thành công, độ đúng kết quả, vi phạm chính sách, chất lượng hỏi lại, độ trễ và chi phí. So khớp SQL chính xác thường quá khắt khe; hãy so sánh kết quả và xác minh truy vấn tuân thủ hợp đồng metric.</p>
+<h2 id="san-pham-ban-giao">Sản phẩm bàn giao<a class="headerlink" href="#san-pham-ban-giao" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Định nghĩa metric ngữ nghĩa</li>
+<li>Mẫu prompt</li>
+<li>SQL validator</li>
+<li>Bộ câu hỏi đánh giá</li>
+<li>UI web hoặc Streamlit</li>
+<li>Báo cáo phân tích lỗi</li>
+<li>Vai trò database chỉ đọc, timeout và giới hạn kết quả</li>
+<li>Audit event chứa mã model, prompt, metric và truy vấn</li>
+<li>Trạng thái từ chối/hỏi làm rõ rõ ràng trong UI</li>
+</ul>
+<h2 id="tieu-chi-nghiem-thu">Tiêu chí nghiệm thu<a class="headerlink" href="#tieu-chi-nghiem-thu" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Câu hỏi được hỗ trợ trả kết quả đúng trên database kiểm thử cố định.</li>
+<li>Câu hỏi mơ hồ/ngoài phạm vi không tạo metric đoán mò hoặc chạy không an toàn.</li>
+<li>Vai trò thực thi không thể ghi dữ liệu hoặc đọc ngoài schema được duyệt.</li>
+<li>Mỗi câu trả lời hiển thị định nghĩa metric, kỳ thời gian và bộ lọc liên quan.</li>
+<li>Có thể chạy lại đánh giá sau khi đổi prompt, model hoặc định nghĩa ngữ nghĩa.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

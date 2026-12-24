@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataOps, CI/CD, and Infrastructure as Code | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Apply version control, automated testing, continuous deployment, data branching, and Terraform to data pipelines and platforms." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="dataops-cicd-and-infrastructure-as-code">DataOps, CI/CD, and Infrastructure as Code<a class="headerlink" href="#dataops-cicd-and-infrastructure-as-code" title="Permanent link">&para;</a></h1>
+<p>A data platform changes constantly: new models, edited metric definitions, new sources, bigger clusters. DataOps is the discipline of making those changes small, reviewed, tested, and reversible. This page covers the practice, the automation that enforces it (CI/CD), how the same ideas apply to data itself (data as code), and how infrastructure is managed the same way (IaC and Terraform).</p>
+<p>Assumption used in examples: a Git repository containing dbt models, semantic-layer YAML, orchestrator code, assistant evaluation fixtures, and a <code>infra/</code> folder with Terraform.</p>
+<h2 id="dataops">DataOps<a class="headerlink" href="#dataops" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> DataOps applies DevOps and lean practices to data work: version control for everything, automated testing, continuous integration and deployment, environment separation, observability, and short feedback loops between data producers and consumers. Its goal is to deliver reliable data changes quickly — speed and quality together, not one at the expense of the other.</p>
+<p><strong>How it works.</strong> In practice, a DataOps workflow looks like this:</p>
+<ol>
+<li>Every change (SQL model, metric, DAG, permission, infrastructure) starts as a branch and a pull request.</li>
+<li>Automated checks run on the pull request: lint, compile, unit tests, data tests on a sample or isolated environment, and impact analysis on downstream models and dashboards.</li>
+<li>A reviewer from the owning team approves.</li>
+<li>Merging deploys automatically to production, with data checks gating publication.</li>
+<li>Production is observed (freshness, volume, schema, test failures, cost), and incidents feed back into new tests.</li>
+</ol>
+<p><strong>Concrete example (illustrative definition of done for a data change).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>[ ] Model and metric changes in Git, reviewed by domain owner
+[ ] CI green: lint, compile, unit tests, data tests on changed models + downstream
+[ ] Assistant evaluation suite unchanged or improved for affected metrics
+[ ] Backfill plan written if history changes
+[ ] Monitors and owner metadata updated
+[ ] Rollback step known (revert commit, restore snapshot, or reset branch)
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Buying a tool and calling it DataOps; tests that only check schema, not values; manual hotfixes in production that never reach Git; CI so slow that people bypass it.</p>
+<p><strong>Validation.</strong> Track lead time from pull request to production, change failure rate, mean time to restore after a data incident, and the share of incidents caught by tests before users noticed.</p>
+<h3 id="dataops-vs-mlops">DataOps vs. MLOps<a class="headerlink" href="#dataops-vs-mlops" title="Permanent link">&para;</a></h3>
+<p>DataOps and MLOps share the same underlying principles — automation, collaboration, standardization, and observability — applied to different scopes. DataOps applies DevOps-style practices across the full data lifecycle: ingestion, transformation, modeling, testing, and serving. MLOps applies the same philosophy specifically to the machine learning model lifecycle: training, versioning, deployment, and drift monitoring.</p>
+<p>The boundary is not a hard line. A model's training pipeline — the queries and transformations that build its feature set — is itself a DataOps concern: it needs version control, tests, and CI like any other pipeline. MLOps starts once there is a model artifact to version, deploy, and monitor for drift. A platform that only does DataOps can build reliable features but has no answer for "which model version is serving traffic, and is its accuracy degrading"; a platform that only does MLOps has nothing reliable to train on if the upstream data pipeline is not already under DataOps discipline.</p>
+<h2 id="cicd-for-data">CI/CD for Data<a class="headerlink" href="#cicd-for-data" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> CI/CD for data applies continuous integration (automatically building and testing every change) and continuous delivery or deployment (automatically releasing tested changes) to pipelines, SQL models, semantic definitions, and platform code.</p>
+<p><strong>How it works.</strong> Data CI differs from application CI because correctness depends on data, not just code. Common techniques:</p>
+<ul>
+<li><strong>Isolated environments</strong>: build changed models into a per-pull-request schema or a branch of the catalog.</li>
+<li><strong>Slim builds</strong>: build only modified models and their downstream dependents, deferring unchanged upstream references to production artifacts.</li>
+<li><strong>Data tests</strong>: uniqueness, not-null, accepted values, relationships, row-count and reconciliation tests.</li>
+<li><strong>Diffs</strong>: compare the changed model's output to production (row counts, changed values, distribution shifts).</li>
+<li><strong>Semantic and AI checks</strong>: validate metric YAML and run the assistant's golden-question suite when metrics change.</li>
+</ul>
+<p><strong>Concrete example (illustrative GitHub Actions workflow).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>data-ci
+<span style="color: #008000; font-weight: bold">on</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">pull_request</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">paths</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;models/**&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;semantic/**&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;evals/**&quot;</span>]
+
+<span style="color: #008000; font-weight: bold">jobs</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">build-and-test</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">runs-on</span>:<span style="color: #bbbbbb"> </span>ubuntu-latest
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">env</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">DBT_TARGET</span>:<span style="color: #bbbbbb"> </span>ci
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">CI_SCHEMA</span>:<span style="color: #bbbbbb"> </span>pr_${{ github.event.pull_request.number }}
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">steps</span>:
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">uses</span>:<span style="color: #bbbbbb"> </span>actions/checkout@v4
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">uses</span>:<span style="color: #bbbbbb"> </span>actions/setup-python@v5
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">with</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> python-version</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;3.12&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>pip install -r requirements.lock
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Lint SQL
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>sqlfluff lint models/
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Fetch production manifest for state comparison
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>./scripts/download_prod_manifest.sh prod-artifacts/
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Build and test changed models plus downstream
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>dbt build --select state:modified+ --defer --state prod-artifacts/
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Validate semantic definitions
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>./scripts/validate_semantic_layer.sh<span style="color: #bbbbbb">      </span><span style="color: #3D7B7B; font-style: italic"># e.g. MetricFlow config validation</span>
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Assistant golden questions
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>python -m evals.run --suite text2sql_golden --fail-under 0.95
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>Drop CI schema
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">if</span>:<span style="color: #bbbbbb"> </span>always()
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>./scripts/drop_schema.sh &quot;$CI_SCHEMA&quot;
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> CI that uses tiny fixtures and misses production-scale issues; tests passing on an empty table; secrets for production exposed to pull-request jobs from forks; leftover CI schemas accumulating cost; flaky tests that teach people to re-run until green.</p>
+<p><strong>Validation.</strong> Introduce a known bad change (duplicate key, renamed column used downstream, metric formula error) and confirm CI blocks it; review CI duration and cost monthly; use least-privilege credentials for CI.</p>
+<h2 id="continuous-deployment-cd">Continuous Deployment (CD)<a class="headerlink" href="#continuous-deployment-cd" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Continuous deployment releases every change that passes the automated pipeline to production with no manual approval step. It differs from <strong>continuous delivery</strong>, where every change is kept <em>releasable</em> but a person decides when to release.</p>
+<p><strong>How it works.</strong> For data, deployment means more than copying code: new model versions must be built, possibly backfilled, validated, and then made visible. Safe patterns include:</p>
+<ul>
+<li><strong>Blue/green or write-audit-publish</strong>: build into a staging schema or branch, run checks, then swap or merge atomically.</li>
+<li><strong>Versioned models</strong>: publish <code>fct_orders_v2</code> alongside <code>v1</code> and migrate consumers before retiring <code>v1</code>.</li>
+<li><strong>Feature flags for metrics</strong>: ship a new metric definition hidden, compare, then expose.</li>
+</ul>
+<p><strong>Concrete example (illustrative deploy job on merge).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">on</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">push</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">branches</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">main</span>]
+<span style="color: #008000; font-weight: bold">jobs</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">deploy</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">runs-on</span>:<span style="color: #bbbbbb"> </span>ubuntu-latest
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">environment</span>:<span style="color: #bbbbbb"> </span>production<span style="color: #bbbbbb">        </span><span style="color: #3D7B7B; font-style: italic"># holds prod secrets; add required reviewers here for continuous *delivery*</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">steps</span>:
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">uses</span>:<span style="color: #bbbbbb"> </span>actions/checkout@v4
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>pip install -r requirements.lock
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>dbt build --target prod_staging --select state:modified+ --state prod-artifacts/
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>python scripts/audit_staging.py --max-row-change-pct 5
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>python scripts/publish.py --from prod_staging --to prod<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic"># atomic swap</span>
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">run</span>:<span style="color: #bbbbbb"> </span>python scripts/upload_manifest.py prod-artifacts/
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Fully automatic deployment of changes that rewrite history (a changed revenue definition silently alters last year's numbers); deployment succeeding while the backfill fails; no rollback path for data.</p>
+<p><strong>Validation.</strong> Decide explicitly which change types may deploy continuously (new columns, new tests) and which require continuous delivery with a human gate (metric definition changes, backfills, deletions). Practise rollback.</p>
+<h2 id="data-as-code">Data as Code<a class="headerlink" href="#data-as-code" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Data as code applies Git-like workflows — branches, commits, tags, merges, and reverts — to the data itself, not only to the code that produces it. With a versioned catalog or table format you can build on an isolated branch, validate, and merge atomically into the production view.</p>
+<p><strong>How it works.</strong> Several layers provide this:</p>
+<ul>
+<li><strong>Table formats</strong>: Apache Iceberg supports snapshots, branches, and tags per table; Delta Lake supports time travel by version.</li>
+<li><strong>Versioned catalogs</strong>: Project Nessie versions a whole catalog of Iceberg tables, so a branch can hold coordinated changes to many tables and merge them together.</li>
+<li><strong>Object-store versioning</strong>: lakeFS provides Git-like branches over files in object storage.</li>
+</ul>
+<p>The common pattern is <strong>write-audit-publish (WAP)</strong>: write to a branch, audit with data tests, publish by merging or fast-forwarding.</p>
+<p><strong>Concrete example (illustrative, Iceberg branch with Spark SQL).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- 0. One-time: allow write-audit-publish on the table</span>
+<span style="color: #008000; font-weight: bold">ALTER</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TABLE</span><span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">SET</span><span style="color: #bbbbbb"> </span>TBLPROPERTIES<span style="color: #bbbbbb"> </span>(<span style="color: #BA2121">&#39;write.wap.enabled&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;true&#39;</span>);
+
+<span style="color: #3D7B7B; font-style: italic">-- 1. Create an audit branch for today&#39;s load</span>
+<span style="color: #008000; font-weight: bold">ALTER</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TABLE</span><span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">CREATE</span><span style="color: #bbbbbb"> </span>BRANCH<span style="color: #bbbbbb"> </span>audit_20261117;
+
+<span style="color: #3D7B7B; font-style: italic">-- 2. Point writes at the branch (Spark session config), then run the normal job</span>
+<span style="color: #008000; font-weight: bold">SET</span><span style="color: #bbbbbb"> </span>spark.wap.branch<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>audit_20261117;
+<span style="color: #008000; font-weight: bold">INSERT</span><span style="color: #bbbbbb"> </span>OVERWRITE<span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>lake.staging.orders_20261117;
+
+<span style="color: #3D7B7B; font-style: italic">-- 3. Audit the branch (read it explicitly)</span>
+<span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>),<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #008000; font-weight: bold">distinct</span><span style="color: #bbbbbb"> </span>order_id)
+<span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">VERSION</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AS</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">OF</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;audit_20261117&#39;</span>;
+
+<span style="color: #3D7B7B; font-style: italic">-- 4. Publish atomically if checks pass</span>
+<span style="color: #008000; font-weight: bold">CALL</span><span style="color: #bbbbbb"> </span>lake.<span style="color: #008000; font-weight: bold">system</span>.fast_forward(<span style="color: #BA2121">&#39;analytics.fct_orders&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;main&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;audit_20261117&#39;</span>);
+</code></pre></div>
+
+<p>For changes spanning several tables (facts and dimensions that must stay consistent), a catalog-level branch such as Nessie's is safer than per-table branches.</p>
+<p><strong>Failure modes.</strong> Branches left open forever and diverging; readers accidentally pointed at a non-main branch; retention or snapshot expiry removing the version you planned to roll back to; assuming branching makes copies free for every engine (support varies).</p>
+<p><strong>Validation.</strong> Test the rollback (reset <code>main</code> to a previous snapshot) on a non-production table; monitor branch count and age; confirm every consumer, including BI tools and the assistant, reads <code>main</code> or a pinned tag explicitly.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> Versioned data lets you pin evaluation runs to a tag (for example <code>eval_2026_11</code>) so a change in assistant accuracy can be attributed to the model, the prompt, or the data. It also allows answers to carry provenance such as "computed from snapshot 8812 of <code>fct_orders</code>".</p>
+<h2 id="infrastructure-as-code-iac">Infrastructure as Code (IaC)<a class="headerlink" href="#infrastructure-as-code-iac" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Infrastructure as code defines servers, networks, storage, databases, permissions, and managed services in version-controlled files and applies them with tools, instead of clicking in consoles.</p>
+<p><strong>How it works.</strong> Tools are either <strong>declarative</strong> (you describe the desired end state and the tool works out the changes — Terraform/OpenTofu, AWS CloudFormation, Pulumi in many uses) or <strong>imperative</strong> (scripts that perform steps in order). Declarative tools compare desired state, recorded state, and real state, then plan the difference. Benefits are reproducible environments, code review for infrastructure changes, and an audit trail.</p>
+<p><strong>Failure modes.</strong> <strong>Drift</strong>: someone changes a resource manually and the code no longer reflects reality; secrets committed to the repository; one huge configuration where any change risks everything; production and development defined by copy-paste instead of shared modules.</p>
+<p><strong>Validation.</strong> Run <code>plan</code> in CI for every pull request and review it; detect drift on a schedule; scan configurations with policy tools (for example checks that buckets are not public and encryption is on).</p>
+<h2 id="terraform">Terraform<a class="headerlink" href="#terraform" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Terraform, created by HashiCorp (now part of IBM), is a declarative IaC tool using the HashiCorp Configuration Language (HCL). After a 2023 license change, the community fork <strong>OpenTofu</strong> became an open-source alternative with largely compatible syntax.</p>
+<p><strong>How it works.</strong></p>
+<ul>
+<li><strong>Providers</strong> are plugins that talk to APIs (AWS, Google Cloud, Azure, Snowflake, Databricks, Kubernetes, and many more).</li>
+<li><strong>Resources</strong> declare objects to manage; <strong>data sources</strong> read existing ones; <strong>modules</strong> package reusable groups.</li>
+<li><strong>State</strong> records which real objects correspond to which resources. Store it in a remote backend with locking, never only on a laptop.</li>
+<li><code>terraform plan</code> shows proposed changes; <code>terraform apply</code> executes them.</li>
+</ul>
+<p><strong>Concrete example (illustrative, AWS lakehouse storage and catalog).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000">terraform</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000">required_providers</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000">aws</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #687822">source</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;hashicorp/aws&quot;, version = &quot;~&gt; 5.0&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span>}
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">backend</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;s3&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #687822">bucket</span><span style="color: #bbbbbb">       </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;acme-tf-state&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #687822">key</span><span style="color: #bbbbbb">          </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;lakehouse/prod.tfstate&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #687822">region</span><span style="color: #bbbbbb">       </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;eu-west-1&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #687822">use_lockfile</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span><span style="color: #3D7B7B; font-style: italic">      # S3-native state locking in recent versions</span>
+<span style="color: #bbbbbb">  </span>}
+}
+
+<span style="color: #008000; font-weight: bold">resource</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">&quot;aws_s3_bucket&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;lake&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #687822">bucket</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;acme-lake-prod&quot;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000">tags</span><span style="color: #bbbbbb">   </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #687822">owner</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;data-platform&quot;, env = &quot;prod&quot;</span><span style="color: #bbbbbb"> </span>}
+}
+
+<span style="color: #008000; font-weight: bold">resource</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">&quot;aws_s3_bucket_versioning&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;lake&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #687822">bucket</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">aws_s3_bucket.lake.id</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000">versioning_configuration</span><span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #687822">status</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Enabled&quot;</span><span style="color: #bbbbbb"> </span>}
+}
+
+<span style="color: #008000; font-weight: bold">resource</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">&quot;aws_s3_bucket_public_access_block&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;lake&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #687822">bucket</span><span style="color: #bbbbbb">                  </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">aws_s3_bucket.lake.id</span>
+<span style="color: #bbbbbb">  </span><span style="color: #687822">block_public_acls</span><span style="color: #bbbbbb">       </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span>
+<span style="color: #bbbbbb">  </span><span style="color: #687822">block_public_policy</span><span style="color: #bbbbbb">     </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span>
+<span style="color: #bbbbbb">  </span><span style="color: #687822">ignore_public_acls</span><span style="color: #bbbbbb">      </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span>
+<span style="color: #bbbbbb">  </span><span style="color: #687822">restrict_public_buckets</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #880000">true</span>
+}
+
+<span style="color: #008000; font-weight: bold">resource</span><span style="color: #bbbbbb"> </span><span style="color: #0000FF; font-weight: bold">&quot;aws_glue_catalog_database&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #19177C">&quot;analytics&quot;</span><span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">  </span><span style="color: #687822">name</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;analytics&quot;</span>
+}
+</code></pre></div>
+
+<p>A CI job runs <code>terraform fmt -check</code>, <code>terraform validate</code>, and <code>terraform plan</code>, posts the plan to the pull request, and only an approved merge runs <code>apply</code> with production credentials.</p>
+<p><strong>Failure modes.</strong> A plan that shows "destroy and recreate" on a storage bucket or database because a name changed (use <code>lifecycle { prevent_destroy = true }</code> on critical data stores); concurrent applies corrupting state without locking; provider version upgrades changing behavior; secrets ending up in state files (state must be encrypted and access-controlled).</p>
+<p><strong>Validation.</strong> Read every plan for <code>destroy</code> actions before approving; pin provider versions; test modules in a sandbox account; run scheduled drift detection with <code>terraform plan -detailed-exitcode</code>.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> The assistant's access boundary is infrastructure: the read-only database role, network rules, secret storage, and log retention. Define them in Terraform so a reviewer can see exactly what the assistant may touch, and so an accidental grant of write access shows up as a reviewable diff.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Put your Project 1 dbt project, semantic YAML, and a Terraform folder in one repository.</li>
+<li>Add a GitHub Actions workflow that lints, builds changed models into a per-PR schema, runs tests, and runs five assistant golden questions.</li>
+<li>Open three pull requests with deliberate bugs (duplicate key, broken downstream reference, wrong metric filter) and confirm each is blocked.</li>
+<li>Implement write-audit-publish with an Iceberg branch, Nessie, lakeFS, or a staging-schema swap, and practise one rollback.</li>
+<li>Manage one storage bucket and one read-only database role with Terraform; change something manually and detect the drift.</li>
+</ol>
+<p><strong>Completion criteria.</strong></p>
+<ul>
+<li>CI links for one green and three intentionally red pull requests.</li>
+<li>A written policy listing which change types deploy continuously and which need a human gate.</li>
+<li>Evidence of a successful audit failure (bad data never reached <code>main</code>) and a successful rollback.</li>
+<li>A Terraform plan output for the assistant's read-only access, reviewed in a pull request, plus a drift detection result.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

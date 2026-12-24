@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ingestion, CDC, and Streaming | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Select batch, incremental, and change-capture patterns and make their delivery guarantees explicit." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="ingestion-cdc-and-streaming">Ingestion, CDC, and Streaming<a class="headerlink" href="#ingestion-cdc-and-streaming" title="Permanent link">&para;</a></h1>
+<p>Ingestion moves source data across a boundary. The design must preserve identity, event time, schema context, and enough progress information to recover without silently losing or duplicating records.</p>
+<h2 id="full-load-incremental-load-and-cdc">Full load, incremental load, and CDC<a class="headerlink" href="#full-load-incremental-load-and-cdc" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A <strong>full snapshot</strong> copies the current source state. It is simple to reason about for small datasets but can be expensive and may not preserve deleted or intermediate records.</li>
+<li>A <strong>watermark-based incremental load</strong> reads records newer than a timestamp or sequence. It is efficient when the source has a reliable update field; late updates and clock issues require a lookback or reconciliation strategy.</li>
+<li><strong>Change data capture (CDC)</strong> reads inserts, updates, and deletes from database change logs or an equivalent source mechanism. It can preserve change order and transaction metadata, but requires careful offset management, schema handling, and delete semantics.</li>
+</ul>
+<p>Two more named delta-load strategies cover sources without CDC support or where capturing deletes matters more than freshness:</p>
+<ul>
+<li><strong>Trigger-based delta capture</strong> adds database triggers that write every inserted, updated, or deleted row into a dedicated change-log table as the write happens. <em>Pro:</em> it captures deletes reliably without needing access to the database's internal transaction log. <em>Con:</em> it adds write load directly on the source system (each business write now triggers a second write), and the change-log table itself can become a bottleneck or a new single point of contention under high write volume.</li>
+<li><strong>Full-scan hash-and-compare reconciliation</strong> reads the entire source table on each run, computes a hash per row (or per business key), and compares those hashes against the previous run's stored hashes to detect changed, new, and deleted rows. <em>Pro:</em> it works against any source, with no CDC, trigger, or log access required. <em>Con:</em> it is expensive at scale because it rescans and rehashes the full table every run, so it is only practical for small-to-medium tables.</li>
+</ul>
+<p>Choose based on source capability, freshness needs, volume, history requirements, and operational skill. CDC is not automatically more correct than a well-designed batch snapshot, and these two fallback strategies trade freshness and efficiency for reliability on sources that cannot support CDC.</p>
+<h2 id="etl-elt-and-movement-patterns">ETL, ELT, and movement patterns<a class="headerlink" href="#etl-elt-and-movement-patterns" title="Permanent link">&para;</a></h2>
+<p>ETL transforms before loading into the analytical destination. ELT lands source-shaped data first and transforms it using destination compute. A hybrid approach may validate, filter, tokenize, or minimize sensitive data before landing, then apply reusable transformations later.</p>
+<p>Reverse ETL publishes selected, governed analytical attributes back to operational tools. Treat it as a separate serving path with explicit ownership, freshness, write permissions, reconciliation, and a way to stop or roll back updates.</p>
+<h2 id="delivery-semantics-and-idempotency">Delivery semantics and idempotency<a class="headerlink" href="#delivery-semantics-and-idempotency" title="Permanent link">&para;</a></h2>
+<p>A connector may deliver a record more than once, after a retry, or after an offset reset. Design consumers to deduplicate by a stable event or source key and to apply updates using source order or version. Keep source transaction IDs, log positions, and ingestion timestamps where useful for audit and recovery.</p>
+<p>“Exactly once” is scoped to a system and transaction boundary. End-to-end pipelines often cross systems with different commit protocols, so prefer explicit idempotency and reconciliation over relying on a broad exactly-once claim.</p>
+<h2 id="event-time-processing-time-and-streaming">Event time, processing time, and streaming<a class="headerlink" href="#event-time-processing-time-and-streaming" title="Permanent link">&para;</a></h2>
+<p>Event time is when an event occurred according to the source; processing time is when the pipeline handled it. Streaming systems use windows and watermarks to decide how long to wait for late events. Define what happens when an event arrives after the allowed lateness: update prior aggregates, emit a correction, route it for review, or reject it.</p>
+<p>A distributed log such as Kafka can decouple producers and consumers and retain ordered records per partition. Partition keys affect ordering and parallelism. Understand retention, consumer offsets, replay, backpressure, and poison-message handling before treating a topic as a durable source of truth.</p>
+<h2 id="schema-change-and-contract-handling">Schema change and contract handling<a class="headerlink" href="#schema-change-and-contract-handling" title="Permanent link">&para;</a></h2>
+<p>Classify schema changes as compatible, conditionally compatible, or breaking for actual producers and consumers. Additive fields can still break strict parsers; renamed or retyped fields can silently change meaning. Use versioned contracts or a schema registry when multiple producers and consumers need coordinated evolution. Validate the incoming schema and make drift visible before downstream models publish.</p>
+<h2 id="backfills-and-reconciliation">Backfills and reconciliation<a class="headerlink" href="#backfills-and-reconciliation" title="Permanent link">&para;</a></h2>
+<p>A backfill reprocesses a declared event-time range using a known source snapshot or replayable log. Specify how outputs are replaced or merged, how concurrent scheduled runs are prevented from overwriting each other, and how totals are reconciled. Record the code and schema versions used so the result can be explained later.</p>
+<h2 id="deeper-lessons">Deeper lessons<a class="headerlink" href="#deeper-lessons" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="event-streaming-platforms.html">Event streaming platforms</a>: queues vs pub/sub vs logs, Apache Kafka internals, Schema Registry compatibility modes, and Pulsar, Redpanda, Confluent, and Fluss.</li>
+<li><a href="stream-processing-flink.html">Stream processing with Flink</a>: checkpoints, Iceberg commits, streaming analytics, and micro-batching vs continuous processing.</li>
+<li><a href="cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>: log-based capture into Iceberg, replication, and zero-ETL.</li>
+<li><a href="managed-and-open-ingestion-tools.html">Managed and open ingestion tools</a>: Airbyte, Fivetran, and dlt.</li>
+<li><a href="api-and-event-ingestion.html">API and event ingestion</a>: REST, GraphQL, webhooks, and event sourcing.</li>
+<li><a href="streaming-architectures-and-recovery.html">Streaming architectures and recovery</a>: Lambda vs Kappa, dead letter queues, and replays.</li>
+</ul>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Design ingestion for a source that updates order status and can delete test records. Compare a daily snapshot, timestamp watermark, and CDC log. Define keys, delete handling, offsets, late arrivals, schema change policy, replay range, deduplication, and a reconciliation check. State the freshness requirement that would justify streaming over batch.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

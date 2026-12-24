@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Containers and Kubernetes for Data | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Package data jobs with Docker for reproducible runs, and use Kubernetes to schedule, isolate, and scale pipelines, Spark, and AI services." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="containers-and-kubernetes-for-data">Containers and Kubernetes for Data<a class="headerlink" href="#containers-and-kubernetes-for-data" title="Permanent link">&para;</a></h1>
+<p>"It works on my laptop" is a data problem too: a dbt run that depends on a specific adapter version, a Python job that needs a system library, an assistant service that must use the same SQL validator in tests and production. Containers make the runtime itself a versioned artifact. Kubernetes then runs many such containers reliably across a cluster.</p>
+<h2 id="containerization-docker">Containerization (Docker)<a class="headerlink" href="#containerization-docker" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Containerization packages an application together with its dependencies — language runtime, libraries, system packages, configuration defaults — into an <strong>image</strong> that runs the same way on any compatible host. A <strong>container</strong> is a running instance of an image. Docker popularized the tooling; images follow the open OCI standard, so other runtimes (containerd, Podman) can run them too.</p>
+<p><strong>How it works.</strong></p>
+<ul>
+<li>A <strong>Dockerfile</strong> lists build steps; each step creates a cached <strong>layer</strong>.</li>
+<li>Images are pushed to a <strong>registry</strong> (Docker Hub, GitHub Container Registry, a cloud registry) and identified by tag (<code>1.4.0</code>) and, immutably, by digest (<code>sha256:...</code>).</li>
+<li>At run time, the host kernel isolates the container's processes, filesystem, and network using namespaces and limits its resources using cgroups.</li>
+</ul>
+<p><strong>Containers vs virtual machines.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Container</th>
+<th>Virtual machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Isolation boundary</td>
+<td>Shares the host kernel</td>
+<td>Own guest OS and kernel on a hypervisor</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>Seconds or less</td>
+<td>Typically tens of seconds or more</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Megabytes to a few gigabytes</td>
+<td>Gigabytes</td>
+</tr>
+<tr>
+<td>Security isolation</td>
+<td>Weaker by default; harden carefully</td>
+<td>Stronger</td>
+</tr>
+<tr>
+<td>Typical data use</td>
+<td>Pipeline tasks, dbt runs, APIs, notebooks</td>
+<td>Databases, legacy apps, strong tenant isolation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Concrete example (illustrative Dockerfile for a dbt + validation job).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">python:3.12-slim</span>
+
+<span style="color: #3D7B7B; font-style: italic"># System packages only if needed; pin versions in the lock file, not here</span>
+<span style="color: #008000; font-weight: bold">RUN</span><span style="color: #bbbbbb"> </span>useradd<span style="color: #bbbbbb"> </span>--create-home<span style="color: #bbbbbb"> </span>--uid<span style="color: #bbbbbb"> </span><span style="color: #666666">10001</span><span style="color: #bbbbbb"> </span>runner
+<span style="color: #008000; font-weight: bold">WORKDIR</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">/app</span>
+
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>requirements.lock<span style="color: #bbbbbb"> </span>.
+<span style="color: #008000; font-weight: bold">RUN</span><span style="color: #bbbbbb"> </span>pip<span style="color: #bbbbbb"> </span>install<span style="color: #bbbbbb"> </span>--no-cache-dir<span style="color: #bbbbbb"> </span>-r<span style="color: #bbbbbb"> </span>requirements.lock
+
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>--chown<span style="color: #666666">=</span>runner:runner<span style="color: #bbbbbb"> </span>models/<span style="color: #bbbbbb"> </span>models/
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>--chown<span style="color: #666666">=</span>runner:runner<span style="color: #bbbbbb"> </span>semantic/<span style="color: #bbbbbb"> </span>semantic/
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>--chown<span style="color: #666666">=</span>runner:runner<span style="color: #bbbbbb"> </span>dbt_project.yml<span style="color: #bbbbbb"> </span>profiles.yml<span style="color: #bbbbbb"> </span>./
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>--chown<span style="color: #666666">=</span>runner:runner<span style="color: #bbbbbb"> </span>scripts/<span style="color: #bbbbbb"> </span>scripts/
+
+<span style="color: #008000; font-weight: bold">USER</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">runner</span>
+<span style="color: #008000; font-weight: bold">ENTRYPOINT</span><span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;dbt&quot;</span>]
+<span style="color: #008000; font-weight: bold">CMD</span><span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;build&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;--target&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;prod&quot;</span>]
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>docker<span style="color: #bbbbbb"> </span>build<span style="color: #bbbbbb"> </span>-t<span style="color: #bbbbbb"> </span>ghcr.io/acme/dbt-runner:1.4.0<span style="color: #bbbbbb"> </span>.
+docker<span style="color: #bbbbbb"> </span>run<span style="color: #bbbbbb"> </span>--rm<span style="color: #bbbbbb"> </span>--env-file<span style="color: #bbbbbb"> </span>.env.ci<span style="color: #bbbbbb"> </span>ghcr.io/acme/dbt-runner:1.4.0<span style="color: #bbbbbb"> </span>build<span style="color: #bbbbbb"> </span>--select<span style="color: #bbbbbb"> </span>marts
+</code></pre></div>
+
+<p><strong>Failure modes.</strong></p>
+<ul>
+<li><em>Unpinned bases and dependencies</em>: <code>FROM python:latest</code> and unpinned <code>pip install</code> make two builds of the "same" image differ.</li>
+<li><em>Secrets baked into layers</em>: an <code>.env</code> file copied into the image stays in its history even if deleted in a later step.</li>
+<li><em>Running as root</em>: increases the impact of a compromise.</li>
+<li><em>Bloated images</em>: slow pulls on every task start.</li>
+<li><em>Data inside the container</em>: anything written to the container filesystem disappears when it exits; write to object storage or a mounted volume.</li>
+<li><em>Timezone and locale assumptions</em>: slim images default to UTC and minimal locales — good for pipelines, but make it explicit.</li>
+</ul>
+<p><strong>Validation.</strong> Build in CI and scan images for known vulnerabilities; deploy by digest, not by mutable tag; run the container's tests inside the image itself; check that <code>docker history</code> shows no secrets; inject credentials at run time from a secret store.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> Package the assistant's SQL validator, policy checks, and evaluation runner into the same image used in CI and production. When an evaluation passes, you know the exact image digest that passed, and you can deploy that digest — not a rebuilt approximation.</p>
+<h2 id="kubernetes">Kubernetes<a class="headerlink" href="#kubernetes" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Kubernetes (often "K8s") is an open-source platform that schedules and manages containers across a cluster of machines. You declare the desired state — "run three replicas of this API", "run this batch job to completion" — and Kubernetes controllers continuously work to make reality match it, restarting failed containers and rescheduling work when nodes disappear. Managed versions include Amazon EKS, Google GKE, and Azure AKS.</p>
+<p><strong>How it works.</strong> Core objects that data teams use:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Purpose in a data platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod</td>
+<td>One or more containers scheduled together; the unit a task runs in</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Long-running services: the assistant API, Superset, Trino coordinators</td>
+</tr>
+<tr>
+<td>Job / CronJob</td>
+<td>Run-to-completion batch work, optionally on a cron schedule</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Separate teams or environments; attach quotas and policies</td>
+</tr>
+<tr>
+<td>ConfigMap / Secret</td>
+<td>Configuration and credentials injected at run time</td>
+</tr>
+<tr>
+<td>ServiceAccount + RBAC</td>
+<td>What a workload may do in the cluster; can map to cloud IAM roles</td>
+</tr>
+<tr>
+<td>Requests / limits</td>
+<td>CPU and memory reserved and capped per container</td>
+</tr>
+</tbody>
+</table>
+<p>Common data patterns:</p>
+<ul>
+<li><strong>Orchestrator task isolation</strong>: Airflow's <code>KubernetesPodOperator</code> or <code>KubernetesExecutor</code>, Dagster's and Prefect's Kubernetes run launchers and work pools — each task runs in its own pod with its own image and resources.</li>
+<li><strong>Spark on Kubernetes</strong>: Spark can use Kubernetes as its cluster manager, launching driver and executor pods; operators such as the Kubeflow Spark Operator manage Spark applications declaratively.</li>
+<li><strong>Model and AI services</strong>: inference servers and LLM gateways run as Deployments with autoscaling.</li>
+<li><strong>Platform services</strong>: query engines, BI tools, and catalogs, often installed with Helm charts.</li>
+</ul>
+<p><strong>Concrete example (illustrative Airflow task running in an isolated pod).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">airflow.providers.cncf.kubernetes.operators.pod</span> <span style="color: #008000; font-weight: bold">import</span> KubernetesPodOperator
+<span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">kubernetes.client</span> <span style="color: #008000; font-weight: bold">import</span> models <span style="color: #008000; font-weight: bold">as</span> k8s
+
+build_marts <span style="color: #666666">=</span> KubernetesPodOperator(
+    task_id<span style="color: #666666">=</span><span style="color: #BA2121">&quot;build_marts&quot;</span>,
+    name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;build-marts&quot;</span>,
+    namespace<span style="color: #666666">=</span><span style="color: #BA2121">&quot;data-pipelines&quot;</span>,
+    image<span style="color: #666666">=</span><span style="color: #BA2121">&quot;ghcr.io/acme/dbt-runner@sha256:3f1c...&quot;</span>,       <span style="color: #3D7B7B; font-style: italic"># pinned by digest</span>
+    arguments<span style="color: #666666">=</span>[<span style="color: #BA2121">&quot;build&quot;</span>, <span style="color: #BA2121">&quot;--select&quot;</span>, <span style="color: #BA2121">&quot;marts&quot;</span>, <span style="color: #BA2121">&quot;--vars&quot;</span>, <span style="color: #BA2121">&quot;{day: &#39;{{ ds }}&#39;}&quot;</span>],
+    service_account_name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;dbt-runner&quot;</span>,                    <span style="color: #3D7B7B; font-style: italic"># mapped to a least-privilege cloud role</span>
+    container_resources<span style="color: #666666">=</span>k8s<span style="color: #666666">.</span>V1ResourceRequirements(
+        requests<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;cpu&quot;</span>: <span style="color: #BA2121">&quot;500m&quot;</span>, <span style="color: #BA2121">&quot;memory&quot;</span>: <span style="color: #BA2121">&quot;1Gi&quot;</span>},
+        limits<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;memory&quot;</span>: <span style="color: #BA2121">&quot;2Gi&quot;</span>},
+    ),
+    get_logs<span style="color: #666666">=</span><span style="color: #008000; font-weight: bold">True</span>,
+    on_finish_action<span style="color: #666666">=</span><span style="color: #BA2121">&quot;delete_pod&quot;</span>,
+    retries<span style="color: #666666">=2</span>,
+)
+</code></pre></div>
+
+<p><strong>Concrete example (illustrative CronJob for a self-contained maintenance task).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">apiVersion</span>:<span style="color: #bbbbbb"> </span>batch/v1
+<span style="color: #008000; font-weight: bold">kind</span>:<span style="color: #bbbbbb"> </span>CronJob
+<span style="color: #008000; font-weight: bold">metadata</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>iceberg-compaction
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">namespace</span>:<span style="color: #bbbbbb"> </span>data-pipelines
+<span style="color: #008000; font-weight: bold">spec</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">schedule</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;30</span><span style="color: #19177C"> </span><span style="color: #BA2121">3</span><span style="color: #19177C"> </span><span style="color: #BA2121">*</span><span style="color: #19177C"> </span><span style="color: #BA2121">*</span><span style="color: #19177C"> </span><span style="color: #BA2121">*&quot;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">timeZone</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Etc/UTC&quot;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">concurrencyPolicy</span>:<span style="color: #bbbbbb"> </span>Forbid<span style="color: #bbbbbb">          </span><span style="color: #3D7B7B; font-style: italic"># no overlapping runs</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">jobTemplate</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">spec</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">backoffLimit</span>:<span style="color: #bbbbbb"> </span>2
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">activeDeadlineSeconds</span>:<span style="color: #bbbbbb"> </span>3600
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">template</span>:
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">spec</span>:
+<span style="color: #bbbbbb">          </span><span style="color: #008000; font-weight: bold">restartPolicy</span>:<span style="color: #bbbbbb"> </span>Never
+<span style="color: #bbbbbb">          </span><span style="color: #008000; font-weight: bold">serviceAccountName</span>:<span style="color: #bbbbbb"> </span>compaction
+<span style="color: #bbbbbb">          </span><span style="color: #008000; font-weight: bold">containers</span>:
+<span style="color: #bbbbbb">            </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>compact
+<span style="color: #bbbbbb">              </span><span style="color: #008000; font-weight: bold">image</span>:<span style="color: #bbbbbb"> </span>ghcr.io/acme/lake-maintenance@sha256:9ab2...
+<span style="color: #bbbbbb">              </span><span style="color: #008000; font-weight: bold">args</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;compact&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;--table&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;analytics.fct_orders&quot;</span>]
+<span style="color: #bbbbbb">              </span><span style="color: #008000; font-weight: bold">resources</span>:
+<span style="color: #bbbbbb">                </span><span style="color: #008000; font-weight: bold">requests</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> cpu</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;1&quot;</span>,<span style="color: #008000; font-weight: bold"> memory</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2Gi&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">                </span><span style="color: #008000; font-weight: bold">limits</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> memory</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;4Gi&quot;</span><span style="color: #bbbbbb"> </span>}
+</code></pre></div>
+
+<p>Note that <code>concurrencyPolicy: Forbid</code> and <code>activeDeadlineSeconds</code> solve exactly the overlap and runaway problems plain cron leaves to you (see <a href="orchestrators-compared.html">Cron and orchestrators compared</a>).</p>
+<p><strong>Failure modes.</strong></p>
+<ul>
+<li><em>OOMKilled</em>: memory limit too low for a data volume spike; the pod is killed and retried, possibly repeatedly.</li>
+<li><em>Pending pods</em>: requests exceed free capacity; jobs sit unscheduled while their SLA passes.</li>
+<li><em>Eviction and preemption</em>: spot or preemptible nodes vanish mid-task; non-idempotent tasks leave partial writes.</li>
+<li><em>Over-broad permissions</em>: a pipeline service account that can read every secret in the cluster.</li>
+<li><em>Operational overload</em>: a small team running a self-managed cluster for three jobs.</li>
+</ul>
+<p><strong>Validation.</strong> Watch pod events and exit reasons (<code>kubectl describe pod</code>, <code>kubectl get events</code>); alert on OOMKilled and long Pending durations; size requests from observed usage; review RBAC and network policies; run a node-drain drill to confirm tasks retry idempotently.</p>
+<p><strong>When not to use it.</strong> If your pipelines are a few scheduled jobs, a managed orchestrator, serverless containers, or a single VM with Docker is often simpler. Kubernetes pays off when you have many heterogeneous workloads, need strict isolation and resource control, or already operate a platform team.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> Run the assistant API in its own namespace, with a service account that can only reach the read-only database role and the semantic-layer service, network policies that block other egress, resource limits that cap cost, and replica counts that keep it available. Evaluation jobs can run as Kubernetes Jobs using the same image digest as the service.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Write a Dockerfile for your Project 1 dbt project (or ingestion job) that runs as a non-root user and pins dependencies.</li>
+<li>Build it twice from a clean cache and confirm the installed package list is identical; record the image digest.</li>
+<li>Run the image locally against your development warehouse with credentials injected at run time.</li>
+<li>Using a local cluster (kind, minikube, or k3d), run it as a Kubernetes Job with requests and limits, then lower the memory limit until it is OOMKilled and observe the failure.</li>
+<li>Convert one maintenance task to a CronJob with <code>concurrencyPolicy: Forbid</code> and a deadline.</li>
+</ol>
+<p><strong>Completion criteria.</strong></p>
+<ul>
+<li>A Dockerfile, an image digest, and a vulnerability scan report with findings triaged.</li>
+<li>Evidence that no secret appears in the image history.</li>
+<li>Job logs for one success and one OOMKilled failure, with your explanation and the corrected resource settings.</li>
+<li>A short note deciding whether Kubernetes is justified for your capstone, with the simpler alternative you compared.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mô hình hóa dữ liệu phân tích | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Thiết kế fact, dimension, grain và lịch sử cho phân tích đáng tin cậy." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/data-modeling.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="mo-hinh-hoa-du-lieu-phan-tich">Mô hình hóa dữ liệu phân tích<a class="headerlink" href="#mo-hinh-hoa-du-lieu-phan-tich" title="Permanent link">&para;</a></h1>
+<p>Model phân tích tốt làm rõ ý nghĩa và grain của dữ liệu. Nó không chỉ là tập bảng tình cờ trả lời được dashboard hiện tại.</p>
+<h2 id="bat-au-tu-grain">Bắt đầu từ grain<a class="headerlink" href="#bat-au-tu-grain" title="Permanent link">&para;</a></h2>
+<p>Viết một câu mô tả một dòng đại diện cho điều gì trước khi chọn cột. Ví dụ:</p>
+<ul>
+<li>Một dòng cho mỗi dòng hàng đơn như hệ thống nguồn ghi nhận.</li>
+<li>Một dòng cho mỗi khách hàng mỗi ngày có ít nhất một hoạt động hợp lệ.</li>
+<li>Một dòng cho mỗi số dư tài khoản tại cuối ngày UTC.</li>
+</ul>
+<p>Grain quyết định measure nào cộng an toàn và join nào giữ nguyên ý nghĩa. Khóa chính phải định danh một dòng ở grain đó; nếu không, cần giải thích khóa ghép hoặc quy tắc loại trùng.</p>
+<h2 id="fact-va-dimension">Fact và dimension<a class="headerlink" href="#fact-va-dimension" title="Permanent link">&para;</a></h2>
+<p>Fact lưu sự kiện hoặc phép đo định kỳ. Dimension mô tả ngữ cảnh của fact.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Grain ví dụ</th>
+<th>Nội dung thường gặp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fct_order_lines</code></td>
+<td>Một dòng mỗi dòng đơn</td>
+<td>Số lượng, tiền hàng, giảm giá, timestamp sự kiện</td>
+</tr>
+<tr>
+<td><code>fct_daily_inventory</code></td>
+<td>Một dòng mỗi sản phẩm, địa điểm, ngày</td>
+<td>Số lượng còn, số lượng giữ chỗ</td>
+</tr>
+<tr>
+<td><code>dim_customer</code></td>
+<td>Một dòng mỗi phiên bản khách hàng</td>
+<td>Phân khúc, khu vực, trạng thái tài khoản</td>
+</tr>
+<tr>
+<td><code>dim_date</code></td>
+<td>Một dòng mỗi ngày lịch</td>
+<td>Tuần, tháng, kỳ tài chính, ngày lễ</td>
+</tr>
+</tbody>
+</table>
+<p>Dùng surrogate key khi định danh trong kho khác khóa nguồn hoặc cần giữ lịch sử. Giữ khóa nguồn để truy vết. Tránh lặp thuộc tính mô tả vào mọi fact trừ khi có chủ đích snapshot hoặc lý do hiệu năng.</p>
+<h2 id="thuoc-tinh-bien-oi-cham">Thuộc tính biến đổi chậm<a class="headerlink" href="#thuoc-tinh-bien-oi-cham" title="Permanent link">&para;</a></h2>
+<p>Với Type 1, ghi đè thuộc tính nếu không cần giá trị lịch sử. Với Type 2, giữ các phiên bản có <code>valid_from</code>, <code>valid_to</code> và cờ <code>is_current</code>. Fact cần join tới phiên bản dimension có hiệu lực tại thời điểm sự kiện nếu báo cáo lịch sử phụ thuộc vào thuộc tính lúc đó.</p>
+<p>Định nghĩa timezone và ranh giới khoảng rõ ràng. Quy ước phổ biến là khoảng nửa mở: <code>valid_from &lt;= event_time AND event_time &lt; valid_to</code>, tránh chồng lấn hai phiên bản liền kề.</p>
+<h2 id="an-toan-khi-join">An toàn khi join<a class="headerlink" href="#an-toan-khi-join" title="Permanent link">&para;</a></h2>
+<p>Trước khi join, nêu grain của hai phía và cardinality dự kiến. Join một-nhiều có thể nhân bản dòng fact; khi phù hợp, tổng hợp phía nhiều về grain đích trước. Với quan hệ nhiều-nhiều, dùng bridge tường minh và định nghĩa quy tắc phân bổ nếu measure được chia theo quan hệ.</p>
+<h2 id="cac-tang-mo-hinh-va-erd">Các tầng mô hình và ERD<a class="headerlink" href="#cac-tang-mo-hinh-va-erd" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Mô hình khái niệm</strong> gọi tên khái niệm nghiệp vụ và quan hệ, chưa quyết định chi tiết lưu trữ.</li>
+<li><strong>Mô hình logic</strong> định nghĩa entity, thuộc tính, định danh và cardinality quan hệ.</li>
+<li><strong>Mô hình vật lý</strong> ánh xạ quyết định đó thành bảng, cột, kiểu, khóa, partition và ràng buộc theo engine.</li>
+</ul>
+<p>Sơ đồ thực thể-quan hệ (ERD) chỉ hữu ích khi định nghĩa entity và cardinality rõ ràng. Đánh dấu quan hệ tùy chọn, khóa định danh và grain của entity sự kiện. Dùng mô hình khái niệm để giải quyết ý nghĩa nghiệp vụ trước khi tối ưu schema vật lý.</p>
+<h2 id="cac-tang-mo-hinh-hoa-xuyen-suot-pipeline">Các tầng mô hình hóa xuyên suốt pipeline<a class="headerlink" href="#cac-tang-mo-hinh-hoa-xuyen-suot-pipeline" title="Permanent link">&para;</a></h2>
+<p>Trục khái niệm/logic/vật lý ở trên nói về mức độ model đã cam kết vào chi tiết hiện thực. Một trục thứ hai, bổ sung cho trục trên, nói về <em>vị trí trong vòng đời dữ liệu</em> mà quyết định mô hình hóa được đưa ra. Cùng một entity nghiệp vụ hoàn toàn có thể được mô hình hóa khác nhau ở mỗi tầng, và đó không phải là mâu thuẫn cần giải quyết — nó phản ánh đối tượng sử dụng và mối quan tâm khác nhau tại mỗi điểm:</p>
+<ul>
+<li><strong>Schema database nguồn</strong>: do đội ứng dụng sở hữu, tối ưu cho tính đúng đắn giao dịch và ghi từng dòng. Đội phân tích hiếm khi kiểm soát được nó và nên xem nó như một hợp đồng bên ngoài có thể thay đổi mà không báo trước.</li>
+<li><strong>Tầng tích hợp / staging</strong>: chuẩn hóa kiểu dữ liệu, tên gọi và khóa giữa các nguồn trước khi áp dụng logic nghiệp vụ. Thường gần với grain của nguồn, chỉ thêm kiểu dữ liệu nhẹ, đổi tên và khử trùng.</li>
+<li><strong>Tầng ETL / biến đổi</strong>: mô hình hóa xoay quanh chính các bước biến đổi. Các bảng trung gian ở đây tồn tại để pipeline dễ kiểm thử và debug, không phải để consumer nghiệp vụ truy vấn trực tiếp.</li>
+<li><strong>Schema warehouse / dimensional</strong>: mô hình hóa cho báo cáo conform, có thể kiểm toán — chính là fact và dimension đã mô tả ở trên.</li>
+<li><strong>Tầng BI / trình bày</strong>: mô hình hóa theo cách người dùng khám phá dữ liệu, thường là một view phi chuẩn hóa thêm hoặc gán nhãn ngữ nghĩa (một bảng rộng duy nhất, hoặc định nghĩa metric của semantic layer) đánh đổi một phần linh hoạt lấy khả năng khám phá.</li>
+<li><strong>Tầng feature engineering cho ML</strong>: mô hình hóa xoay quanh tính đúng đắn theo thời điểm (point-in-time) giữa lúc huấn luyện và lúc phục vụ. Lỗi thường gặp nhất ở đây là rò rỉ (leakage) thông tin từ tương lai vào một dòng huấn luyện, khác với lỗi join dimensional sai grain, dù cả hai đều là "lỗi mô hình hóa".</li>
+</ul>
+<p>Dùng trục vòng đời này để hỏi "quyết định này nằm ở đâu và ai tiêu thụ nó", còn trục khái niệm/logic/vật lý để hỏi "quyết định này cam kết vào chi tiết hiện thực tới mức nào". Một bảng vật lý duy nhất trong warehouse vẫn có thể được mô tả ở mức khái niệm, logic hoặc vật lý; hai trục mô tả hai điều khác nhau và nên dùng cùng nhau, không thay thế cho nhau.</p>
+<h2 id="chuan-hoa-va-phi-chuan-hoa">Chuẩn hóa và phi chuẩn hóa<a class="headerlink" href="#chuan-hoa-va-phi-chuan-hoa" title="Permanent link">&para;</a></h2>
+<p>Chuẩn hóa tách các dữ kiện thuộc về entity khác nhau và giảm bất thường cập nhật trong hệ thống vận hành. Dạng chuẩn một, hai, ba là cách hữu ích để suy nghĩ về nhóm lặp và phụ thuộc; không phải yêu cầu chia mọi model phân tích thành số bảng tối đa.</p>
+<p>Mart phân tích thường phi chuẩn hóa dimension hoặc tính trước giá trị dẫn xuất để mẫu truy cập phổ biến đơn giản và nhất quán hơn. Phi chuẩn hóa tạo trạng thái lặp, cần chủ sở hữu, cách refresh và đối soát rõ. Chọn theo workload và ngữ nghĩa, không xem một phong cách là luôn đúng.</p>
+<h2 id="lap-ke-hoach-dimensional-va-data-vault">Lập kế hoạch dimensional và Data Vault<a class="headerlink" href="#lap-ke-hoach-dimensional-va-data-vault" title="Permanent link">&para;</a></h2>
+<p>Bus matrix liệt kê quy trình nghiệp vụ theo các dimension dùng chung. Nó giúp nhóm thống nhất dimension như ngày, khách hàng, sản phẩm, địa điểm nào cần conform giữa các fact trước khi tạo nhiều mart độc lập.</p>
+<p>Dimensional modeling phù hợp phân tích ổn định, hướng quyết định. Data Vault tách khóa nghiệp vụ và quan hệ thành hub/link, còn satellite lưu lịch sử mô tả và ngữ cảnh nguồn. Cách này có thể hỗ trợ tích hợp nhiều nguồn thay đổi và giữ khả năng kiểm toán, nhưng thêm nhiều cấu trúc và bước biến đổi. Chỉ chọn khi tích hợp nguồn và truy vết lịch sử xứng đáng với độ phức tạp; không mặc định nó tốt hơn mô hình báo cáo. Một số nền tảng dùng tầng tích hợp historized rồi công bố mart dimensional cho người dùng.</p>
+<h2 id="cac-huong-modeling-khac">Các hướng modeling khác<a class="headerlink" href="#cac-huong-modeling-khac" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Mô hình doanh nghiệp kiểu Inmon</strong> thường tích hợp warehouse chuẩn hóa toàn doanh nghiệp trước rồi mới công bố mart downstream. Cách này ưu tiên nhất quán chung nhưng có thể cần nhiều phối hợp và thiết kế ban đầu.</li>
+<li><strong>Dimensional modeling kiểu Kimball</strong> xây quanh quy trình nghiệp vụ, fact và dimension conform, thường bàn giao mart có ích theo từng bước. Bus matrix giúp các mart nhất quán.</li>
+</ul>
+<p>Anchor Modeling và Activity Schema đáng xem kỹ hơn vì mỗi cách đều có thuật ngữ riêng, dễ dùng sai nếu không thấy rõ các thành phần được đặt tên.</p>
+<h3 id="thuat-ngu-anchor-modeling">Thuật ngữ Anchor Modeling<a class="headerlink" href="#thuat-ngu-anchor-modeling" title="Permanent link">&para;</a></h3>
+<p>Anchor Modeling là hướng quan hệ có lịch sử, tách định danh ổn định khỏi thuộc tính/quan hệ thay đổi, dùng bốn loại bảng được đặt tên:</p>
+<ul>
+<li><strong>Anchors (mỏ neo)</strong> chỉ giữ định danh — một surrogate key và không gì khác, tương tự hub trong Data Vault. Bảng <code>Anchor_Customer</code> không có cột mô tả nào cả, chỉ có khóa và metadata về thời điểm dòng được tạo.</li>
+<li><strong>Attributes (thuộc tính)</strong> giữ một thuộc tính có phiên bản theo thời gian trên mỗi bảng, mỗi bảng khóa ngược về anchor của nó. Email và phân khúc của khách hàng nằm ở hai bảng attribute riêng biệt, để một bên có thể giữ lịch sử độc lập với bên kia thay vì buộc mọi thuộc tính phải đổi phiên bản cùng lúc.</li>
+<li><strong>Ties (liên kết)</strong> ghi nhận quan hệ giữa các anchor — tương đương bảng link trong Data Vault — và bản thân có thể được versioned theo thời gian khi quan hệ đó thay đổi (ví dụ: sales rep nào phụ trách một tài khoản).</li>
+<li><strong>Knots (nút)</strong> giữ các giá trị tra cứu nhỏ, cardinality thấp, có thể dùng lại, như mã trạng thái hoặc quốc gia, dùng chung cho nhiều anchor để không phải lặp lại cùng một danh sách mã cho từng entity.</li>
+</ul>
+<p><strong>Ví dụ (minh họa).</strong> Một anchor <code>Customer</code> với các bảng attribute <code>Email</code> và <code>Segment</code>, cùng một knot <code>Country</code>, nghĩa là khi đổi segment chỉ ghi một dòng mới vào bảng attribute segment; bảng attribute email, anchor và knot country không bị đụng tới.</p>
+<p><strong>Lỗi thường gặp.</strong> Tách mỗi thuộc tính thành một bảng riêng làm thay đổi schema trở thành thao tác cộng thêm — thêm bảng thay vì alter bảng — nhưng một truy vấn đơn giản "xem thông tin khách hàng này" giờ phải join qua rất nhiều bảng. Hầu hết hiện thực Anchor Modeling tạo sẵn các view báo cáo rộng ở trên để che việc này khỏi consumer phía dưới; truy vấn trực tiếp cấu trúc anchor trong công cụ BI là lỗi áp dụng thường gặp.</p>
+<h3 id="triet-ly-thiet-ke-activity-schema">Triết lý thiết kế Activity Schema<a class="headerlink" href="#triet-ly-thiet-ke-activity-schema" title="Permanent link">&para;</a></h3>
+<p>Thiết kế Activity Schema (gắn liền với cách tiếp cận Narrator / "activity schema" được Ahmed Elsamadisi phổ biến) xuất phát từ một giả định khác với dimensional modeling: thay vì tách một sự kiện thành fact và dimension rồi join lại lúc truy vấn, mọi sự kiện mà nghiệp vụ quan tâm được append thành một dòng vào một bảng rộng duy nhất, thường gọi là <strong>activity stream</strong>. Mỗi dòng đã mang sẵn actor, activity, timestamp và các cột feature mà activity đó cần, nên phần lớn câu hỏi kiểu "bao nhiêu khách hàng đã làm X" hay "thời gian giữa X và Y" có thể trả lời bằng cách lọc và tự join trên chính bảng đó, thay vì dựng một star schema.</p>
+<p>Hai quy tắc thiết kế mang lại phần lớn lợi ích:</p>
+<ul>
+<li><strong>Một định nghĩa chuẩn duy nhất cho mỗi activity.</strong> "Đã đặt đơn hàng" được định nghĩa một lần, ở một nơi, và mọi team đọc từ cùng định nghĩa đó thay vì tự viết SQL riêng cho việc gì được tính là một đơn hàng. Đây chính là điều làm cho metric kết quả có thể chia sẻ và so sánh được giữa các team — không ai âm thầm định nghĩa lại cùng một activity với bộ lọc hơi khác.</li>
+<li><strong>Không cần join cho phần lớn phân tích.</strong> Vì grain là "một lần xảy ra activity", phần lớn phân tích funnel, retention và thời gian giữa các sự kiện chỉ cần đọc và tự join activity stream, không cần điều hướng một bus matrix các dimension conform.</li>
+</ul>
+<p><strong>Lỗi thường gặp.</strong> Một snapshot trạng thái hiện tại (ví dụ "gói hiện tại của khách hàng") vẫn phải được suy ra từ lịch sử activity khi consumer cần — activity stream không loại bỏ nhu cầu về trạng thái dẫn xuất đã nói ở phần trước của trang này. Một bảng rộng duy nhất cũng có thể tích lũy rất nhiều cột feature thưa nếu thuộc tính của mọi activity đều giữ trên cùng một dòng; chi phí đó được đánh đổi với sự đơn giản của việc không phải join, và cần cân nhắc có chủ đích chứ không phải mặc định bỏ qua.</p>
+<p>Đây là các họ thiết kế, không phải quy tắc loại trừ nhau. Platform có thể dùng tầng tích hợp chuẩn hóa, cấu trúc historized và mart dimensional phục vụ các nhu cầu khác nhau. Chọn cách đơn giản nhất đáp ứng tích hợp, lịch sử, thay đổi và tiêu thụ.</p>
+<h2 id="du-lieu-chu-va-du-lieu-tham-chieu">Dữ liệu chủ và dữ liệu tham chiếu<a class="headerlink" href="#du-lieu-chu-va-du-lieu-tham-chieu" title="Permanent link">&para;</a></h2>
+<p>Dữ liệu chủ mô tả entity nghiệp vụ dùng chung như khách hàng/sản phẩm; dữ liệu tham chiếu cung cấp giá trị kiểm soát như mã quốc gia/trạng thái. Xác định nguồn chuẩn, khóa liên hệ giữa hệ thống, quy tắc match/merge và chủ thể giải quyết xung đột. Giữ định danh nguồn và lịch sử để entity hợp nhất không xóa mất nguồn gốc.</p>
+<h2 id="checklist-ra-soat">Checklist rà soát<a class="headerlink" href="#checklist-ra-soat" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] Mỗi model có câu mô tả grain và khóa ổn định.</li>
+<li>[ ] Measure được phân loại cộng được, bán cộng được hay không cộng được.</li>
+<li>[ ] Timestamp có timezone và quy tắc ngày nghiệp vụ.</li>
+<li>[ ] Cách giữ lịch sử thuộc tính thay đổi được xác định.</li>
+<li>[ ] Khóa và cardinality join được kiểm thử.</li>
+<li>[ ] Cách xử lý NULL, unknown và dữ liệu đến muộn có tài liệu.</li>
+<li>[ ] Quyết định khái niệm, logic và vật lý được tách riêng, rà soát đúng cấp độ.</li>
+<li>[ ] Chuẩn hóa hoặc phi chuẩn hóa được biện minh bằng hành vi cập nhật và workload tiêu thụ.</li>
+<li>[ ] Dimension dùng chung và định danh dữ liệu chủ/tham chiếu có chủ sở hữu rõ.</li>
+</ul>
+<h2 id="cac-thuc-hanh-data-engineering-checklist-tong-hop">Các thực hành data engineering: checklist tổng hợp<a class="headerlink" href="#cac-thuc-hanh-data-engineering-checklist-tong-hop" title="Permanent link">&para;</a></h2>
+<p>Quyết định mô hình hóa không đứng một mình; chúng tương tác với các thực hành ingestion, orchestration và governance đã trình bày ở nơi khác trong roadmap này. Checklist dưới đây gom các thực hành đó thành một lượt rà soát chéo, chạy cùng với checklist rà soát mô hình hóa ở trên. Mỗi mục liên kết tới trang trình bày chi tiết thay vì giải thích lại ở đây.</p>
+<ul>
+<li>[ ] <strong>Nạp dữ liệu thô trước khi mô hình hóa.</strong> Ưu tiên landing kiểu lake / raw-zone-first để một lỗi mô hình hóa có thể tính lại từ bản sao chưa biến đổi của nguồn thay vì bị "đóng cứng" vĩnh viễn. Xem <a href="storage-warehousing-and-formats.html">Lưu trữ, Kho dữ liệu và Table Format</a> và <a href="platform-architecture-and-lifecycle.html">Kiến trúc nền tảng và vòng đời</a>.</li>
+<li>[ ] <strong>Làm cho biến đổi idempotent.</strong> Chạy lại một pipeline mô hình hóa phải cho cùng kết quả, không nhân đôi hay lệch, nhất là sau một lần retry hoặc backfill. Xem <a href="orchestration.html">Điều phối pipeline</a>.</li>
+<li>[ ] <strong>Ưu tiên khóa nghiệp vụ/tự nhiên ổn định cho join</strong> ở nơi chúng thực sự ổn định, thay vì tạo ra surrogate key trước khi biết định danh nguồn có đáng tin hay không. Chỉ đưa surrogate key vào khi lịch sử hoặc định danh liên hệ thống thực sự cần — xem phần "Fact và dimension" ở trên.</li>
+<li>[ ] <strong>Giữ pipeline khai báo (declarative) khi có thể</strong>, mô tả output và phụ thuộc mong muốn thay vì luồng điều khiển từng bước mệnh lệnh (imperative), để logic phụ thuộc và backfill nằm trong orchestrator thay vì rải rác trong script. Xem <a href="orchestration.html">Điều phối pipeline</a>.</li>
+<li>[ ] <strong>Tập trung metadata vào một catalog</strong> để định danh bảng, schema, chủ sở hữu và lineage có thể tra cứu được thay vì chỉ nằm trong đầu từng người. Xem <a href="metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá và lineage</a>.</li>
+<li>[ ] <strong>Tránh ALTER DDL tại chỗ trên bảng production.</strong> Ưu tiên thay đổi schema theo kiểu cộng thêm, có versioned, hoặc dùng tính năng schema-evolution của chính table format, thay vì alter hình dạng một bảng đang chạy ngay dưới chân các consumer đang đọc. Xem <a href="storage-warehousing-and-formats.html">Lưu trữ, Kho dữ liệu và Table Format</a>.</li>
+</ul>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Mô hình hóa doanh nghiệp thuê bao gồm subscription, invoice, invoice line, customer và plan. Nêu grain từng bảng, tìm một metric sẽ bị đếm trùng khi join ngây thơ và chọn thuộc tính khách hàng nào cần giữ lịch sử.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

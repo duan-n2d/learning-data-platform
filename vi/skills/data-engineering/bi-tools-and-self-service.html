@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Công cụ BI, trực quan hóa và phân tích tự phục vụ | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="So sánh Tableau, Power BI, Apache Superset và Metabase, thiết kế biểu đồ trung thực, và làm phân tích tự phục vụ an toàn nhờ năng lực dữ liệu và quản trị." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/bi-tools-and-self-service.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="cong-cu-bi-truc-quan-hoa-va-phan-tich-tu-phuc-vu">Công cụ BI, trực quan hóa và phân tích tự phục vụ<a class="headerlink" href="#cong-cu-bi-truc-quan-hoa-va-phan-tich-tu-phuc-vu" title="Permanent link">&para;</a></h1>
+<p>Công cụ BI là nơi phần lớn mọi người gặp nền tảng dữ liệu của bạn. Nếu biểu đồ gây hiểu lầm, chậm, hoặc lệch với báo cáo tài chính, người dùng sẽ không quan tâm pipeline đã được kiểm thử kỹ thế nào. Bài này trình bày nguyên tắc thiết kế biểu đồ, bốn công cụ BI phổ biến, và các thực hành tổ chức giúp người không phải kỹ sư tự trả lời câu hỏi một cách an toàn.</p>
+<p>Giả định dùng trong ví dụ: mart <code>analytics.fct_orders</code> (mỗi dòng một đơn hàng, <code>paid_at</code> theo UTC, <code>amount_usd</code>, <code>payment_status</code>, <code>region</code>) được truy vấn qua một SQL engine như Trino, DuckDB hoặc cloud warehouse.</p>
+<h2 id="data-visualization">Data Visualization<a class="headerlink" href="#data-visualization" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Data visualization (trực quan hóa dữ liệu) mã hóa giá trị dữ liệu thành thuộc tính thị giác — vị trí, độ dài, góc, diện tích, màu sắc, hình dạng — để con người thấy mẫu hình, so sánh và giá trị ngoại lai nhanh hơn so với đọc bảng.</p>
+<p><strong>Cách hoạt động.</strong> Người xem giải mã một số kiểu mã hóa chính xác hơn các kiểu khác. Nghiên cứu tri giác (Cleveland và McGill, cùng nhiều người khác) xếp vị trí trên thang đo chung và độ dài cao hơn góc, diện tích và độ đậm màu khi ước lượng giá trị. Từ đó có các lựa chọn mặc định thực tế:</p>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Thường là lựa chọn tốt</th>
+<th>Thường là lựa chọn kém</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>So sánh các nhóm</td>
+<td>Biểu đồ cột ngang đã sắp xếp</td>
+<td>Biểu đồ tròn nhiều lát</td>
+</tr>
+<tr>
+<td>Thay đổi theo thời gian</td>
+<td>Biểu đồ đường có ghi rõ time grain</td>
+<td>Biểu đồ vùng xếp chồng nhiều chuỗi</td>
+</tr>
+<tr>
+<td>Thành phần của tổng thể (ít phần)</td>
+<td>Cột xếp chồng hoặc bảng đơn giản</td>
+<td>Biểu đồ tròn 3D</td>
+</tr>
+<tr>
+<td>Phân phối</td>
+<td>Histogram hoặc box plot</td>
+<td>Biểu đồ cột chỉ có giá trị trung bình</td>
+</tr>
+<tr>
+<td>Quan hệ</td>
+<td>Biểu đồ phân tán</td>
+<td>Hai đường trên hai trục tung</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ví dụ cụ thể (đặc tả biểu đồ, minh họa).</strong> Viết hợp đồng biểu đồ trước khi dựng:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">chart</span>:<span style="color: #bbbbbb"> </span>paid_revenue_by_month
+<span style="color: #008000; font-weight: bold">question</span>:<span style="color: #bbbbbb"> </span>Doanh thu đã thanh toán có tăng ở từng vùng không?
+<span style="color: #008000; font-weight: bold">metric</span>:<span style="color: #bbbbbb"> </span>paid_revenue<span style="color: #bbbbbb">            </span><span style="color: #3D7B7B; font-style: italic"># lấy từ semantic layer, USD</span>
+<span style="color: #008000; font-weight: bold">grain</span>:<span style="color: #bbbbbb"> </span>month (UTC, theo paid_at)
+<span style="color: #008000; font-weight: bold">encoding</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">x</span>:<span style="color: #bbbbbb"> </span>month
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">y</span>:<span style="color: #bbbbbb"> </span>paid_revenue (trục bắt đầu từ 0)
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">color</span>:<span style="color: #bbbbbb"> </span>region (tối đa 5 nhóm, còn lại gộp thành &quot;Other&quot;)
+<span style="color: #008000; font-weight: bold">annotations</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">tô mờ tháng hiện tại chưa đủ</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">mốc thời gian độ mới dữ liệu</span>]
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Cắt trục của biểu đồ cột làm phóng đại chênh lệch; hai trục tung tạo ra tương quan giả; hiển thị tháng hiện tại chưa trọn như một "sụt giảm"; không ghi đơn vị hoặc tiền tệ; bảng màu người mù màu không phân biệt được; quá nhiều chuỗi để đọc.</p>
+<p><strong>Kiểm định.</strong> Với mỗi biểu đồ được công bố, kiểm tra tổng khớp với giá trị semantic layer cho cùng bộ lọc; xác nhận nhãn trục, đơn vị, kỳ và múi giờ; xem ở chế độ thang xám; hỏi đồng nghiệp biểu đồ nói gì và so với thông điệp dự định.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Khi trợ lý trả về biểu đồ, nó phải theo cùng hợp đồng: hiển thị tên metric, kỳ, bộ lọc và độ mới, và chọn loại biểu đồ từ một danh sách nhỏ được phép thay vì tạo hình ảnh tùy ý.</p>
+<h2 id="tableau">Tableau<a class="headerlink" href="#tableau" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Tableau, thuộc Salesforce, là công cụ phân tích trực quan nổi tiếng với thao tác kéo thả để khám phá. Tác giả dựng worksheet và dashboard trong Tableau Desktop hoặc trên trình duyệt, rồi công bố lên Tableau Server (tự vận hành) hoặc Tableau Cloud.</p>
+<p><strong>Cách hoạt động.</strong> Nguồn dữ liệu có thể là <strong>live connection</strong>, nơi Tableau gửi truy vấn tới cơ sở dữ liệu ở mỗi tương tác, hoặc <strong>extract</strong>, một bản chụp lưu ở định dạng Hyper của Tableau và làm mới theo lịch. Phép tính viết bằng ngôn ngữ công thức của Tableau; biểu thức level of detail (LOD) như <code>{ FIXED [customer_id] : MIN([paid_at]) }</code> tính giá trị ở grain khác với view. Published data source cho phép nhiều workbook dùng chung một kết nối và bộ phép tính. Salesforce đang bổ sung tính năng semantic model và AI cho nền tảng; hãy kiểm tra khả năng hiện có theo giấy phép của bạn.</p>
+<p><strong>Ví dụ cụ thể (minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>// Calculated field: Paid Revenue (USD)
+SUM(IF [payment_status] = &quot;paid&quot; THEN [amount_usd] END)
+
+// LOD: ngày thanh toán đầu tiên của mỗi khách, dùng để tách khách mới và khách quay lại
+{ FIXED [customer_id] : MIN(IF [payment_status] = &quot;paid&quot; THEN [paid_at] END) }
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Extract làm mới trước khi pipeline upstream chạy xong, nên dashboard hiển thị dữ liệu dở dang của hôm qua; mỗi workbook tự định nghĩa lại doanh thu trong calculated field riêng; live connection sinh truy vấn tốn kém trên bảng lớn; user filter chỉ ẩn dữ liệu trên giao diện chứ không phải bảo mật cấp dòng thật sự.</p>
+<p><strong>Kiểm định.</strong> Kích hoạt làm mới extract từ orchestrator sau khi công bố dữ liệu thay vì theo giờ cố định; chứng nhận một tập nhỏ published data source; so tổng của dashboard chính với fixture của semantic layer; xem log truy vấn của các dashboard live nặng nhất.</p>
+<h2 id="power-bi">Power BI<a class="headerlink" href="#power-bi" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Power BI là nền tảng BI của Microsoft, tích hợp chặt với Microsoft 365, Azure và Microsoft Fabric. Tác giả dựng báo cáo trong Power BI Desktop và công bố lên Power BI service.</p>
+<p><strong>Cách hoạt động.</strong> <strong>Power Query</strong> (ngôn ngữ M) định hình dữ liệu khi nạp vào. <strong>Semantic model</strong> (trước đây gọi là dataset) chứa bảng, quan hệ và measure <strong>DAX</strong>. Chế độ lưu trữ quyết định truy vấn chạy ở đâu: <strong>Import</strong> sao chép dữ liệu vào engine trong bộ nhớ, <strong>DirectQuery</strong> gửi truy vấn tới nguồn lúc xem, composite model kết hợp cả hai, và trong Fabric, <strong>Direct Lake</strong> đọc trực tiếp bảng Delta trong OneLake. Bảo mật cấp dòng được định nghĩa dưới dạng role với bộ lọc DAX. Dự án có thể lưu ở định dạng văn bản (PBIP với TMDL) để làm việc với Git.</p>
+<p><strong>Ví dụ cụ thể (DAX minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>Paid Revenue (USD) =
+CALCULATE ( SUM ( fct_orders[amount_usd] ), fct_orders[payment_status] = &quot;paid&quot; )
+
+Paid Revenue MoM % =
+VAR cur = [Paid Revenue (USD)]
+VAR prev = CALCULATE ( [Paid Revenue (USD)], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN DIVIDE ( cur - prev, prev )
+
+// Bộ lọc role RLS trên dim_region
+dim_region[manager_email] = USERPRINCIPALNAME ()
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Nhiều semantic model gần trùng nhau dựng từ workspace cá nhân; lịch làm mới Import lệch với pipeline; DirectQuery vào engine không chịu nổi lượng truy vấn; quan hệ hai chiều gây lọc mơ hồ; RLS được định nghĩa nhưng không kiểm thử bằng tính năng "view as role"; dùng time intelligence của DAX mà không có bảng ngày được đánh dấu đúng.</p>
+<p><strong>Kiểm định.</strong> Kiểm thử mọi role RLS với người dùng đại diện; so measure với fixture của semantic layer; lưu PBIP/TMDL trong Git và review diff; dùng deployment pipeline (development, test, production) thay vì sửa trực tiếp production.</p>
+<h2 id="apache-superset">Apache Superset<a class="headerlink" href="#apache-superset" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Apache Superset là nền tảng BI và trực quan hóa mã nguồn mở thuộc Apache Software Foundation. Đây là ứng dụng web Python (Flask) kết nối với hầu hết SQL engine có SQLAlchemy dialect, gồm Trino, Dremio và Athena để truy vấn bảng Iceberg trong lakehouse.</p>
+<p><strong>Cách hoạt động.</strong> <strong>SQL Lab</strong> cho analyst một trình soạn SQL. <strong>Dataset</strong> có thể là vật lý (một bảng) hoặc ảo (một truy vấn SQL đã lưu); metric và cột tính toán được định nghĩa trên dataset. Biểu đồ và dashboard dựng trên dataset. Cache kết quả (thường là Redis) lưu kết quả truy vấn, và worker Celery có thể chạy truy vấn dài theo kiểu bất đồng bộ. Quy tắc bảo mật cấp dòng thêm mệnh đề lọc SQL theo role. Superset không tự tính toán dữ liệu; hiệu năng phụ thuộc vào engine bên dưới.</p>
+<p><strong>Ví dụ cụ thể (<code>superset_config.py</code> và kết nối, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Chuỗi kết nối thêm trong UI (catalog Trino dựa trên Iceberg)</span>
+<span style="color: #3D7B7B; font-style: italic"># trino://superset_svc@trino.internal:8443/iceberg</span>
+
+DATA_CACHE_CONFIG <span style="color: #666666">=</span> {
+    <span style="color: #BA2121">&quot;CACHE_TYPE&quot;</span>: <span style="color: #BA2121">&quot;RedisCache&quot;</span>,
+    <span style="color: #BA2121">&quot;CACHE_DEFAULT_TIMEOUT&quot;</span>: <span style="color: #666666">60</span> <span style="color: #666666">*</span> <span style="color: #666666">30</span>,      <span style="color: #3D7B7B; font-style: italic"># 30 phút; khớp với nhịp pipeline</span>
+    <span style="color: #BA2121">&quot;CACHE_KEY_PREFIX&quot;</span>: <span style="color: #BA2121">&quot;superset_data_&quot;</span>,
+    <span style="color: #BA2121">&quot;CACHE_REDIS_URL&quot;</span>: <span style="color: #BA2121">&quot;redis://redis:6379/1&quot;</span>,
+}
+FEATURE_FLAGS <span style="color: #666666">=</span> {<span style="color: #BA2121">&quot;ENABLE_TEMPLATE_PROCESSING&quot;</span>: <span style="color: #008000; font-weight: bold">True</span>}  <span style="color: #3D7B7B; font-style: italic"># Jinja trong virtual dataset</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> TTL cache dài hơn chu kỳ làm mới dữ liệu, nên người dùng thấy số cũ sau khi đã sửa; một credential cơ sở dữ liệu dùng chung khiến kiểm soát truy cập phía engine vô nghĩa; virtual dataset nhân đôi logic metric; truy vấn không giới hạn trong SQL Lab làm quá tải cluster; nâng cấp làm hỏng plugin tùy biến.</p>
+<p><strong>Kiểm định.</strong> Đặt giới hạn số dòng và timeout cho truy vấn; thêm quy tắc RLS và kiểm thử bằng cách đăng nhập với role bị giới hạn; xóa hoặc đánh phiên bản cache sau backfill; so tổng dashboard với fixture của semantic layer.</p>
+<p><strong>Khi nào cân nhắc lựa chọn khác.</strong> Chọn Superset khi bạn muốn công cụ mã nguồn mở, tự vận hành, quy trình thiên về SQL và sẵn sàng vận hành nó. Nếu người dùng nghiệp vụ cần giao diện dựng câu hỏi nhẹ nhàng hơn, Metabase thường dễ hơn; nếu tổ chức đã chuẩn hóa trên Microsoft hoặc Salesforce, Power BI hoặc Tableau có thể tích hợp tốt hơn.</p>
+<h2 id="metabase">Metabase<a class="headerlink" href="#metabase" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Metabase là công cụ BI có bản mã nguồn mở và các bản thương mại. Nó hướng tới tự phục vụ nhanh: người dùng đặt "question" qua trình dựng truy vấn trực quan hoặc SQL gốc, rồi lưu vào dashboard. Nó kết nối với các engine như PostgreSQL, Trino (qua driver cộng đồng hoặc đối tác), Athena và cloud warehouse, nên có thể đọc bảng Iceberg thông qua các engine đó.</p>
+<p><strong>Cách hoạt động.</strong> Admin đồng bộ metadata bảng và có thể chú thích cột với semantic type và mô tả. <strong>Model</strong> tuyển chọn một dataset đã làm sạch để người khác dựng tiếp; <strong>metric</strong> lưu một định nghĩa tổng hợp có thể tái sử dụng. Kết quả có thể được cache theo question hoặc dashboard. Bản thương mại bổ sung kiểm soát chi tiết hơn như bảo mật dòng và cột, và serialization để chuyển nội dung giữa các môi trường. Mọi thứ cũng truy cập được qua REST API.</p>
+<p><strong>Ví dụ cụ thể (kiểm định qua API, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># So một question đã lưu trong Metabase với giá trị semantic layer cho cùng kỳ</span>
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">requests</span>
+
+resp <span style="color: #666666">=</span> requests<span style="color: #666666">.</span>post(
+    <span style="color: #BA2121">f&quot;</span><span style="color: #A45A77; font-weight: bold">{</span>METABASE_URL<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">/api/card/</span><span style="color: #A45A77; font-weight: bold">{</span>CARD_ID<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">/query&quot;</span>,
+    headers<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;x-api-key&quot;</span>: METABASE_API_KEY},
+    timeout<span style="color: #666666">=60</span>,
+)
+resp<span style="color: #666666">.</span>raise_for_status()
+metabase_value <span style="color: #666666">=</span> resp<span style="color: #666666">.</span>json()[<span style="color: #BA2121">&quot;data&quot;</span>][<span style="color: #BA2121">&quot;rows&quot;</span>][<span style="color: #666666">0</span>][<span style="color: #666666">0</span>]
+
+expected <span style="color: #666666">=</span> <span style="color: #666666">1_284_530.25</span>   <span style="color: #3D7B7B; font-style: italic"># fixture: paid_revenue, tháng 10/2026, mọi vùng, USD</span>
+<span style="color: #008000; font-weight: bold">assert</span> <span style="color: #008000">abs</span>(metabase_value <span style="color: #666666">-</span> expected) <span style="color: #666666">&lt;</span> <span style="color: #666666">0.01</span>, (metabase_value, expected)
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Người dùng dựng question trực tiếp trên bảng thô thay vì model; hàng chục question "doanh thu" khác nhau chút ít; đồng bộ metadata tự động phơi ra cột nhạy cảm mới; bản mã nguồn mở thiếu kiểm soát cấp dòng mà use case thực sự cần.</p>
+<p><strong>Kiểm định.</strong> Giới hạn cơ sở dữ liệu và schema mà mỗi nhóm thấy; dựng question trên model đã tuyển chọn; định kỳ chạy kiểm tra nhất quán như ví dụ trên; xem xét cột mới đồng bộ trước khi cấp quyền.</p>
+<h2 id="so-sanh-bon-cong-cu">So sánh bốn công cụ<a class="headerlink" href="#so-sanh-bon-cong-cu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tableau</th>
+<th>Power BI</th>
+<th>Apache Superset</th>
+<th>Metabase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giấy phép</td>
+<td>Thương mại</td>
+<td>Thương mại</td>
+<td>Mã nguồn mở (Apache 2.0)</td>
+<td>Mã nguồn mở + thương mại</td>
+</tr>
+<tr>
+<td>Thế mạnh</td>
+<td>Khám phá trực quan sâu</td>
+<td>Hệ sinh thái Microsoft, mô hình DAX</td>
+<td>Thiên về SQL, độc lập engine, tự vận hành</td>
+<td>Trình dựng câu hỏi dễ cho người dùng nghiệp vụ</td>
+</tr>
+<tr>
+<td>Engine riêng</td>
+<td>Extract Hyper</td>
+<td>VertiPaq (Import)</td>
+<td>Không (chỉ cache kết quả)</td>
+<td>Không (chỉ cache kết quả)</td>
+</tr>
+<tr>
+<td>Metric nằm ở đâu</td>
+<td>Calculated field, published source</td>
+<td>Semantic model (DAX)</td>
+<td>Metric của dataset</td>
+<td>Model và metric</td>
+</tr>
+<tr>
+<td>Rủi ro chính</td>
+<td>Logic rải rác trong các workbook</td>
+<td>Model mọc tràn lan, lệch lịch làm mới</td>
+<td>Gánh nặng vận hành, credential dùng chung</td>
+<td>Câu hỏi tùy hứng trên bảng thô</td>
+</tr>
+</tbody>
+</table>
+<p>Với cả bốn, cách khắc phục bền vững cho sự thiếu nhất quán là như nhau: giữ logic metric ở một nơi đã duyệt (xem <a href="headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>) và coi công cụ là lớp trình bày.</p>
+<h2 id="self-service-analytics">Self-Service Analytics<a class="headerlink" href="#self-service-analytics" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Self-service analytics (phân tích tự phục vụ) cho phép người dùng nghiệp vụ tự trả lời câu hỏi — lọc, cắt lát, dựng biểu đồ đơn giản — mà không cần gửi yêu cầu cho nhóm dữ liệu.</p>
+<p><strong>Cách hoạt động.</strong> Nó dựa trên bốn lớp, và thiếu bất kỳ lớp nào cũng làm nó mất an toàn:</p>
+<ol>
+<li><strong>Dữ liệu đã tuyển chọn</strong>: mart và semantic model có grain và mô tả rõ ràng, không phải bảng thô.</li>
+<li><strong>Định nghĩa có quản trị</strong>: metric được chứng nhận để hai người nhận cùng một con số.</li>
+<li><strong>Ranh giới truy cập</strong>: bảo mật dòng/cột kế thừa từ danh tính người dùng.</li>
+<li><strong>Hỗ trợ</strong>: tài liệu, giờ hỗ trợ (office hours) và đường escalation cho câu hỏi mà lớp tuyển chọn không trả lời được.</li>
+</ol>
+<p><strong>Ví dụ cụ thể (chính sách chứng nhận, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">content_tiers</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">certified</span>:<span style="color: #bbbbbb">      </span><span style="color: #3D7B7B; font-style: italic"># nhóm dữ liệu + chủ domain sở hữu, có kiểm thử, ưu tiên trong tìm kiếm</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">requirements</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">dùng metric của semantic layer</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">có tên chủ sở hữu</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">kiểm tra nhất quán đạt</span>]
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">team</span>:<span style="color: #bbbbbb">           </span><span style="color: #3D7B7B; font-style: italic"># chia sẻ trong một nhóm, chưa kiểm thử</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">banner</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Chưa</span><span style="color: #19177C"> </span><span style="color: #BA2121">chứng</span><span style="color: #19177C"> </span><span style="color: #BA2121">nhận</span><span style="color: #19177C"> </span><span style="color: #BA2121">-</span><span style="color: #19177C"> </span><span style="color: #BA2121">hỏi</span><span style="color: #19177C"> </span><span style="color: #BA2121">#data-help</span><span style="color: #19177C"> </span><span style="color: #BA2121">trước</span><span style="color: #19177C"> </span><span style="color: #BA2121">khi</span><span style="color: #19177C"> </span><span style="color: #BA2121">dùng</span><span style="color: #19177C"> </span><span style="color: #BA2121">ra</span><span style="color: #19177C"> </span><span style="color: #BA2121">bên</span><span style="color: #19177C"> </span><span style="color: #BA2121">ngoài&quot;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">personal</span>:<span style="color: #bbbbbb">       </span><span style="color: #3D7B7B; font-style: italic"># sandbox, tự lưu trữ sau 90 ngày không có lượt xem</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> "Dashboard tràn lan" với hàng trăm báo cáo không ai sở hữu; số liệu mâu thuẫn trong cuộc họp lãnh đạo; truy vấn tốn kém do khám phá không giới hạn; lộ dữ liệu nhạy cảm vì quyền được cấp ở cấp cơ sở dữ liệu cho tiện.</p>
+<p><strong>Kiểm định.</strong> Theo dõi tỷ lệ lượt xem nội dung được chứng nhận so với chưa chứng nhận, số ticket về chênh lệch metric, chi phí truy vấn theo nhóm người dùng và số nội dung cũ được lưu trữ mỗi quý.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Trợ lý ngôn ngữ tự nhiên là dạng tự phục vụ cực đoan nhất: ai cũng có thể hỏi bất cứ điều gì. Nó cần đủ bốn lớp trên, cộng với đường từ chối rõ ràng khi câu hỏi nằm ngoài các metric được chứng nhận.</p>
+<h2 id="data-democratization">Data Democratization<a class="headerlink" href="#data-democratization" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Data democratization (dân chủ hóa dữ liệu) là mục tiêu tổ chức nhằm cho người khắp công ty quyền truy cập dữ liệu phù hợp và phương tiện để sử dụng, thay vì dồn mọi phân tích vào một nhóm trung tâm.</p>
+<p><strong>Cách hoạt động.</strong> Đây là một chương trình, không phải một công cụ: nó kết hợp nền tảng tự phục vụ, catalog dễ khám phá, định nghĩa nhất quán, đào tạo và chính sách truy cập theo vai trò và nhu cầu. "Phù hợp" là từ khóa — dân chủ hóa không có nghĩa ai cũng thấy mọi thứ. Quy định quyền riêng tư, đặc quyền tối thiểu và phân loại dữ liệu vẫn áp dụng.</p>
+<p><strong>Ví dụ cụ thể (chính sách truy cập, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">datasets</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">marts.finance.paid_revenue_daily</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">classification</span>:<span style="color: #bbbbbb"> </span>internal
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">default_access</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">all_employees</span>]<span style="color: #bbbbbb">         </span><span style="color: #3D7B7B; font-style: italic"># đã tổng hợp, không có PII</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">marts.sales.customer_orders</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">classification</span>:<span style="color: #bbbbbb"> </span>confidential
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">access</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">sales</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">support</span>]
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">row_filter</span>:<span style="color: #bbbbbb"> </span>region in user.allowed_regions
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">raw.payments.card_events</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">classification</span>:<span style="color: #bbbbbb"> </span>restricted
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">access</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">payments_engineering</span>]<span style="color: #bbbbbb">          </span><span style="color: #3D7B7B; font-style: italic"># không bao giờ mở qua kênh tự phục vụ</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Cấp quyền rộng trước khi có định nghĩa và đào tạo, dẫn tới phân tích tự tin nhưng sai; coi dân chủ hóa là việc mua giấy phép; bỏ qua nghĩa vụ về quyền riêng tư.</p>
+<p><strong>Kiểm định.</strong> Đo mức độ sử dụng (người dùng hoạt động trên nội dung được chứng nhận), chất lượng (ticket chênh lệch, câu hỏi lặp lại) và an toàn (rà soát quyền, phát hiện từ audit log).</p>
+<h2 id="data-literacy">Data Literacy<a class="headerlink" href="#data-literacy" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Data literacy (năng lực dữ liệu) là khả năng đọc, diễn giải, chất vấn và giao tiếp bằng dữ liệu: biết một metric đo gì, bao phủ tập đối tượng và kỳ nào, độ bất định ra sao, và khi nào biểu đồ gây hiểu lầm.</p>
+<p><strong>Cách hoạt động.</strong> Kỹ năng cốt lõi gồm hiểu định nghĩa và grain, phân biệt tương quan với nhân quả, nhận ra thiên lệch lấy mẫu và thiên lệch kẻ sống sót, đọc phân phối thay vì chỉ trung bình, và hỏi "so với cái gì?". Tổ chức xây dựng năng lực này qua đào tạo theo vai trò, từ điển metric liên kết từ dashboard, ví dụ có lời giải và văn hóa hoan nghênh việc chất vấn con số.</p>
+<p><strong>Ví dụ cụ thể (năm câu hỏi gắn với mọi biểu đồ, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>1. Chính xác thì đếm cái gì, ở grain nào?
+2. Áp dụng kỳ, múi giờ và bộ lọc nào?
+3. So với mốc nào (kỳ trước, mục tiêu, phân khúc khác)?
+4. Dữ liệu mới và đầy đủ đến đâu?
+5. Còn điều gì khác có thể giải thích mẫu hình này?
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Đào tạo dạy thao tác công cụ nhưng không dạy lập luận; từ điển metric không ai tìm thấy; trách phạt người nêu ra chênh lệch.</p>
+<p><strong>Kiểm định.</strong> Bài đánh giá ngắn theo tình huống, ít sự cố diễn giải sai hơn và câu hỏi tốt hơn trong kênh hỗ trợ dữ liệu theo thời gian.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Trợ lý có thể nâng năng lực dữ liệu bằng cách luôn nêu định nghĩa, kỳ, bộ lọc và độ mới đằng sau câu trả lời — hoặc hạ thấp nó bằng cách đưa ra một con số trôi chảy mà không có ngữ cảnh. Hãy thiết kế theo hướng thứ nhất.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Dựng một dashboard cho <code>paid_revenue</code> theo vùng và tháng trong Metabase hoặc Superset (cả hai chạy cục bộ bằng Docker) trên mart của Dự án 1.</li>
+<li>Viết hợp đồng biểu đồ cho từng ô và sửa một biểu đồ cố ý gây hiểu lầm (cắt trục hoặc tháng chưa trọn).</li>
+<li>Thêm một quy tắc truy cập (lọc cấp dòng hoặc dataset bị hạn chế) và chứng minh bằng một người dùng thử nghiệm bị giới hạn.</li>
+<li>Viết kiểm tra nhất quán so một con số trên dashboard với fixture của semantic layer.</li>
+<li>Soạn chính sách tự phục vụ một trang với các tầng nội dung và năm câu hỏi năng lực dữ liệu.</li>
+</ol>
+<p><strong>Tiêu chí hoàn thành.</strong></p>
+<ul>
+<li>Dashboard chạy được, có hợp đồng biểu đồ và hiển thị độ mới.</li>
+<li>Ảnh chụp hoặc log chứng minh người dùng bị giới hạn không thấy vùng khác.</li>
+<li>Kiểm tra nhất quán đạt, và ghi chú giải thích điều gì khiến biểu đồ gây hiểu lầm.</li>
+<li>Ghi chú chọn công cụ so sánh ít nhất hai trong bốn công cụ BI cho bối cảnh của bạn.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

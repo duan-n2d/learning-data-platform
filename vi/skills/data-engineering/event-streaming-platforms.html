@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nền tảng event streaming | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="So sánh queue, pub/sub và event log được lưu giữ, rồi vận hành các nền tảng họ Kafka cùng schema mà không làm mất thứ tự hay ý nghĩa dữ liệu." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/event-streaming-platforms.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="nen-tang-event-streaming">Nền tảng event streaming<a class="headerlink" href="#nen-tang-event-streaming" title="Permanent link">&para;</a></h1>
+<p>Bài này nói về lớp messaging nằm giữa hệ thống vận hành và lakehouse. Bài mở rộng từ bài <a href="ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>: hãy đọc bài đó trước để nắm ngữ nghĩa phân phối, event time và backfill.</p>
+<p>Giả định dùng trong các ví dụ: service <code>orders</code> phát một event cho mỗi lần đơn hàng đổi trạng thái, khóa event là <code>order_id</code>, timestamp theo UTC, và đích phân tích là một bảng Apache Iceberg. Lệnh và cấu hình chỉ mang tính <strong>minh họa</strong>; hãy kiểm tra tài liệu của đúng phiên bản bạn chạy.</p>
+<h2 id="event-streaming">Event Streaming<a class="headerlink" href="#event-streaming" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Event streaming xem các sự kiện nghiệp vụ ("đơn 42 được thanh toán lúc 10:03:12Z") là một chuỗi record bất biến, có thứ tự và liên tục tăng. Producer ghi nối event; bao nhiêu consumer cũng được, mỗi consumer đọc theo nhịp riêng, ngay bây giờ hoặc sau này.</p>
+<p><strong>Cách hoạt động.</strong> Nền tảng streaming lưu event bền vững trong một log chỉ ghi nối (append-only) trong một khoảng retention (theo thời gian, dung lượng, hoặc vô hạn với tiered storage). Mỗi consumer tự theo dõi vị trí của mình (offset). Vì log được giữ lại, consumer mới có thể đọc từ đầu và consumer bị lỗi có thể tua lại và replay.</p>
+<p><strong>Vì sao quan trọng với đội dữ liệu.</strong> Cùng một event stream có thể nuôi service chống gian lận, chỉ mục tìm kiếm và bảng raw trên lakehouse mà hệ thống nguồn không cần biết đến bất kỳ bên nào. Cái giá là bạn đang sở hữu bản sao thứ hai của sự thật nghiệp vụ, với thứ tự, retention và schema cần được quản lý.</p>
+<p><strong>Kiểu lỗi.</strong> Event được phát trước khi transaction gây ra nó commit (event "ma"); event bị mất khi service ghi vào database nhưng crash trước khi phát (vấn đề dual-write; dùng bảng outbox hoặc CDC); consumer giả định thứ tự toàn cục trong khi nền tảng chỉ bảo đảm thứ tự theo partition hoặc theo key.</p>
+<p><strong>Kiểm định.</strong> So sánh số event theo khóa nghiệp vụ và theo giờ với hệ thống nguồn, kiểm tra mọi chuyển trạng thái đều hợp lệ (không có <code>shipped</code> trước <code>paid</code> cho cùng một khóa trong một partition), và cảnh báo khi consumer lag tăng.</p>
+<h2 id="pubsub-architecture">Pub/Sub Architecture<a class="headerlink" href="#pubsub-architecture" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Publish/subscribe là mẫu messaging: publisher gửi message tới một topic có tên mà không cần biết ai nhận; subscriber đăng ký quan tâm tới topic và mỗi subscriber nhận bản sao riêng.</p>
+<p><strong>Cách hoạt động.</strong> Một broker đứng giữa. Đặc tính cốt lõi là fan-out: một event được phát có thể tới nhiều nhóm subscriber độc lập. Việc giao có thể là <em>push</em> (broker gọi subscriber, như webhook hay push subscription) hoặc <em>pull</em> (subscriber tự lấy, như Kafka consumer). Trong một nhóm subscriber, công việc thường được chia giữa các instance.</p>
+<p><strong>Ví dụ (minh họa).</strong> <code>orders</code> phát <code>OrderPaid</code>. Có ba subscription: <code>billing</code> (gửi hóa đơn), <code>lake-ingest</code> (ghi vào Iceberg) và <code>notifications</code> (gửi email cho khách). Thêm subscriber thứ tư không đòi hỏi thay đổi gì ở publisher.</p>
+<p><strong>Kiểu lỗi.</strong> Coupling ẩn qua hình dạng payload (subscriber hỏng khi một trường đổi), subscriber chậm tích tụ backlog, và subscriber cần thứ tự trong khi hệ thống chỉ có thứ tự best-effort hoặc theo key. Pub/sub tách rời <em>ai</em> và <em>khi nào</em>, không tách rời <em>message mang nghĩa gì</em>; phần đó vẫn cần hợp đồng.</p>
+<h2 id="message-queue">Message Queue<a class="headerlink" href="#message-queue" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Message queue là bộ đệm nơi producer đặt message để consumer xử lý bất đồng bộ. Ngữ nghĩa điển hình là <em>competing consumers</em>: mỗi message được một consumer xử lý, sau đó được acknowledge và xóa.</p>
+<p><strong>Cách hoạt động.</strong> Consumer nhận message, message trở nên vô hình với các consumer khác trong một khoảng lease (visibility timeout). Nếu consumer acknowledge trong khoảng đó thì message bị xóa; nếu không, message xuất hiện lại và được thử lại. RabbitMQ và Amazon SQS theo mô hình này; nhiều hệ thống bổ sung độ ưu tiên, độ trễ và dead letter queue.</p>
+<p><strong>Queue so với event stream.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Đặc tính</th>
+<th>Message queue</th>
+<th>Event stream (log)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sau khi xử lý</td>
+<td>Message bị xóa</td>
+<td>Record giữ đến khi hết retention</td>
+</tr>
+<tr>
+<td>Consumer</td>
+<td>Tranh nhau message</td>
+<td>Mỗi nhóm đọc toàn bộ stream</td>
+</tr>
+<tr>
+<td>Replay</td>
+<td>Thường không thể</td>
+<td>Tua lại offset</td>
+</tr>
+<tr>
+<td>Thứ tự</td>
+<td>Thường best-effort; có biến thể FIFO</td>
+<td>Theo partition</td>
+</tr>
+<tr>
+<td>Phù hợp</td>
+<td>Phân phối tác vụ, job, command</td>
+<td>Sự kiện dùng chung, nhiều consumer, replay</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kiểu lỗi.</strong> Handler chậm vượt visibility timeout nên message bị xử lý hai lần; poison message thử lại mãi nếu không có DLQ (xem <a href="streaming-architectures-and-recovery.html">kiến trúc streaming và khôi phục</a>); queue bị dùng như hệ thống ghi nhận chuẩn sẽ mất lịch sử khi message được acknowledge.</p>
+<h2 id="apache-kafka">Apache Kafka<a class="headerlink" href="#apache-kafka" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Apache Kafka là nền tảng event streaming phân tán mã nguồn mở. Kafka lưu record trong các <em>topic</em>, chia thành <em>partition</em>, được nhân bản qua các <em>broker</em>.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li><strong>Producer</strong> gửi record kèm khóa (tùy chọn). Partitioner mặc định băm khóa, nên mọi record của <code>order_id=42</code> vào cùng partition và giữ thứ tự tương đối.</li>
+<li>Mỗi partition là một log có thứ tự; mỗi record có một <strong>offset</strong> tăng dần.</li>
+<li>Partition có <strong>leader</strong> và các <strong>follower replica</strong>. Với <code>acks=all</code> và <code>min.insync.replicas=2</code>, một lần ghi chỉ được xác nhận khi ít nhất hai replica đồng bộ đã có dữ liệu.</li>
+<li><strong>Consumer group</strong> chia partition cho các thành viên. Offset đã commit ghi lại tiến độ của từng group, đây là điều cho phép khởi động lại và replay.</li>
+<li>Kafka hiện tại dùng <strong>KRaft</strong> (quorum controller dựa trên Raft tích hợp sẵn) cho metadata; chế độ ZooKeeper đã bị loại bỏ từ Kafka 4.0.</li>
+<li><strong>Log compaction</strong> giữ ít nhất record mới nhất cho mỗi khóa, hợp với topic changelog; retention theo thời gian hợp với topic sự kiện.</li>
+</ul>
+<p><strong>Ví dụ kiểm tra được (minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Sáu partition giới hạn mức song song tối đa của một consumer group.</span>
+kafka-topics.sh<span style="color: #bbbbbb"> </span>--bootstrap-server<span style="color: #bbbbbb"> </span>localhost:9092<span style="color: #bbbbbb"> </span>--create<span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>--topic<span style="color: #bbbbbb"> </span>shop.orders<span style="color: #bbbbbb"> </span>--partitions<span style="color: #bbbbbb"> </span><span style="color: #666666">6</span><span style="color: #bbbbbb"> </span>--replication-factor<span style="color: #bbbbbb"> </span><span style="color: #666666">3</span><span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>--config<span style="color: #bbbbbb"> </span>min.insync.replicas<span style="color: #666666">=2</span><span style="color: #bbbbbb"> </span>--config<span style="color: #bbbbbb"> </span>retention.ms<span style="color: #666666">=604800000</span>
+
+<span style="color: #3D7B7B; font-style: italic"># Kiểm tra nhóm ingestion vào lake đang chậm bao xa.</span>
+kafka-consumer-groups.sh<span style="color: #bbbbbb"> </span>--bootstrap-server<span style="color: #bbbbbb"> </span>localhost:9092<span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>--describe<span style="color: #bbbbbb"> </span>--group<span style="color: #bbbbbb"> </span>orders-to-iceberg
+<span style="color: #3D7B7B; font-style: italic"># Các cột cần đọc: PARTITION, CURRENT-OFFSET, LOG-END-OFFSET, LAG</span>
+</code></pre></div>
+
+<p>Các thiết lập producer nên ghi rõ: <code>acks=all</code>, <code>enable.idempotence=true</code> (ngăn trùng lặp do producer retry trong một phiên), và một khóa khớp với thực thể cần giữ thứ tự.</p>
+<p><strong>Kiểu lỗi.</strong></p>
+<ul>
+<li><em>Trùng lặp</em>: consumer ghi vào Iceberg, crash trước khi commit offset, rồi đọc lại batch. Hãy làm sink idempotent (merge theo <code>event_id</code>) hoặc dùng sink commit offset và dữ liệu cùng nhau.</li>
+<li><em>Thứ tự</em>: đổi số partition làm thay đổi ánh xạ khóa → partition cho record mới, nên event của một khóa có thể nằm ở nhiều partition. Lên kế hoạch số partition từ đầu.</li>
+<li><em>Partition nóng</em>: khóa lệch (một tenant rất lớn) giới hạn throughput ở một partition.</li>
+<li><em>Mất do retention</em>: consumer ngừng lâu hơn <code>retention.ms</code> sẽ âm thầm bỏ qua dữ liệu khi tiếp tục từ offset sớm nhất còn lại.</li>
+<li><em>Backpressure</em>: Kafka đệm trên đĩa, nên consumer chậm biểu hiện bằng lag tăng chứ không phải producer lỗi. Lag là tín hiệu sức khỏe chính.</li>
+</ul>
+<p><strong>Khôi phục.</strong> Reset consumer group về một timestamp hoặc offset (<code>kafka-consumer-groups.sh --reset-offsets --to-datetime ... --execute</code> khi group đã dừng) và dựa vào sink idempotent để hấp thụ khoảng được replay.</p>
+<h2 id="apache-zookeeper">Apache ZooKeeper<a class="headerlink" href="#apache-zookeeper" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Apache ZooKeeper là dịch vụ điều phối cho hệ thống phân tán. ZooKeeper lưu các mẩu metadata nhỏ trong cây <em>znode</em> và bảo đảm thứ tự chặt chẽ cho các cập nhật.</p>
+<p><strong>Cách hoạt động.</strong> Một ensemble (thường 3 hoặc 5 server) bầu leader và nhân bản thao tác ghi bằng giao thức ZAB; thao tác ghi thành công khi đa số xác nhận. Client dùng <em>ephemeral znode</em> (tự xóa khi session chết) để theo dõi liveness và bầu leader, và dùng <em>watch</em> để nhận thông báo thay đổi.</p>
+<p><strong>Ai vẫn cần nó.</strong> Kafka từng dùng ZooKeeper cho metadata cụm và bầu controller cho đến khi KRaft thay thế; Kafka 4.0 trở đi chạy không cần ZooKeeper, và cụm cũ phải migrate sang KRaft trước khi nâng cấp. ZooKeeper vẫn xuất hiện trong HBase, failover high-availability của Hadoop HDFS, Apache Solr (SolrCloud), một số cấu hình high-availability của Flink (Kubernetes HA là lựa chọn thay thế), và là một trong các lựa chọn metadata store của Apache Pulsar.</p>
+<p><strong>Kiểu lỗi.</strong> Mất quorum (2 trên 3 node chết) chặn mọi thao tác ghi; session timeout đặt quá thấp gây bầu leader liên tục khi có garbage-collection pause; lưu dữ liệu lớn trong znode làm suy giảm cả ensemble. <strong>Kiểm định:</strong> dùng lệnh bốn chữ <code>ruok</code>/<code>mntr</code> (nếu được whitelist) hoặc admin server để kiểm tra trạng thái leader/follower và số request đang chờ.</p>
+<p>Với một stack lakehouse mới, câu hỏi thực tế thường là "còn thành phần nào của tôi bắt buộc dùng ZooKeeper không?" chứ không phải "có nên triển khai nó không?".</p>
+<h2 id="schema-registry">Schema Registry<a class="headerlink" href="#schema-registry" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Schema registry là dịch vụ lưu schema có version (Avro, Protobuf, JSON Schema) cho message và áp dụng quy tắc tương thích khi producer đăng ký version mới. Confluent Schema Registry phổ biến nhất; Apicurio Registry và AWS Glue Schema Registry đảm nhận vai trò tương tự.</p>
+<p><strong>Cách hoạt động.</strong> Schema được nhóm theo <em>subject</em>; với chiến lược đặt tên mặc định, schema value của topic <code>shop.orders</code> nằm ở subject <code>shop.orders-value</code>. Serializer đăng ký hoặc tra cứu schema và ghi một header nhỏ chứa schema ID trước payload, nhờ đó consumer lấy đúng writer schema. Các chế độ tương thích quyết định thay đổi nào được chấp nhận:</p>
+<table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>Bảo đảm</th>
+<th>Thay đổi an toàn điển hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BACKWARD</code> (mặc định phổ biến)</td>
+<td>Reader mới đọc được dữ liệu ghi bằng schema trước</td>
+<td>Xóa trường, thêm trường tùy chọn có default</td>
+</tr>
+<tr>
+<td><code>FORWARD</code></td>
+<td>Reader cũ đọc được dữ liệu ghi bằng schema mới</td>
+<td>Thêm trường, xóa trường tùy chọn</td>
+</tr>
+<tr>
+<td><code>FULL</code></td>
+<td>Cả hai chiều</td>
+<td>Thêm/xóa trường tùy chọn có default</td>
+</tr>
+<tr>
+<td><code>*_TRANSITIVE</code></td>
+<td>Kiểm tra với mọi version trước, không chỉ version cuối</td>
+<td>Như trên, chặt hơn</td>
+</tr>
+<tr>
+<td><code>NONE</code></td>
+<td>Không kiểm tra</td>
+<td>Mọi thứ, kể cả thay đổi phá vỡ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ví dụ kiểm tra được (minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Kiểm tra schema ứng viên trước khi triển khai producer.</span>
+curl<span style="color: #bbbbbb"> </span>-s<span style="color: #bbbbbb"> </span>-X<span style="color: #bbbbbb"> </span>POST<span style="color: #bbbbbb"> </span>-H<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Content-Type: application/vnd.schemaregistry.v1+json&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>--data<span style="color: #bbbbbb"> </span>@candidate-schema.json<span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>http://schema-registry:8081/compatibility/subjects/shop.orders-value/versions/latest
+<span style="color: #3D7B7B; font-style: italic"># =&gt; {&quot;is_compatible&quot;: false}  -&gt; chặn release trong CI</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Kiểm tra của registry chỉ chứng minh tương thích về cấu trúc: đổi tên <code>amount</code> thành <code>amount_cents</code> kèm default vẫn "tương thích" nhưng đổi nghĩa. Producer JSON bỏ qua serializer sẽ bỏ qua luôn bước kiểm tra. Đặt <code>NONE</code> "tạm thời" trong sự cố thường trở thành vĩnh viễn. Khi sink là Iceberg, một thay đổi Avro tương thích vẫn phải ánh xạ được thành schema evolution hợp lệ của Iceberg (ví dụ nới <code>int</code> thành <code>long</code> được phép; thu hẹp thì không).</p>
+<p><strong>Kiểm định.</strong> Chạy endpoint kiểm tra tương thích trong CI cho mọi thay đổi schema, review thay đổi ngữ nghĩa trong data contract, và cảnh báo khi topic nhận record có schema ID lạ hoặc chưa đăng ký.</p>
+<h2 id="schema-drift">Schema Drift<a class="headerlink" href="#schema-drift" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Schema drift (trôi schema) là sự phân kỳ không chủ ý, không được điều phối giữa các schema đáng lẽ phải đồng bộ với nhau: ví dụ hai replica của cùng một database nguồn được chụp (snapshot) ở hai thời điểm khác nhau, nhiều nguồn ingestion cùng nạp vào một bảng đích nhưng mỗi nguồn tự quyết định cách biểu diễn một trường theo cách riêng, hoặc một hệ thống nguồn âm thầm đổi kiểu dữ liệu hay ý nghĩa của một cột mà không báo cho ai ở downstream. Không ai lên kế hoạch cho sự phân kỳ này và không ai gắn version cho nó.</p>
+<p><strong>Khác với schema evolution ra sao.</strong> Schema evolution là thay đổi có chủ ý và được quản lý: producer thêm trường, tăng version schema, và registry kiểm tra tương thích trước khi thay đổi được triển khai (xem phần Schema Registry ở trên). Schema drift là kiểu lỗi ngược lại: thay đổi xảy ra ngoài quy trình đó, không được thông báo, và chỉ bị phát hiện khi có gì đó hỏng hoặc dữ liệu bị âm thầm sai lệch.</p>
+<p><strong>Khác với "concept drift" / "data drift" trong ML ra sao.</strong> Tên gọi giống nhau dễ gây nhầm lẫn. Concept drift trong ML (và khái niệm liên quan data drift) mô tả sự dịch chuyển thống kê trong phân phối của input mô hình, hoặc trong mối quan hệ giữa input và target, theo thời gian — ví dụ hành vi chi tiêu của khách hàng thay đổi sau một chương trình khuyến mãi. Đó là vấn đề về giá trị dữ liệu trong mô hình hóa, không phải thay đổi về cấu trúc hay kiểu của schema. Schema drift là vấn đề cấu trúc/metadata: hình dạng hoặc ý nghĩa của một trường không còn khớp với điều mọi consumer đã giả định, bất kể tính chất thống kê của dữ liệu có đổi hay không.</p>
+<p><strong>Ví dụ (minh họa).</strong> Một consumer <code>lake-ingest</code> đọc từ ba replica theo vùng của cùng bảng <code>orders</code>. DBA của một replica nới <code>discount_pct</code> từ <code>decimal(5,2)</code> thành <code>decimal(7,2)</code> để hỗ trợ quy tắc khuyến mãi mới, mà không báo cho đội dữ liệu; hai replica còn lại vẫn giữ kiểu cũ. Pipeline CDC, vốn giả định một schema dùng chung cho mọi replica, hoặc làm fail batch từ replica đã đổi, hoặc tệ hơn, cắt bớt giá trị khi ghi và âm thầm làm sai tổng chiết khấu cho vùng đó — kiểu sai lệch vẫn vô hình cho đến khi báo cáo đối soát downstream bị vỡ.</p>
+<p><strong>Kiểu lỗi / Kiểm định.</strong> Xem việc phát hiện drift là độc lập với kiểm tra tương thích: so sánh schema quan sát được giữa mọi instance, replica hoặc nguồn đáng lẽ phải giống hệt nhau, theo lịch định kỳ chứ không chỉ tại thời điểm deploy, và cảnh báo khi có bất kỳ phân kỳ nào dù từng schema riêng lẻ vẫn "hợp lệ". Kiểm tra tương thích trong registry chỉ bảo vệ lịch sử version của riêng một producer; nó không nói gì về việc hai producer đáng lẽ phải khớp nhau có đang âm thầm không khớp hay không.</p>
+<h2 id="apache-pulsar">Apache Pulsar<a class="headerlink" href="#apache-pulsar" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Apache Pulsar là nền tảng messaging và streaming mã nguồn mở tách phần phục vụ khỏi phần lưu trữ: <strong>broker</strong> không trạng thái xử lý client, còn các node <strong>Apache BookKeeper</strong> (bookie) lưu dữ liệu dưới dạng <em>ledger</em> được nhân bản.</p>
+<p><strong>Cách hoạt động.</strong> Một topic là chuỗi các đoạn ledger phân bố trên nhiều bookie, nên thêm dung lượng lưu trữ không cần cân bằng lại cả partition. Pulsar hỗ trợ multi-tenancy (tenant và namespace), geo-replication tích hợp, tiered storage sang object store, và nhiều kiểu subscription trên cùng một topic: <em>exclusive</em>, <em>failover</em>, <em>shared</em> (competing consumers giống queue) và <em>key_shared</em> (song song nhưng giữ thứ tự theo khóa). Metadata nằm trong store có thể thay thế như ZooKeeper, etcd hoặc Oxia tùy phiên bản và cách triển khai.</p>
+<p><strong>Pulsar so với Kafka cho ingestion lakehouse.</strong> Pulsar kết hợp ngữ nghĩa queue và stream trong một hệ thống và mở rộng lưu trữ độc lập với broker; Kafka có hệ sinh thái connector lớn hơn, nhiều dịch vụ managed hơn và được nhiều engine hỗ trợ hơn (Flink, Spark, sink Kafka Connect vào Iceberg). Pulsar có thể nạp Iceberg qua sink Pulsar IO, connector Pulsar của Flink, hoặc lớp tương thích giao thức Kafka; hãy kiểm tra độ trưởng thành của đúng sink bạn định dùng.</p>
+<p><strong>Kiểu lỗi.</strong> Nhiều thành phần hơn (broker, bookie, metadata store) cần giám sát; subscription <em>shared</em> đánh đổi thứ tự; acknowledge theo từng message nên backlog chưa ack có thể âm thầm tăng. Kiểm định bằng metric backlog của subscription và đối soát số lượng đầu-cuối.</p>
+<h2 id="redpanda">Redpanda<a class="headerlink" href="#redpanda" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Redpanda là nền tảng streaming hiện thực Kafka API bằng C++, không cần JVM hay ZooKeeper. Client Kafka, Kafka Connect và phần lớn công cụ hiện có chạy với nó mà không cần sửa.</p>
+<p><strong>Cách hoạt động.</strong> Mỗi partition được nhân bản bằng Raft, và kiến trúc thread-per-core nhắm tới độ trễ đuôi thấp, ổn định với ít node hơn. Redpanda phát hành dưới dạng một binary duy nhất, tích hợp sẵn schema registry và HTTP proxy. <em>Iceberg Topics</em> có thể ghi record của topic vào một bảng Iceberg đăng ký trong catalog, nên topic có thể được truy vấn như bảng mà không cần job sink riêng; hãy kiểm tra catalog, ánh xạ schema và phiên bản (edition) mà bản phát hành của bạn hỗ trợ.</p>
+<p><strong>Khi chọn nó.</strong> Xem "tương thích Kafka" là một tuyên bố cần kiểm chứng: chạy producer, consumer, transaction và script quản trị của bạn trên staging. Tương thích ở mức giao thức không bảo đảm hành vi giống hệt cho mọi cấu hình hay edge case.</p>
+<p><strong>Kiểu lỗi.</strong> Ghi topic thành bảng vẫn cần schema (Avro/Protobuf đã đăng ký hoặc định dạng khai báo); record dịch lỗi phải đi đến nơi nhìn thấy được (bảng hoặc topic DLQ). Commit bảng diễn ra theo chu kỳ, nên độ tươi của bảng chậm hơn topic.</p>
+<h2 id="confluent">Confluent<a class="headerlink" href="#confluent" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Confluent là công ty do những người tạo ra Kafka thành lập. Công ty bán <strong>Confluent Platform</strong> (tự quản lý) và <strong>Confluent Cloud</strong> (Kafka managed hoàn toàn, connector, Schema Registry, Flink và các tính năng quản trị). IBM đã công bố thỏa thuận mua lại Confluent vào cuối 2025; hãy kiểm tra quyền sở hữu, cách đóng gói sản phẩm và giấy phép hiện tại khi đánh giá.</p>
+<p><strong>Tableflow.</strong> Tableflow của Confluent Cloud hiện thực hóa (materialize) topic Kafka thành bảng Apache Iceberg hoặc Delta Lake trên object storage, dùng schema đã đăng ký của topic, và công bố chúng vào catalog để các engine truy vấn. Tính năng này loại bỏ nhu cầu vận hành sink connector riêng cho các trường hợp topic → bảng đơn giản.</p>
+<p><strong>Khi phù hợp.</strong> Đội muốn dùng Kafka mà không phải vận hành broker, nâng cấp và cụm connector. Đánh đổi là chi phí (throughput, lưu trữ, giá connector), tính năng riêng của nhà cung cấp và ràng buộc về vị trí lưu trữ dữ liệu.</p>
+<p><strong>Kiểu lỗi và kiểm tra.</strong> Managed không có nghĩa là đúng: bạn vẫn sở hữu khóa, schema, retention và tính idempotent của consumer. Trước khi dựa vào bảng được materialize, xác nhận delete và upsert được biểu diễn thế nào, snapshot được commit bao lâu một lần, record chuyển đổi schema lỗi đi đâu, và bạn sẽ dựng lại bảng ra sao nếu cần.</p>
+<h2 id="apache-fluss">Apache Fluss<a class="headerlink" href="#apache-fluss" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Apache Fluss (incubating) là storage streaming mã nguồn mở thiết kế cho phân tích thời gian thực, xây quanh Apache Flink. Fluss bắt nguồn từ Alibaba và vào Apache Incubator năm 2025.</p>
+<p><strong>Cách hoạt động.</strong> Fluss có <em>log table</em> (stream chỉ ghi nối) và <em>primary-key table</em> nhận cập nhật, phát changelog và hỗ trợ tra cứu theo khóa. Dữ liệu log được lưu theo định dạng cột dựa trên Arrow, nên reader cần 3 trên 40 cột có thể tránh truyền phần còn lại. Một dịch vụ tiering liên tục compact dữ liệu vào định dạng bảng lake (Apache Paimon trước; hỗ trợ Iceberg được thêm trong các bản phát hành sau), và reader có thể kết hợp dữ liệu Fluss gần đây với dữ liệu đã tier xuống lake.</p>
+<p><strong>Fluss so với Kafka.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Khía cạnh</th>
+<th>Kafka</th>
+<th>Fluss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bố cục lưu trữ</td>
+<td>Record byte theo hàng</td>
+<td>Log dạng cột, projection pushdown</td>
+</tr>
+<tr>
+<td>Cập nhật</td>
+<td>Topic compacted, consumer tự áp upsert</td>
+<td>Primary-key table có changelog</td>
+</tr>
+<tr>
+<td>Tra cứu theo khóa</td>
+<td>Không hỗ trợ</td>
+<td>Có hỗ trợ</td>
+</tr>
+<tr>
+<td>Tích hợp lake</td>
+<td>Sink riêng hoặc tính năng nhà cung cấp</td>
+<td>Tiering tích hợp sang định dạng lake</td>
+</tr>
+<tr>
+<td>Độ trưởng thành hệ sinh thái</td>
+<td>Rất rộng</td>
+<td>Còn non, xoay quanh Flink</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Khi nào nên đánh giá.</strong> Phân tích nặng về Flink cần bảng tươi, cập nhật được và tra cứu theo khóa. Kiểm tra độ trưởng thành, công cụ vận hành và mức hỗ trợ engine trước khi chọn cho một nền tảng mà người khác phụ thuộc.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Tạo topic Kafka (hoặc Redpanda) cục bộ với 3 partition. Phát 30 event đơn hàng trên 5 khóa, tiêu thụ chúng, và chứng minh thứ tự được giữ theo khóa nhưng không giữ giữa các khóa.</li>
+<li>Dừng consumer, phát thêm 10 event, rồi describe consumer group và ghi lại lag. Khởi động lại và xác nhận lag về 0.</li>
+<li>Đăng ký schema Avro cho <code>shop.orders-value</code> với tương thích <code>BACKWARD</code>. Thử một thay đổi tương thích và một thay đổi phá vỡ qua endpoint kiểm tra tương thích, lưu lại cả hai phản hồi.</li>
+<li>Viết bản so sánh một trang giữa Kafka, Pulsar, Redpanda, Confluent Cloud và Fluss cho một đội ba kỹ sư cần bảng Iceberg raw cập nhật mỗi năm phút. Nêu gánh nặng vận hành, yếu tố chi phí và đường thoát.</li>
+<li>Giải thích bằng lời của bạn khi nào dùng message queue thay vì event stream, kèm một ví dụ cho mỗi loại.</li>
+</ol>
+<h2 id="tieu-chi-hoan-thanh">Tiêu chí hoàn thành<a class="headerlink" href="#tieu-chi-hoan-thanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Bạn giải thích được partition, khóa, offset, consumer group, thiết lập replication và dự đoán được thứ tự mà consumer sẽ thấy.</li>
+<li>Bạn đã đo consumer lag và khôi phục từ consumer bị dừng mà không nhân đôi dòng ở sink.</li>
+<li>Quy trình thay đổi schema của bạn kiểm tra tương thích tự động và review ý nghĩa riêng.</li>
+<li>Bản so sánh nền tảng nêu đánh đổi cụ thể và chỉ rõ tuyên bố nào bạn đã kiểm chứng, tuyên bố nào lấy từ tài liệu.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

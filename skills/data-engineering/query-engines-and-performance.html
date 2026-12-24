@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Query Engines and Performance Internals | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Understand scans, pushdown, materialization, and distributed query tradeoffs." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/query-engines-and-performance.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="query-engines-and-performance-internals">Query Engines and Performance Internals<a class="headerlink" href="#query-engines-and-performance-internals" title="Permanent link">&para;</a></h1>
+<p>Query performance depends on data layout, SQL shape, engine planning, concurrency, and resource limits. Learn to read evidence from the plan and workload metrics instead of optimizing from syntax alone.</p>
+<h2 id="a-simplified-query-lifecycle">A simplified query lifecycle<a class="headerlink" href="#a-simplified-query-lifecycle" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Parse and validate:</strong> check SQL syntax, names, types, permissions, and dialect rules.</li>
+<li><strong>Plan:</strong> resolve relations and choose join order, scan strategy, aggregation, and exchanges.</li>
+<li><strong>Optimize:</strong> estimate row counts and costs, simplify expressions, and push eligible work toward storage or source systems.</li>
+<li><strong>Execute:</strong> scan data, move intermediate results, join, aggregate, sort, and return output.</li>
+<li><strong>Observe:</strong> inspect actual rows, bytes read, spills, queue time, memory, and runtime.</li>
+</ol>
+<p>The exact pipeline varies by engine. Compare estimates with actuals to locate a cardinality or statistics problem.</p>
+<h2 id="pushdown-and-data-movement">Pushdown and data movement<a class="headerlink" href="#pushdown-and-data-movement" title="Permanent link">&para;</a></h2>
+<p>Predicate pushdown applies filters near the data source; projection pushdown reads only required columns. Partition pruning skips irrelevant partitions, while columnar formats can skip unused columns and use statistics to avoid row groups. These optimizations are conditional: casts, functions, unsupported predicates, or source connectors can prevent pushdown.</p>
+<p>Distributed joins may shuffle rows across workers. High-cardinality keys, skew, large intermediate results, and poor join order increase network and memory pressure. Check plans and skew rather than assuming a distributed engine makes every query cheap.</p>
+<h2 id="materialized-views-and-caches">Materialized views and caches<a class="headerlink" href="#materialized-views-and-caches" title="Permanent link">&para;</a></h2>
+<p>A materialized view stores a computed result for reuse. It can reduce repeated work but introduces refresh latency, storage cost, invalidation complexity, and possible freshness mismatch. Define who owns it, how it refreshes, which query shapes use it, and how results are reconciled with the base tables.</p>
+<p>Caching is effective for repeated reads but may return stale data or produce contention. Make freshness behavior visible and avoid presenting cached results as current without a clear contract.</p>
+<h2 id="workload-isolation-and-computestorage">Workload isolation and compute/storage<a class="headerlink" href="#workload-isolation-and-computestorage" title="Permanent link">&para;</a></h2>
+<p>Separating compute from storage can scale workloads independently and isolate interactive BI from batch transformations. It does not remove contention automatically: shared quotas, metadata services, source systems, and concurrency limits can still bottleneck. Use workload classes and resource budgets tied to user impact.</p>
+<h2 id="read-a-plan-empirically">Read a plan empirically<a class="headerlink" href="#read-a-plan-empirically" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Find full scans and estimate bytes read; verify partition filters and selected columns.</li>
+<li>Inspect join input sizes, order, distribution, and actual row counts.</li>
+<li>Look for exchanges, skew, spills, and large intermediate results.</li>
+<li>Compare queue time with execution time to distinguish capacity from query inefficiency.</li>
+<li>Change one factor, compare results and resource use, and keep a reproducible baseline.</li>
+</ul>
+<p>A full scan is not inherently wrong for a small table or a full-table aggregate. Optimize for measured workload cost and latency, not for eliminating a plan operator at any price.</p>
+<h2 id="distributed-system-tradeoffs">Distributed-system tradeoffs<a class="headerlink" href="#distributed-system-tradeoffs" title="Permanent link">&para;</a></h2>
+<p>Distributed systems trade among consistency, availability, latency, and failure tolerance according to the operation and system boundary. CAP is a narrow model about consistency and availability during a network partition, not a checklist for selecting a warehouse. For data platforms, understand the actual guarantees for transactions, replication lag, metadata commits, and reads after writes.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Inspect a query joining a large fact table to two dimensions. Record bytes scanned, estimated/actual rows, exchanges, spills, and queue time. Test a partition filter and a pre-aggregation separately; reconcile the output and explain the tradeoff.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

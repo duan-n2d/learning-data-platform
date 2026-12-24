@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metadata Catalogs, Discovery, and Lineage | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Separate table catalogs from discovery catalogs, compare Alation, Collibra, DataHub, and Amundsen, and capture lineage and provenance with OpenLineage and Marquez." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="metadata-catalogs-discovery-and-lineage">Metadata Catalogs, Discovery, and Lineage<a class="headerlink" href="#metadata-catalogs-discovery-and-lineage" title="Permanent link">&para;</a></h1>
+<p>Two different systems are both called a "catalog". A <strong>table catalog</strong> (Iceberg REST catalog, Apache Polaris, Unity Catalog, AWS Glue, Hive Metastore) tells a query engine where a table's current metadata lives so that reads and commits are correct. A <strong>discovery or governance catalog</strong> (Alation, Collibra, DataHub, Amundsen, OpenMetadata) helps people and tools find datasets, understand their meaning, see who owns them, and judge whether to trust them. A lakehouse usually needs the first and benefits from the second; confusing them leads to wrong expectations about what each one enforces.</p>
+<p>This page builds on <a href="governance-and-data-products.html">Data Governance and Data Products</a>. Assumptions used in the examples: an Iceberg lakehouse with a REST catalog, Spark and Trino as engines, an orchestrator such as Airflow or Dagster, and a Text2SQL assistant that reads curated marts.</p>
+<h2 id="metadata-catalog">Metadata Catalog<a class="headerlink" href="#metadata-catalog" title="Permanent link">&para;</a></h2>
+<p>A metadata catalog is a registry of data assets and facts about them. In the narrow, engine-facing sense it maps a table identifier such as <code>sales.orders</code> to the location of its current metadata file and performs atomic commits: when a writer adds a snapshot, the catalog swaps the pointer only if nobody else committed first. In the broad, human-facing sense it stores descriptions, owners, tags, classifications, quality status, and usage.</p>
+<p><strong>How it works.</strong> Iceberg engines call the catalog to load a table, receive the current <code>metadata.json</code> location (or the metadata itself via the REST protocol), and then read manifests directly from object storage. Discovery catalogs instead <em>harvest</em> metadata: they connect to the table catalog, warehouse, BI tool, and orchestrator on a schedule or through events and build a searchable graph.</p>
+<p><strong>Example (illustrative REST catalog response, trimmed):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;metadata-location&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;s3://lake/warehouse/sales/orders/metadata/00042-6c1e.metadata.json&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;metadata&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;format-version&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">2</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;table-uuid&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;6c1e0d2a-...&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;current-snapshot-id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">8812345501</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;properties&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;owner&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;sales-data-team&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;classification&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;internal&quot;</span>}
+<span style="color: #bbbbbb">  </span>}
+}
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Two table catalogs pointing at the same files (split-brain commits); discovery metadata that is weeks behind the table catalog; descriptions copied once and never maintained; table properties used as the only place a classification lives, so BI tools never see it.</p>
+<p><strong>Validation.</strong> For a sample of tables, compare the schema and snapshot reported by the discovery catalog with the table catalog. Track harvest lag. Check that every published mart has an owner and description, and fail a CI check when a new mart lacks them.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> The table catalog is the source of truth for what exists; the discovery catalog supplies descriptions, owners, and certification flags that a Text2SQL assistant can use to choose only approved tables. Never let the assistant infer allowed tables from whatever the engine can list.</p>
+<h2 id="data-discovery">Data Discovery<a class="headerlink" href="#data-discovery" title="Permanent link">&para;</a></h2>
+<p>Data discovery is the process by which a person (or an agent) finds a candidate dataset, understands what it represents, and decides whether it is fit for a purpose. Search is only the first step; trust signals do most of the work.</p>
+<p><strong>How it works.</strong> A useful discovery experience combines keyword and semantic search over names and descriptions, a preview of schema and sample statistics (from <a href="data-quality-tooling-and-observability.html#data-profiling">data profiling</a>), ownership, freshness, quality status, popularity from query logs, lineage, and certification. Users should be able to see why a result ranks highly.</p>
+<p><strong>Example (illustrative discovery record for one table):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">dataset</span>:<span style="color: #bbbbbb"> </span>analytics.fct_orders
+<span style="color: #008000; font-weight: bold">grain</span>:<span style="color: #bbbbbb"> </span>one row per order line
+<span style="color: #008000; font-weight: bold">owner</span>:<span style="color: #bbbbbb"> </span>sales-data-team
+<span style="color: #008000; font-weight: bold">steward</span>:<span style="color: #bbbbbb"> </span>jane.doe
+<span style="color: #008000; font-weight: bold">classification</span>:<span style="color: #bbbbbb"> </span>internal
+<span style="color: #008000; font-weight: bold">certified</span>:<span style="color: #bbbbbb"> </span>true
+<span style="color: #008000; font-weight: bold">freshness</span>:<span style="color: #bbbbbb"> </span>complete through previous UTC day, landed by 06:00 UTC
+<span style="color: #008000; font-weight: bold">quality</span>:<span style="color: #bbbbbb"> </span>14/14 checks passing (last run 2026-11-16T06:05Z)
+<span style="color: #008000; font-weight: bold">popular_with</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">finance-bi</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">text2sql-assistant</span>]
+<span style="color: #008000; font-weight: bold">known_limitations</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Returns</span><span style="color: #19177C"> </span><span style="color: #BA2121">before</span><span style="color: #19177C"> </span><span style="color: #BA2121">2024-01-01</span><span style="color: #19177C"> </span><span style="color: #BA2121">are</span><span style="color: #19177C"> </span><span style="color: #BA2121">not</span><span style="color: #19177C"> </span><span style="color: #BA2121">linked</span><span style="color: #19177C"> </span><span style="color: #BA2121">to</span><span style="color: #19177C"> </span><span style="color: #BA2121">original</span><span style="color: #19177C"> </span><span style="color: #BA2121">orders.&quot;</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Search returns five tables called <code>orders</code> with no hint of which is authoritative; popularity rewards a deprecated table that many old dashboards still query; previews leak sensitive sample values to users who cannot query the table.</p>
+<p><strong>Validation.</strong> Run task-based tests: give three users a question ("where is net revenue by region?") and measure whether they find the certified asset. Confirm that previews respect the same access policy as queries.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Discovery metadata is ideal retrieval context for an assistant: a short list of certified assets with grain and limitations is far safer than the full schema dump.</p>
+<h2 id="alation">Alation<a class="headerlink" href="#alation" title="Permanent link">&para;</a></h2>
+<p>Alation is a commercial enterprise data catalog focused on discovery, curation, and governance workflows. It is well known for analysing query logs to surface which tables and columns are actually used, by whom, and in which joins, and for letting stewards curate articles, glossary terms, and trust flags on assets.</p>
+<p><strong>How it works.</strong> Connectors crawl databases, warehouses, lakehouse engines, and BI tools; query-log ingestion feeds usage and popularity; stewards attach business terms, endorsements, and deprecation warnings; policies and workflows route approvals. Alation is not an Iceberg table catalog: it reads from Glue, Unity Catalog, Polaris-backed engines, and similar sources but does not coordinate table commits.</p>
+<p><strong>Example (illustrative curation workflow).</strong> A steward marks <code>analytics.fct_orders</code> as <em>Endorsed</em>, links it to the glossary term "Net revenue", and adds a warning on <code>staging.orders_raw</code>: "Do not use for reporting; contains cancelled lines." An analyst searching "revenue" now sees the endorsed table first with the warning visible on the raw one.</p>
+<p><strong>Failure modes.</strong> Treating the tool purchase as the governance programme; stewardship queues that grow without owners; usage-based ranking that promotes heavily used but incorrect tables; connectors missing the lakehouse engine so the catalog shows only the old warehouse.</p>
+<p><strong>Validation.</strong> Measure coverage (share of production marts with owner, description, and term link), curation latency (time from new table to curated), and accuracy of a sample of descriptions reviewed by domain experts.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Use Alation (or any similar catalog) as the human-curated layer of meaning above the table catalog. Export endorsements and deprecation flags into the semantic model or assistant allow-list instead of having the assistant query the catalog UI.</p>
+<h2 id="collibra">Collibra<a class="headerlink" href="#collibra" title="Permanent link">&para;</a></h2>
+<p>Collibra is a commercial data intelligence and governance platform. Its strengths are business glossary management, an operating model of domains, communities, and responsibilities, configurable stewardship workflows, policy management, and lineage. It is often chosen where governance processes, approvals, and regulatory evidence matter as much as discovery.</p>
+<p><strong>How it works.</strong> Assets (tables, columns, reports, business terms, policies) live in domains with assigned roles such as owner and steward. Workflows move a term or policy through draft, review, and approval. Integrations harvest technical metadata and lineage from sources, and some editions can push protection policies to supported platforms.</p>
+<p><strong>Example (illustrative glossary term with workflow state):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">term</span>:<span style="color: #bbbbbb"> </span>Active Customer
+<span style="color: #008000; font-weight: bold">domain</span>:<span style="color: #bbbbbb"> </span>Customer
+<span style="color: #008000; font-weight: bold">definition</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;A</span><span style="color: #19177C"> </span><span style="color: #BA2121">customer</span><span style="color: #19177C"> </span><span style="color: #BA2121">with</span><span style="color: #19177C"> </span><span style="color: #BA2121">at</span><span style="color: #19177C"> </span><span style="color: #BA2121">least</span><span style="color: #19177C"> </span><span style="color: #BA2121">one</span><span style="color: #19177C"> </span><span style="color: #BA2121">non-cancelled</span><span style="color: #19177C"> </span><span style="color: #BA2121">order</span><span style="color: #19177C"> </span><span style="color: #BA2121">in</span><span style="color: #19177C"> </span><span style="color: #BA2121">the</span><span style="color: #19177C"> </span><span style="color: #BA2121">trailing</span><span style="color: #19177C"> </span><span style="color: #BA2121">90</span><span style="color: #19177C"> </span><span style="color: #BA2121">days.&quot;</span>
+<span style="color: #008000; font-weight: bold">owner</span>:<span style="color: #bbbbbb"> </span>head-of-customer-analytics
+<span style="color: #008000; font-weight: bold">steward</span>:<span style="color: #bbbbbb"> </span>customer-data-steward
+<span style="color: #008000; font-weight: bold">status</span>:<span style="color: #bbbbbb"> </span>Approved<span style="color: #bbbbbb">            </span><span style="color: #3D7B7B; font-style: italic"># Draft -&gt; Under Review -&gt; Approved</span>
+<span style="color: #008000; font-weight: bold">related_columns</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">analytics.dim_customer.is_active</span>]
+<span style="color: #008000; font-weight: bold">related_policies</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">Customer PII Handling v3</span>]
+</code></pre></div>
+
+<p><strong>Compared with DataHub and Polaris.</strong> Polaris is an Iceberg table catalog that enforces table-level privileges for engines; Collibra does not replace it. DataHub is an open-source metadata platform with strong technical lineage and APIs; Collibra puts more emphasis on business governance workflows. Many organisations run a table catalog plus one discovery or governance catalog, not all three.</p>
+<p><strong>Failure modes.</strong> Glossary terms approved in Collibra but implemented differently in dbt or the semantic layer; workflows so heavy that teams bypass them; policy records that are never connected to an enforcement point.</p>
+<p><strong>Validation.</strong> Reconcile approved term definitions against metric definitions in code at least each release; sample policies and confirm each names the system that enforces it.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Glossary terms become synonyms and definitions in the semantic layer; an assistant should cite the approved term definition when answering "how many active customers".</p>
+<h2 id="datahub">DataHub<a class="headerlink" href="#datahub" title="Permanent link">&para;</a></h2>
+<p>DataHub is an open-source metadata platform (originally from LinkedIn, now developed by an open-source community alongside a company that sells a managed version) for discovery, lineage, ownership, and governance. It models metadata as entities (datasets, dashboards, pipelines, users) with versioned aspects (schema, ownership, tags, glossary terms), and exposes them through GraphQL and REST APIs.</p>
+<p><strong>How it works.</strong> Ingestion "recipes" pull metadata from sources such as Iceberg catalogs, Trino, Snowflake, dbt, Airflow, and Looker; push-based emitters and OpenLineage integration add runtime lineage. Changes flow as metadata change events, which other systems can subscribe to, which is what makes DataHub useful for <a href="#active-metadata">active metadata</a>.</p>
+<p><strong>Example (illustrative ingestion recipe):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">source</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>iceberg
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">config</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">catalog</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">lake</span>:
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>rest
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">uri</span>:<span style="color: #bbbbbb"> </span>https://catalog.internal/api/catalog
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">platform_instance</span>:<span style="color: #bbbbbb"> </span>prod_lake
+<span style="color: #008000; font-weight: bold">sink</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>datahub-rest
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">config</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">server</span>:<span style="color: #bbbbbb"> </span>https://datahub.internal:8080
+</code></pre></div>
+
+<p><strong>Compared with OpenMetadata and Collibra.</strong> OpenMetadata is another open-source option with a single unified schema and built-in data quality tests and collaboration features; DataHub has a mature event-driven architecture and broad connector ecosystem. Collibra is commercial and process-centred. Choose on connector coverage for your stack, API needs, and who will operate the service.</p>
+<p><strong>Failure modes.</strong> Running ingestion once and never scheduling it; duplicate dataset entities because two recipes use different platform instances; lineage that only covers SQL models while Python jobs remain invisible.</p>
+<p><strong>Validation.</strong> Check that each production table appears once with the correct platform instance; compare DataHub lineage edges against a hand-drawn map for one pipeline; alert when ingestion runs fail.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Query DataHub's API to build the assistant's allow-list from tags such as <code>certified</code> and exclude assets tagged <code>deprecated</code> or <code>restricted</code>.</p>
+<h2 id="amundsen">Amundsen<a class="headerlink" href="#amundsen" title="Permanent link">&para;</a></h2>
+<p>Amundsen is an open-source data discovery catalog created at Lyft. It popularised a simple search-first experience ranked by usage, with table pages showing descriptions, owners, frequent users, and column statistics, backed by a graph database and a search index and fed by a "databuilder" ingestion library.</p>
+<p><strong>Status.</strong> The upstream project saw little activity in recent years, and its repository was archived in 2026. Verify the current repository status before choosing it: an archived project receives no security fixes or new connectors. Treat Amundsen as a useful reference design for search-first discovery rather than a default choice for a new lakehouse.</p>
+<p><strong>Compared with DataHub and OpenMetadata.</strong> Both are actively maintained, cover lineage and governance features Amundsen lacked or added late, and support Iceberg and modern engines. Teams migrating off Amundsen typically map its table, column, owner, and description records into one of them.</p>
+<p><strong>Example (illustrative migration inventory):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Amundsen record</th>
+<th>Target in DataHub/OpenMetadata</th>
+<th>Check after migration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table description</td>
+<td>Dataset documentation</td>
+<td>Count of described tables unchanged</td>
+</tr>
+<tr>
+<td>Owners</td>
+<td>Ownership aspect</td>
+<td>Every certified table still has an owner</td>
+</tr>
+<tr>
+<td>Badges / tags</td>
+<td>Tags or glossary terms</td>
+<td>Tag names mapped, not duplicated</td>
+</tr>
+<tr>
+<td>Column stats</td>
+<td>Profiling results</td>
+<td>Re-run profiling; do not copy stale stats</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Failure modes.</strong> Keeping an archived service exposed on the network; losing curated descriptions during migration; assuming Amundsen lineage exists when it was never configured.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> If Amundsen still holds your best descriptions, export them as the seed for the assistant's table documentation, then move to a maintained catalog.</p>
+<h2 id="active-metadata">Active Metadata<a class="headerlink" href="#active-metadata" title="Permanent link">&para;</a></h2>
+<p>Active metadata is metadata that is collected continuously and <em>used</em> to drive actions in other systems, rather than sitting in a catalog page waiting for someone to read it. Passive metadata answers "what is this?"; active metadata changes what happens next.</p>
+<p><strong>How it works.</strong> Events from engines, orchestrators, and quality tools (schema changed, check failed, table not queried in 180 days, PII detected) are published to a stream or API. Rules subscribe and act: add a warning banner in BI, open a ticket for the owner, propagate a PII tag to downstream columns through lineage, or remove a table from the assistant's allow-list.</p>
+<p><strong>Example (illustrative rule):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">when</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">event</span>:<span style="color: #bbbbbb"> </span>quality_check_failed
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">severity</span>:<span style="color: #bbbbbb"> </span>blocking
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">dataset_tag</span>:<span style="color: #bbbbbb"> </span>certified
+<span style="color: #008000; font-weight: bold">then</span>:
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">set_dataset_status</span>:<span style="color: #bbbbbb"> </span>degraded
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">notify</span>:<span style="color: #bbbbbb"> </span>dataset.owner
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">text2sql_allowlist</span>:<span style="color: #bbbbbb"> </span>suspend<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic"># assistant answers &quot;data is currently under investigation&quot;</span>
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">bi_banner</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Figures</span><span style="color: #19177C"> </span><span style="color: #BA2121">may</span><span style="color: #19177C"> </span><span style="color: #BA2121">be</span><span style="color: #19177C"> </span><span style="color: #BA2121">incomplete</span><span style="color: #19177C"> </span><span style="color: #BA2121">since</span><span style="color: #19177C"> </span><span style="color: #BA2121">{{event.time}}&quot;</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Automations that fire on noisy signals and train users to ignore banners; loops where an action generates the event that triggered it; actions with no audit trail.</p>
+<p><strong>Validation.</strong> Replay a recorded failure event in staging and verify each action happens once, is logged, and is reversed when the check recovers.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Active metadata is how an assistant learns that a certified table is currently unhealthy without a human editing its configuration.</p>
+<h2 id="active-data-governance">Active Data Governance<a class="headerlink" href="#active-data-governance" title="Permanent link">&para;</a></h2>
+<p>Active data governance means that governance rules are enforced by software at the moment data is used, not only described in documents and reviewed periodically. A classification tag set in the catalog causes masking to apply at query time; a retention rule causes a scheduled delete; a contract violation blocks publication.</p>
+<p><strong>How it works.</strong> Policies are written as code or configuration (tag-based masking, row filters, retention jobs, CI rules) and attached to metadata such as tags or domains. Enforcement points include the table catalog, query engines, BI tools, and pipelines. Evidence of enforcement (logs, test results) is collected automatically.</p>
+<p><strong>Example (illustrative tag-based policy):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">policy</span>:<span style="color: #bbbbbb"> </span>mask-pii-email
+<span style="color: #008000; font-weight: bold">applies_to</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> tag</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">pii.email</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #008000; font-weight: bold">enforced_in</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">trino</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">spark-sql</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">bi-semantic-layer</span>]
+<span style="color: #008000; font-weight: bold">rule: show_full_value_only_to_roles</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">pii_reader</span>]
+<span style="color: #008000; font-weight: bold">evidence</span>:<span style="color: #bbbbbb"> </span>daily denied-access test result stored in audit bucket
+<span style="color: #008000; font-weight: bold">owner</span>:<span style="color: #bbbbbb"> </span>privacy-office
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> A policy enforced in one engine but not another reading the same files; tags that are optional, so untagged columns are unprotected by default; nobody testing that the denial actually happens.</p>
+<p><strong>Validation.</strong> Maintain allowed/denied test cases per policy and run them in every engine that can read the data. Report the share of sensitive columns with an enforced policy.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> The assistant must execute under the end user's identity so the same active policies apply; see <a href="access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>.</p>
+<h2 id="openlineage">OpenLineage<a class="headerlink" href="#openlineage" title="Permanent link">&para;</a></h2>
+<p>OpenLineage is an open specification for describing lineage at run time. A job emits events saying "this run of this job started/completed/failed, reading these inputs and writing these outputs", with optional <em>facets</em> carrying schemas, column-level lineage, SQL text, data quality metrics, and more. Integrations exist for Spark, Airflow, dbt, Flink, and others, and consumers include Marquez, DataHub, and several commercial catalogs.</p>
+<p><strong>How it works.</strong> Each event has an <code>eventType</code> (<code>START</code>, <code>RUNNING</code>, <code>COMPLETE</code>, <code>FAIL</code>, <code>ABORT</code>), a <code>run</code> with a unique <code>runId</code>, a <code>job</code> identified by namespace and name, and lists of input and output datasets identified by namespace and name. Because the identifiers are standardised, lineage from different tools can be joined into one graph.</p>
+<p><strong>Example (illustrative COMPLETE event, trimmed):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;eventType&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;COMPLETE&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;eventTime&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-11-16T06:04:12.512Z&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;producer&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;https://github.com/OpenLineage/OpenLineage/tree/1.x/integration/spark&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;schemaURL&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;run&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;runId&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;0193a1f2-7c55-7d1e-9a7e-2f4b9c3e1a10&quot;</span><span style="color: #bbbbbb"> </span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;job&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;namespace&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;airflow-prod&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;build_marts.fct_orders&quot;</span><span style="color: #bbbbbb"> </span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;inputs&quot;</span>:<span style="color: #bbbbbb"> </span>[
+<span style="color: #bbbbbb">    </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;namespace&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;iceberg://catalog.internal&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;staging.order_lines&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span>],
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;outputs&quot;</span>:<span style="color: #bbbbbb"> </span>[
+<span style="color: #bbbbbb">    </span>{
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">&quot;namespace&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;iceberg://catalog.internal&quot;</span>,
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;analytics.fct_orders&quot;</span>,
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">&quot;facets&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">&quot;columnLineage&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">          </span><span style="color: #008000; font-weight: bold">&quot;fields&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">            </span><span style="color: #008000; font-weight: bold">&quot;net_amount&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">              </span><span style="color: #008000; font-weight: bold">&quot;inputFields&quot;</span>:<span style="color: #bbbbbb"> </span>[
+<span style="color: #bbbbbb">                </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;namespace&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;iceberg://catalog.internal&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;staging.order_lines&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;field&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;gross_amount&quot;</span><span style="color: #bbbbbb"> </span>},
+<span style="color: #bbbbbb">                </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;namespace&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;iceberg://catalog.internal&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;staging.order_lines&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;field&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;discount_amount&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">              </span>]
+<span style="color: #bbbbbb">            </span>}
+<span style="color: #bbbbbb">          </span>}
+<span style="color: #bbbbbb">        </span>}
+<span style="color: #bbbbbb">      </span>}
+<span style="color: #bbbbbb">    </span>}
+<span style="color: #bbbbbb">  </span>]
+}
+</code></pre></div>
+
+<p>The required facet metadata (<code>_producer</code>, <code>_schemaURL</code>) is omitted for brevity; check the specification version your integration emits.</p>
+<p><strong>Failure modes.</strong> Different jobs naming the same table differently (<code>s3://lake/...</code> versus <code>iceberg://...</code>), creating disconnected graphs; integrations that emit <code>START</code> but crash before <code>COMPLETE</code>; column-level lineage missing for UDFs or Python transformations.</p>
+<p><strong>Validation.</strong> For one pipeline, assert in CI that a test run emits events whose input and output names match the catalog identifiers. Monitor the ratio of <code>START</code> to terminal events.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Lineage lets you answer "which assistant answers used data from the partition that was later corrected?" and run impact analysis before changing a column the semantic model depends on.</p>
+<h2 id="marquez">Marquez<a class="headerlink" href="#marquez" title="Permanent link">&para;</a></h2>
+<p>Marquez is the reference implementation of an OpenLineage server, an LF AI &amp; Data project. It receives OpenLineage events over HTTP, stores jobs, runs, and dataset versions in PostgreSQL, and provides an API and web UI to browse lineage graphs and run history.</p>
+<p><strong>How it works.</strong> Integrations are configured to send events to <code>POST /api/v1/lineage</code>. Marquez versions datasets and jobs as their schemas or code change, so you can see which run produced which dataset version.</p>
+<p><strong>Example (illustrative check that lineage arrived):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Send a test event, then read the lineage graph for the output dataset.</span>
+curl<span style="color: #bbbbbb"> </span>-s<span style="color: #bbbbbb"> </span>-X<span style="color: #bbbbbb"> </span>POST<span style="color: #bbbbbb"> </span>http://marquez.internal:5000/api/v1/lineage<span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>-H<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;Content-Type: application/json&#39;</span><span style="color: #bbbbbb"> </span>-d<span style="color: #bbbbbb"> </span>@complete_event.json
+curl<span style="color: #bbbbbb"> </span>-s<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;http://marquez.internal:5000/api/v1/lineage?nodeId=dataset:iceberg://catalog.internal:analytics.fct_orders&quot;</span>
+</code></pre></div>
+
+<p><strong>Compared with DataHub and catalog lineage.</strong> Marquez focuses narrowly on run-level lineage and is simple to stand up for learning or as a lineage backend. DataHub also ingests OpenLineage but adds discovery, ownership, and governance. Catalog-native lineage (for example in Unity Catalog) is convenient but may only see jobs that run on that platform.</p>
+<p><strong>Failure modes.</strong> Running Marquez without authentication on a shared network; no retention plan for event volume; treating Marquez as a full catalog.</p>
+<p><strong>Validation.</strong> Confirm the UI shows each production job with its latest run state and that failed runs appear as failed, not missing.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Marquez is a good lab component for this curriculum: emit events from the Project 1 pipeline and inspect the graph before adding a full catalog.</p>
+<h2 id="data-lineage-vs-data-provenance">Data Lineage vs Data Provenance<a class="headerlink" href="#data-lineage-vs-data-provenance" title="Permanent link">&para;</a></h2>
+<p>The two terms overlap but answer different questions.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Data lineage</th>
+<th>Data provenance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>How did this data flow and change?</td>
+<td>Where did it originate, who produced it, and under what authority?</td>
+</tr>
+<tr>
+<td>Typical granularity</td>
+<td>Datasets, columns, jobs, runs</td>
+<td>Records, files, documents, or datasets with origin attributes</td>
+</tr>
+<tr>
+<td>Captured by</td>
+<td>Parsing SQL, OpenLineage events, orchestrator metadata</td>
+<td>Source identifiers, ingestion metadata, signatures, licences, consent records</td>
+</tr>
+<tr>
+<td>Main uses</td>
+<td>Impact analysis, debugging, change management</td>
+<td>Trust, audit, legal basis, reproducibility, AI training data due diligence</td>
+</tr>
+<tr>
+<td>Example</td>
+<td><code>fct_orders.net_amount</code> derives from <code>gross_amount - discount_amount</code></td>
+<td>Row came from ERP export <code>orders_2026-11-15.csv</code>, SHA-256 <code>ab12...</code>, received via SFTP from vendor X under contract C-17</td>
+</tr>
+</tbody>
+</table>
+<p>Lineage is mostly about the <em>path</em>; provenance is mostly about the <em>origin and authority</em>. A full audit needs both: lineage shows a metric came from a source table, provenance shows that source was authorised and unaltered.</p>
+<p><strong>Validation.</strong> Pick one reported number and try to produce both the lineage chain (jobs and tables) and the provenance record (source file, hash, receipt time, owner). Any gap is an action item.</p>
+<h2 id="data-provenance">Data Provenance<a class="headerlink" href="#data-provenance" title="Permanent link">&para;</a></h2>
+<p>Data provenance is the documented origin and history of data: what source produced it, which agent or system created or modified it, when, and under what authority or licence. The W3C PROV model describes this with <em>entities</em> (data), <em>activities</em> (processes), and <em>agents</em> (people, organisations, software).</p>
+<p><strong>How it works.</strong> At ingestion, record source system, extraction time, file or batch identifier, content hash, contract or legal basis, and the identity that loaded it. Keep these as columns (<code>_source_file</code>, <code>_ingested_at</code>, <code>_batch_id</code>) or in a side table, and preserve them through transformations. For high-trust data, sign files or manifests and store hashes in append-only storage so tampering is detectable.</p>
+<p><strong>Example (illustrative provenance columns and check):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Every published row must trace back to a recorded batch with a verified hash.</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>rows_without_provenance
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.fct_orders<span style="color: #bbbbbb"> </span>f
+<span style="color: #008000; font-weight: bold">left</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>ops.ingestion_batches<span style="color: #bbbbbb"> </span>b<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>f._batch_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>b.batch_id
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>b.batch_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">or</span><span style="color: #bbbbbb"> </span>b.hash_verified<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">false</span>;
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Dropping metadata columns in the first transformation; overwriting raw files in place so the hash no longer matches; using scraped or third-party data without recording its licence; RAG corpora with no record of which document version was indexed.</p>
+<p><strong>Validation.</strong> The query above returns zero; raw storage is immutable or versioned; a sample of AI-indexed documents can be traced to source version and owner.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Provenance lets an assistant say "based on ERP data loaded at 06:00 UTC" and lets reviewers prove which inputs informed a given answer.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Draw two boxes for your lab: the table catalog and the discovery catalog. List which facts each is authoritative for.</li>
+<li>Run Marquez locally, emit the illustrative OpenLineage event (with your own names), and confirm the lineage graph shows input and output.</li>
+<li>Write a discovery record (owner, grain, classification, freshness, limitations) for three marts and derive the Text2SQL allow-list from it.</li>
+<li>Add <code>_batch_id</code> and <code>_ingested_at</code> to one pipeline and implement the provenance check query.</li>
+<li>Define one active metadata rule that suspends a table from the assistant when a blocking check fails, and test it with a replayed event.</li>
+</ol>
+<h3 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h3>
+<ul>
+<li>You can explain, in two sentences, why Polaris or Glue does not replace a discovery catalog and vice versa.</li>
+<li>At least one pipeline emits OpenLineage events whose dataset names match catalog identifiers.</li>
+<li>Every certified mart has an owner, steward, description, classification, and provenance columns.</li>
+<li>A blocking quality failure demonstrably changes what the assistant is allowed to query, and the change is logged.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Encryption and Key Management | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Protect lakehouse data at rest and in transit, understand KMS envelope encryption and key rotation, and know when homomorphic encryption is worth its cost." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/encryption-and-key-management.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="encryption-and-key-management">Encryption and Key Management<a class="headerlink" href="#encryption-and-key-management" title="Permanent link">&para;</a></h1>
+<p>Encryption turns readable data into ciphertext that only holders of the right key can read. It limits damage when storage media, backups, or network traffic are exposed, but it does <strong>not</strong> decide who should see data once it is decrypted for a legitimate query; that is the job of <a href="access-control-rbac-rls-cls.html">access control</a>. Most real failures involve keys, certificates, and permissions rather than broken algorithms.</p>
+<p>Assumptions for the examples: object storage (Amazon S3 or equivalent), an Iceberg REST catalog, Spark and Trino engines, a cloud key management service, and BI and Text2SQL clients connecting over the network.</p>
+<h2 id="encryption-at-rest">Encryption at Rest<a class="headerlink" href="#encryption-at-rest" title="Permanent link">&para;</a></h2>
+<p>Encryption at rest protects stored data (object storage, disks, database files, backups, snapshots) by keeping it as ciphertext on the medium. Modern systems typically use AES-256, often in GCM mode, which also detects tampering.</p>
+<p><strong>Where it can be applied.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Example</th>
+<th>Who holds the key</th>
+<th>Protects against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disk / volume</td>
+<td>Cloud block storage encryption</td>
+<td>Provider or KMS</td>
+<td>Stolen or discarded media</td>
+</tr>
+<tr>
+<td>Object storage, server-side</td>
+<td>SSE-S3, SSE-KMS</td>
+<td>Provider-managed key or your KMS key</td>
+<td>Media exposure; with KMS keys, also access via a separate key policy</td>
+</tr>
+<tr>
+<td>Object storage, customer-provided key</td>
+<td>SSE-C</td>
+<td>You supply the key per request</td>
+<td>Provider-side key custody concerns</td>
+</tr>
+<tr>
+<td>Client-side / application</td>
+<td>Encrypt before upload; Parquet modular encryption</td>
+<td>Your application and KMS</td>
+<td>Storage administrators and anyone with only bucket access</td>
+</tr>
+</tbody>
+</table>
+<p>Parquet <em>modular encryption</em> can encrypt the footer and individual columns with different keys, so a reader without the key for <code>email</code> can still read other columns. Iceberg has been adding table-level encryption integration with KMS; check the support level in your engine versions before relying on it.</p>
+<p><strong>Example (illustrative bucket policy requiring KMS server-side encryption):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Version&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2012-10-17&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Statement&quot;</span>:<span style="color: #bbbbbb"> </span>[{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;Sid&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;DenyUnencryptedUploads&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;Effect&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Deny&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;Principal&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;*&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;Action&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;s3:PutObject&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;Resource&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;arn:aws:s3:::lake-prod/*&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;Condition&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">&quot;StringNotEquals&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;s3:x-amz-server-side-encryption&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;aws:kms&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">    </span>}
+<span style="color: #bbbbbb">  </span>}]
+}
+</code></pre></div>
+
+<p>S3 now encrypts new objects by default with SSE-S3; a policy like this enforces the stronger choice of a customer-managed KMS key, whose own key policy adds a second gate.</p>
+<p><strong>Failure modes.</strong> Believing "encrypted at rest" stops a user with read permission (the storage service decrypts for any authorised caller); temporary spill files, local caches, and notebook exports left unencrypted; backups encrypted with a key that is deleted, making them unrecoverable.</p>
+<p><strong>Validation.</strong> Inventory buckets and volumes with their encryption setting; list objects missing the expected key; restore a backup in a test environment to prove the key is still usable.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Column-level client-side encryption is useful for the most sensitive fields that the assistant should never read; ensure the assistant's execution identity is not granted decrypt on those keys.</p>
+<h2 id="encryption-in-transit">Encryption in Transit<a class="headerlink" href="#encryption-in-transit" title="Permanent link">&para;</a></h2>
+<p>Encryption in transit protects data as it moves across a network, almost always using TLS (1.2 or 1.3). TLS provides confidentiality, integrity, and, through certificate validation, assurance that the client is talking to the real server. Mutual TLS (mTLS) also authenticates the client with a certificate.</p>
+<p><strong>Where TLS applies in a lakehouse.</strong></p>
+<ul>
+<li>Clients (BI tools, notebooks, the assistant) to query engines over JDBC/ODBC/HTTPS.</li>
+<li>Engines to the catalog (Iceberg REST over HTTPS) and to object storage (HTTPS endpoints).</li>
+<li>Inside engines: coordinator to worker and worker to worker traffic (for example Trino internal communication and Spark RPC/shuffle encryption settings), which is often unencrypted by default.</li>
+<li>Pipelines to sources (database connections, SFTP, APIs) and to LLM or embedding providers.</li>
+</ul>
+<p><strong>Example (illustrative configuration snippets):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Sid&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;DenyInsecureTransport&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Effect&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Deny&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Principal&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;*&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Action&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;s3:*&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Resource&quot;</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;arn:aws:s3:::lake-prod&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;arn:aws:s3:::lake-prod/*&quot;</span>],
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Condition&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;Bool&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;aws:SecureTransport&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;false&quot;</span><span style="color: #bbbbbb"> </span>}<span style="color: #bbbbbb"> </span>}
+}
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code># PostgreSQL source connection: encrypt AND verify the server certificate and hostname.
+postgresql://ingest@orders-db.internal:5432/orders?sslmode=verify-full&amp;sslrootcert=/etc/ssl/internal-ca.pem
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> TLS enabled but certificate verification disabled (<code>sslmode=require</code>, <code>verify=False</code>, "trust all certificates"), which allows man-in-the-middle attacks; expired certificates causing outages and rushed insecure workarounds; internal cluster traffic left in clear text on the assumption that the network is trusted (see <a href="security-posture-and-threat-modeling.html#zero-trust-architecture">Zero Trust Architecture</a>).</p>
+<p><strong>Validation.</strong> Scan endpoints for TLS versions and certificate validity; grep configs for disabled verification; alert on certificates expiring within 30 days; attempt plain-HTTP access and confirm it is denied.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> The assistant sends questions, schema context, and sometimes result rows to a model endpoint; that hop must be TLS-verified and covered by the provider agreement, just like engine connections.</p>
+<h2 id="key-management-service-kms">Key Management Service (KMS)<a class="headerlink" href="#key-management-service-kms" title="Permanent link">&para;</a></h2>
+<p>A key management service creates, stores, and controls cryptographic keys, and performs cryptographic operations so that master keys never leave it, typically backed by hardware security modules (HSMs). Cloud examples include AWS KMS, Azure Key Vault, and Google Cloud KMS; HashiCorp Vault is a common self-managed option.</p>
+<p><strong>How envelope encryption works.</strong></p>
+<ol>
+<li>A <strong>key encryption key (KEK)</strong>, also called the KMS key or master key, stays inside the KMS.</li>
+<li>To encrypt an object or file, the service asks KMS for a new <strong>data encryption key (DEK)</strong>. KMS returns the DEK in plaintext and also encrypted under the KEK.</li>
+<li>The data is encrypted locally with the plaintext DEK, which is then discarded; the encrypted DEK is stored alongside the data (for example in object metadata or the Parquet footer).</li>
+<li>To decrypt, the reader sends the encrypted DEK to KMS, which checks the caller's permission, decrypts it, and returns the DEK.</li>
+</ol>
+<p>This keeps bulk encryption fast and local while every decryption remains authorised and logged by the KMS.</p>
+<p><strong>Example (illustrative key policy fragment granting decrypt only to the pipeline and engine roles):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Sid&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;AllowLakehouseUse&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Effect&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Allow&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Principal&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;AWS&quot;</span>:<span style="color: #bbbbbb"> </span>[
+<span style="color: #bbbbbb">    </span><span style="color: #BA2121">&quot;arn:aws:iam::111122223333:role/pipeline-prod-writer&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #BA2121">&quot;arn:aws:iam::111122223333:role/trino-prod-workers&quot;</span>
+<span style="color: #bbbbbb">  </span>]},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Action&quot;</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;kms:Encrypt&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;kms:Decrypt&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;kms:GenerateDataKey&quot;</span>],
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;Resource&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;*&quot;</span>
+}
+</code></pre></div>
+
+<p><strong>Rotation and crypto-shredding.</strong> Automatic rotation creates new key material for the KEK while keeping old versions available to decrypt existing data. Deliberately deleting a key that encrypts one subject's or one tenant's data makes that data unreadable (crypto-shredding), which can support deletion requirements, but only if keys are scoped that narrowly and no plaintext copies exist elsewhere.</p>
+<p><strong>Failure modes.</strong> Key policies granting <code>kms:*</code> to broad roles; scheduled key deletion by mistake (use deletion waiting periods and alerts); one key for every environment, so a dev compromise exposes prod; KMS request quotas throttling large jobs; no monitoring of decrypt calls.</p>
+<p><strong>Validation.</strong> Review key policies against the access matrix; alert on key disable or deletion events; test decrypt is denied for an unauthorised role; review KMS audit logs for unusual decrypt volume.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Separate keys per data domain or sensitivity level let you grant the assistant's execution path decrypt access only to the domains it serves.</p>
+<h2 id="homomorphic-encryption">Homomorphic Encryption<a class="headerlink" href="#homomorphic-encryption" title="Permanent link">&para;</a></h2>
+<p>Homomorphic encryption (HE) allows computation on encrypted data: a party without the key can add or multiply ciphertexts, and the decrypted result equals the result of the same operations on the plaintexts.</p>
+<p><strong>Kinds of schemes.</strong></p>
+<ul>
+<li><strong>Partially homomorphic:</strong> supports one operation without limit, for example Paillier (addition) or unpadded RSA (multiplication).</li>
+<li><strong>Somewhat / levelled homomorphic:</strong> supports both operations up to a bounded depth.</li>
+<li><strong>Fully homomorphic (FHE):</strong> supports arbitrary computation, first shown by Craig Gentry in 2009; modern schemes include BFV, BGV (exact integer arithmetic), and CKKS (approximate arithmetic on real numbers). Libraries include Microsoft SEAL and OpenFHE.</li>
+</ul>
+<p><strong>Example (illustrative additive aggregation with the Python <code>phe</code> Paillier library):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">phe</span> <span style="color: #008000; font-weight: bold">import</span> paillier
+
+public_key, private_key <span style="color: #666666">=</span> paillier<span style="color: #666666">.</span>generate_paillier_keypair()
+<span style="color: #3D7B7B; font-style: italic"># Each branch encrypts its revenue before sending it to a shared aggregator.</span>
+encrypted <span style="color: #666666">=</span> [public_key<span style="color: #666666">.</span>encrypt(x) <span style="color: #008000; font-weight: bold">for</span> x <span style="color: #AA22FF; font-weight: bold">in</span> (<span style="color: #666666">120_500</span>, <span style="color: #666666">98_200</span>, <span style="color: #666666">143_900</span>)]
+encrypted_total <span style="color: #666666">=</span> <span style="color: #008000">sum</span>(encrypted[<span style="color: #666666">1</span>:], encrypted[<span style="color: #666666">0</span>])   <span style="color: #3D7B7B; font-style: italic"># aggregator adds ciphertexts, sees no values</span>
+<span style="color: #008000">print</span>(private_key<span style="color: #666666">.</span>decrypt(encrypted_total))          <span style="color: #3D7B7B; font-style: italic"># 362600, only the key holder can read it</span>
+</code></pre></div>
+
+<p><strong>Cost and fit.</strong> FHE operations are many orders of magnitude slower than plaintext operations, ciphertexts are much larger, and only certain computations are practical. In analytics it is a niche tool for specific cross-party aggregates or private inference, not a way to run a general SQL warehouse on encrypted data. Alternatives to evaluate first include trusted execution environments (confidential computing), secure multi-party computation, clean rooms, and differential privacy.</p>
+<p><strong>Failure modes.</strong> Leaking information through which queries are run or result sizes; parameter choices that are insecure or that overflow; assuming HE also authenticates who submitted data.</p>
+<p><strong>Validation.</strong> Use reviewed libraries with recommended parameters, benchmark on realistic data volumes, and have the design reviewed by someone with applied cryptography experience.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Generally not on the main path. An assistant over an HE workflow could only invoke pre-defined encrypted computations, not generate arbitrary SQL.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Inventory your lab storage and record the encryption at rest mode and key for each bucket or volume.</li>
+<li>Add a deny-insecure-transport policy and confirm an HTTP request fails while HTTPS succeeds.</li>
+<li>Change one source connection from <code>sslmode=require</code> to <code>verify-full</code> and document the CA bundle.</li>
+<li>Draw the envelope encryption flow for one Parquet file and identify where the encrypted DEK is stored.</li>
+<li>Run the Paillier example and measure how long 10,000 encrypted additions take compared with plaintext.</li>
+</ol>
+<h3 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Every storage location has a documented encryption mode and key owner, and unencrypted uploads are denied.</li>
+<li>No client, engine, or pipeline connection disables certificate verification.</li>
+<li>KMS key policies match the access matrix, and decrypt calls are logged and reviewed.</li>
+<li>You can explain when homomorphic encryption is justified and which simpler alternatives you would try first.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CDC with Debezium and Kafka Connect | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Capture database changes from logs, move them through Kafka Connect into Iceberg, and compare CDC with replication and zero-ETL integrations." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/cdc-with-debezium.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="cdc-with-debezium-and-kafka-connect">CDC with Debezium and Kafka Connect<a class="headerlink" href="#cdc-with-debezium-and-kafka-connect" title="Permanent link">&para;</a></h1>
+<p>Change data capture (CDC) turns committed database changes into a stream of events. The <a href="ingestion-cdc-and-streaming.html">ingestion, CDC, and streaming</a> lesson explains when CDC is worth its complexity; this lesson shows how a common open-source implementation works and where it breaks.</p>
+<p>Assumptions: a PostgreSQL database <code>shop</code> with tables <code>public.orders</code> and <code>public.customers</code>, each with a primary key; a Kafka cluster with Schema Registry; an Iceberg REST catalog. All configurations are <strong>illustrative</strong>: property names change between Debezium and connector versions, so check the documentation for yours.</p>
+<h2 id="kafka-connect">Kafka Connect<a class="headerlink" href="#kafka-connect" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Kafka Connect is Apache Kafka's framework for moving data between Kafka and other systems using reusable <em>connectors</em>, so teams configure pipelines instead of writing producer and consumer code.</p>
+<p><strong>How it works.</strong></p>
+<ul>
+<li><strong>Workers</strong> are JVM processes that run in a cluster (distributed mode) and share work. Configuration, offsets, and status are stored in internal Kafka topics, so a worker can die and its tasks move elsewhere.</li>
+<li><strong>Source connectors</strong> (Debezium, JDBC, files) write into Kafka; <strong>sink connectors</strong> (Iceberg, S3, Elasticsearch) read from Kafka.</li>
+<li>A connector is split into <strong>tasks</strong>, the unit of parallelism.</li>
+<li><strong>Converters</strong> serialize records (Avro, Protobuf, JSON Schema with Schema Registry); <strong>single message transforms (SMTs)</strong> apply light per-record changes such as renaming fields or unwrapping CDC envelopes.</li>
+<li>Connectors are created and inspected through a REST API.</li>
+</ul>
+<p><strong>Iceberg sink (illustrative).</strong> The Apache Iceberg project ships a Kafka Connect sink that writes topic records to Iceberg tables and coordinates commits across tasks through a control topic, committing on an interval.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;orders-iceberg-sink&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;config&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;connector.class&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;org.apache.iceberg.connect.IcebergSinkConnector&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;tasks.max&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;3&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;topics&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop.public.orders&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.tables&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;raw.orders_cdc&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.tables.auto-create-enabled&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;true&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.tables.evolve-schema-enabled&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;true&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.control.commit.interval-ms&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;300000&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.catalog.type&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;rest&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.catalog.uri&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;http://iceberg-rest:8181&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.catalog.warehouse&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;s3://lake/warehouse&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;errors.tolerance&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;all&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;errors.deadletterqueue.topic.name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;dlq.orders-iceberg-sink&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;errors.deadletterqueue.context.headers.enable&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;true&quot;</span>
+<span style="color: #bbbbbb">  </span>}
+}
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>curl<span style="color: #bbbbbb"> </span>-s<span style="color: #bbbbbb"> </span>-X<span style="color: #bbbbbb"> </span>POST<span style="color: #bbbbbb"> </span>-H<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Content-Type: application/json&quot;</span><span style="color: #bbbbbb"> </span>--data<span style="color: #bbbbbb"> </span>@orders-iceberg-sink.json<span style="color: #bbbbbb"> </span>http://connect:8083/connectors
+curl<span style="color: #bbbbbb"> </span>-s<span style="color: #bbbbbb"> </span>http://connect:8083/connectors/orders-iceberg-sink/status<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic"># check every task is RUNNING</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> A task can be <code>FAILED</code> while the connector reports <code>RUNNING</code>, so check task status, not only connector status. <code>errors.tolerance=all</code> without a DLQ silently drops bad records. The built-in DLQ applies to sink connectors and to conversion/transform errors; errors inside the external write may still fail the task. Too many tasks for too few partitions leaves tasks idle.</p>
+<h2 id="debezium">Debezium<a class="headerlink" href="#debezium" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Debezium is an open-source CDC platform that reads a database's transaction log (PostgreSQL logical decoding, MySQL binlog, SQL Server CDC tables, Oracle LogMiner, MongoDB change streams, and others) and emits one event per row change. It usually runs as Kafka Connect source connectors; Debezium Server and an embedded engine can send to other destinations.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li><strong>Initial snapshot.</strong> On first start the connector reads existing rows (events with <code>op = "r"</code>), then switches to streaming from the log position recorded at snapshot time. Incremental snapshots can re-read tables later without stopping streaming.</li>
+<li><strong>Streaming.</strong> Each committed insert, update, or delete becomes an event with <code>op</code> = <code>c</code>, <code>u</code>, or <code>d</code>.</li>
+<li><strong>Offsets.</strong> The connector stores its log position (an LSN for PostgreSQL, binlog file and position or GTID for MySQL) in Kafka Connect offsets, so restarts resume where they left off.</li>
+<li><strong>Topics.</strong> By default each table goes to <code>&lt;topic.prefix&gt;.&lt;schema&gt;.&lt;table&gt;</code>, keyed by the table's primary key so changes to one row stay ordered.</li>
+</ol>
+<p><strong>Inspectable example: source connector (illustrative).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop-postgres-cdc&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;config&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;connector.class&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;io.debezium.connector.postgresql.PostgresConnector&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.hostname&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;pg-primary&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.port&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;5432&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.user&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;debezium&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.password&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;${file:/opt/secrets/pg.properties:password}&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.dbname&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;topic.prefix&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;plugin.name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;pgoutput&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;slot.name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;debezium_shop&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;publication.name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;dbz_shop&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;table.include.list&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;public.orders,public.customers&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;snapshot.mode&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;initial&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;key.converter&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;io.confluent.connect.avro.AvroConverter&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;key.converter.schema.registry.url&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;http://schema-registry:8081&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;value.converter&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;io.confluent.connect.avro.AvroConverter&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;value.converter.schema.registry.url&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;http://schema-registry:8081&quot;</span>
+<span style="color: #bbbbbb">  </span>}
+}
+</code></pre></div>
+
+<p><strong>Event envelope (illustrative, simplified).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;before&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;order_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">42</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;pending&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;amount_cents&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1999</span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;after&quot;</span>:<span style="color: #bbbbbb">  </span>{<span style="color: #008000; font-weight: bold">&quot;order_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">42</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;paid&quot;</span>,<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;amount_cents&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1999</span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;source&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;connector&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;postgresql&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;db&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;table&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;orders&quot;</span>,
+<span style="color: #bbbbbb">             </span><span style="color: #008000; font-weight: bold">&quot;lsn&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">24023128</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;txId&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">5521</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;ts_ms&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1763370192000</span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;op&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;u&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;ts_ms&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1763370192450</span>
+}
+</code></pre></div>
+
+<p><code>source.ts_ms</code> is when the change committed in the database; the outer <code>ts_ms</code> is when Debezium processed it. Use the log position (<code>lsn</code>) or a source version, not processing time, to order changes for one key.</p>
+<p><strong>Landing in Iceberg.</strong> Two common designs:</p>
+<ul>
+<li><strong>Change log table (append).</strong> Store every event with <code>op</code>, <code>lsn</code>, and <code>source.ts_ms</code>. This keeps full history and makes replays and audits possible; build the current state downstream with a <code>MERGE</code> that keeps the latest <code>lsn</code> per key.</li>
+<li><strong>Mirror table (upsert).</strong> Use an unwrap SMT (<code>io.debezium.transforms.ExtractNewRecordState</code>) to flatten the envelope and an upsert-capable sink (Flink with a primary key, or a sink configured for upserts) so the table mirrors the source. Configure how deletes are represented (tombstones, a <code>__deleted</code> flag, or real deletes).</li>
+</ul>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Illustrative: rebuild current state from an append-only change log.</span>
+MERGE<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">INTO</span><span style="color: #bbbbbb"> </span>lake.silver.orders<span style="color: #bbbbbb"> </span>t
+<span style="color: #008000; font-weight: bold">USING</span><span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span>,<span style="color: #bbbbbb"> </span>ROW_NUMBER()<span style="color: #bbbbbb"> </span>OVER<span style="color: #bbbbbb"> </span>(PARTITION<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">BY</span><span style="color: #bbbbbb"> </span>order_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">ORDER</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">BY</span><span style="color: #bbbbbb"> </span>lsn<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">DESC</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AS</span><span style="color: #bbbbbb"> </span>rn
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>lake.raw.orders_cdc
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">WHERE</span><span style="color: #bbbbbb"> </span>ingest_date<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000">DATE</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-11-17&#39;</span>
+<span style="color: #bbbbbb">  </span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">WHERE</span><span style="color: #bbbbbb"> </span>rn<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span>
+)<span style="color: #bbbbbb"> </span>s
+<span style="color: #008000; font-weight: bold">ON</span><span style="color: #bbbbbb"> </span>t.order_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>s.order_id
+<span style="color: #008000; font-weight: bold">WHEN</span><span style="color: #bbbbbb"> </span>MATCHED<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AND</span><span style="color: #bbbbbb"> </span>s.op<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;d&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">THEN</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">DELETE</span>
+<span style="color: #008000; font-weight: bold">WHEN</span><span style="color: #bbbbbb"> </span>MATCHED<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AND</span><span style="color: #bbbbbb"> </span>s.lsn<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;</span><span style="color: #bbbbbb"> </span>t.lsn<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">THEN</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">UPDATE</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">SET</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span>
+<span style="color: #008000; font-weight: bold">WHEN</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">NOT</span><span style="color: #bbbbbb"> </span>MATCHED<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AND</span><span style="color: #bbbbbb"> </span>s.op<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;d&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">THEN</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">INSERT</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span>;
+</code></pre></div>
+
+<p><strong>Failure modes.</strong></p>
+<ul>
+<li><em>Replication slot growth.</em> While the connector is stopped, PostgreSQL keeps WAL for the slot; a long outage can fill the database disk. Alert on slot lag (<code>pg_replication_slots</code>), and drop abandoned slots deliberately.</li>
+<li><em>Duplicates after restart.</em> Offsets are committed periodically, so a crash replays recent changes. Sinks must be idempotent by key and log position.</li>
+<li><em>Ordering.</em> Order is guaranteed per key (partition), not across tables. A join of <code>orders</code> and <code>customers</code> changes may observe them in different orders than the source transaction.</li>
+<li><em>Schema drift.</em> A column added in the source changes the event schema; a dropped or renamed column may break consumers or the Iceberg sink. Route DDL through review and test with Schema Registry compatibility.</li>
+<li><em>Partial updates.</em> With PostgreSQL default replica identity, <code>before</code> may be empty and unchanged large (TOAST) values may appear as a placeholder; set <code>REPLICA IDENTITY FULL</code> on tables where you need full before-images, accepting the extra WAL.</li>
+<li><em>Snapshot cost.</em> Initial snapshots of large tables load the source; schedule them and consider incremental snapshots.</li>
+</ul>
+<p><strong>Validation and recovery.</strong> Reconcile row counts and checksums per key range between source and the Iceberg mirror daily; compare the highest captured <code>lsn</code> with the database's current position to measure lag; for a lost or corrupt target, re-snapshot (incremental snapshot or a new connector with a new slot) into a new table and swap after reconciliation.</p>
+<h2 id="data-replication">Data Replication<a class="headerlink" href="#data-replication" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Data replication continuously copies data from one system to others to provide availability, disaster recovery, read scaling, or locality. CDC is one way to implement replication across different systems; databases also replicate natively between their own nodes.</p>
+<p><strong>How it works.</strong></p>
+<ul>
+<li><strong>Synchronous</strong> replication acknowledges a write only after replicas confirm it: no data loss on failover, higher write latency.</li>
+<li><strong>Asynchronous</strong> replication acknowledges first and ships changes later: faster writes, but a failover can lose the most recent changes (the replication lag window).</li>
+<li><strong>Physical</strong> replication copies storage-level changes (PostgreSQL streaming replication); <strong>logical</strong> replication copies row changes and can target a different version, subset, or system.</li>
+<li>Topologies include single-leader (one writer, many readers), multi-leader, and leaderless quorum systems.</li>
+</ul>
+<p>Kafka replicates partitions the same way: <code>replication.factor=3</code>, <code>min.insync.replicas=2</code>, and producer <code>acks=all</code> give durability as long as two replicas are healthy.</p>
+<p><strong>Failure modes.</strong> Readers on an asynchronous replica see stale data (read-your-writes violations); multi-leader setups need conflict resolution; a replica faithfully copies accidental deletes, so <strong>replication is not a backup</strong>. Analytics queries pointed at a replica can still slow the primary through replication conflicts or held resources.</p>
+<p><strong>Validation.</strong> Monitor replication lag in time and bytes, test failover regularly, and keep point-in-time backups independent of replicas.</p>
+<h2 id="zero-etl">Zero-ETL<a class="headerlink" href="#zero-etl" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Zero-ETL is a vendor approach where an operational database is connected to an analytics system without the customer building or running pipeline code. Examples include managed integrations from operational databases into cloud warehouses and "mirroring" features in analytics platforms.</p>
+<p><strong>How it works.</strong> Under the hood the vendor runs CDC or replication, manages offsets and schema mapping, and lands near-real-time, source-shaped tables in the destination. The "zero" refers to the pipeline you maintain, not to extraction, loading, or transformation disappearing.</p>
+<p><strong>Relation to ELT and reverse ETL.</strong> Zero-ETL is effectively managed EL with replication semantics: you still model, test, and govern data after it lands (the T in ELT). Reverse ETL goes the other direction, from analytics back to operational tools, and is unaffected.</p>
+<p><strong>Trade-offs and failure modes.</strong> Fewer moving parts and fast setup, but supported sources, destinations, table types, and DDL changes are limited to what the vendor implements; filtering and masking before landing may not be possible, which matters for sensitive columns; cost and lag are less visible; and moving away later means building the pipeline anyway.</p>
+<p><strong>Validation.</strong> Treat a zero-ETL target like any other source: check freshness, reconcile counts with the source, test how deletes and schema changes appear, and document what happens during source maintenance or failover.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Run PostgreSQL, Kafka, Kafka Connect, and Schema Registry locally (for example with Docker Compose). Deploy the Debezium source connector for one table and inspect the snapshot (<code>op = r</code>) and streaming (<code>c/u/d</code>) events.</li>
+<li>Update one row three times and delete it. Show the events in order with their <code>lsn</code> values.</li>
+<li>Land the change log in an Iceberg table with the sink connector and build a current-state table with <code>MERGE</code>. Prove a deleted row is gone and a replayed batch does not change the result.</li>
+<li>Stop the connector for 15 minutes while writing to the source, then measure replication slot lag before and after restart.</li>
+<li>Add a nullable column and then rename a column in the source. Record what happens in Schema Registry, the topic, and the Iceberg table.</li>
+<li>Write a half-page decision note comparing Debezium + Kafka Connect, native database replication, and a vendor zero-ETL integration for your source.</li>
+</ol>
+<h2 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h2>
+<ul>
+<li>You can explain snapshot vs streaming phases, offsets, and why ordering holds per key only.</li>
+<li>Your current-state table is idempotent under replay and handles deletes correctly, verified by a reconciliation query.</li>
+<li>You monitor replication slot or connector lag and have a written recovery procedure (re-snapshot into a new table, validate, swap).</li>
+<li>Your decision note distinguishes replication for availability from CDC for analytics and states zero-ETL limits for your source.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy and PII Protection | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Find and protect personal data, meet GDPR and CCPA obligations including true deletion in Iceberg, and choose between tokenization, anonymization, and differential privacy." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/privacy-and-pii-protection.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="privacy-and-pii-protection">Privacy and PII Protection<a class="headerlink" href="#privacy-and-pii-protection" title="Permanent link">&para;</a></h1>
+<p>Privacy is about using personal data lawfully, for a stated purpose, with no more data and no longer retention than needed, and honouring the rights of the people the data describes. Security controls (access, encryption) are necessary for privacy but not sufficient: a perfectly secured table can still be used for a purpose nobody consented to.</p>
+<p>This page is an engineering guide, <strong>not legal advice</strong>. Laws differ by jurisdiction and change; confirm obligations with your privacy or legal team. Assumptions for the examples: an Iceberg lakehouse with raw, staging, and mart layers, Spark for maintenance procedures, and a Text2SQL assistant over curated marts.</p>
+<h2 id="pii">PII<a class="headerlink" href="#pii" title="Permanent link">&para;</a></h2>
+<p>Personally identifiable information (PII) is any data that can identify a specific person, either directly (name, email, national ID, phone) or indirectly when combined with other data (postcode + birth date + gender, device ID, precise location, free-text notes). GDPR uses the broader term <em>personal data</em>, which also covers online identifiers and pseudonymous IDs that can be linked back to a person.</p>
+<p><strong>How to find it.</strong> Combine (1) declared classification by producers in contracts, (2) automated scanning of column names, value patterns, and sample content, and (3) review of free-text fields, JSON payloads, logs, and files where PII hides. Record results as tags in the catalog so policies can attach to them (see <a href="governance-and-data-products.html#data-classification">Data Classification</a>).</p>
+<p><strong>Example (illustrative scan query for email-like values in unexpected columns):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;support_tickets.body&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">location</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>hits
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>staging.support_tickets
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>regexp_like(body,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}&#39;</span>);
+</code></pre></div>
+
+<p><strong>How to truly delete it in Iceberg.</strong> A <code>DELETE</code> in Iceberg creates a new snapshot; older snapshots still reference data files that contain the deleted rows, so time travel can still read them. With merge-on-read, the rows also physically remain in data files until compaction. A complete erasure therefore needs several steps:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- 1. Logically delete (Spark SQL).</span>
+<span style="color: #008000; font-weight: bold">delete</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>lake.crm.customers<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;C-1042&#39;</span>;
+<span style="color: #008000; font-weight: bold">delete</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;C-1042&#39;</span>;
+
+<span style="color: #3D7B7B; font-style: italic">-- 2. Rewrite data files so merge-on-read delete files are applied.</span>
+<span style="color: #008000; font-weight: bold">call</span><span style="color: #bbbbbb"> </span>lake.<span style="color: #008000; font-weight: bold">system</span>.rewrite_data_files(<span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;crm.customers&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">options</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">map</span>(<span style="color: #BA2121">&#39;delete-file-threshold&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;1&#39;</span>));
+
+<span style="color: #3D7B7B; font-style: italic">-- 3. Expire snapshots that still reference the old files (respect your retention policy).</span>
+<span style="color: #008000; font-weight: bold">call</span><span style="color: #bbbbbb"> </span>lake.<span style="color: #008000; font-weight: bold">system</span>.expire_snapshots(<span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;crm.customers&#39;</span>,<span style="color: #bbbbbb"> </span>older_than<span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">timestamp</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-11-17 00:00:00&#39;</span>,<span style="color: #bbbbbb"> </span>retain_last<span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span>);
+
+<span style="color: #3D7B7B; font-style: italic">-- 4. Remove files no longer referenced by any metadata.</span>
+<span style="color: #008000; font-weight: bold">call</span><span style="color: #bbbbbb"> </span>lake.<span style="color: #008000; font-weight: bold">system</span>.remove_orphan_files(<span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;crm.customers&#39;</span>);
+</code></pre></div>
+
+<p>Then handle copies outside the table: raw landing files, backups, downstream extracts, caches, search and vector indexes, and logs. Illustrative only; check procedure options for your Iceberg version and test on a copy first.</p>
+<p><strong>Failure modes.</strong> PII in free text or JSON that column-name scanners miss; deletes applied to marts but not raw files; snapshot retention of 90 days silently keeping deleted data; PII sent to an external LLM in prompts or stored in assistant logs.</p>
+<p><strong>Validation.</strong> After an erasure, search every layer and index for the subject's identifiers, including time travel to the oldest retained snapshot, and record the evidence.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Keep PII out of the assistant's default schema context and out of prompt logs; route questions that need personal data to an approved, audited path.</p>
+<h2 id="data-privacy">Data Privacy<a class="headerlink" href="#data-privacy" title="Permanent link">&para;</a></h2>
+<p>Data privacy is the discipline of handling personal data according to the individual's rights and the organisation's legal obligations: a lawful basis or consent for processing, purpose limitation, data minimisation, accuracy, storage limitation, security, and transparency.</p>
+<p><strong>How it works in engineering terms.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Engineering control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose limitation</td>
+<td>Record purpose per dataset; restrict access by purpose, not only by team</td>
+</tr>
+<tr>
+<td>Minimisation</td>
+<td>Do not ingest columns no use case needs; drop or hash identifiers early</td>
+</tr>
+<tr>
+<td>Storage limitation</td>
+<td>Retention jobs per table and layer, including snapshot expiry</td>
+</tr>
+<tr>
+<td>Rights handling</td>
+<td>Searchable subject index, deletion and export workflows, evidence</td>
+</tr>
+<tr>
+<td>Transparency</td>
+<td>Catalog records what personal data exists and why</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example (illustrative dataset privacy record):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">dataset</span>:<span style="color: #bbbbbb"> </span>crm.customers
+<span style="color: #008000; font-weight: bold">personal_data</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">name</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">email</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">phone</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">address</span>]
+<span style="color: #008000; font-weight: bold">purpose</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">order fulfilment</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">customer support</span>]
+<span style="color: #008000; font-weight: bold">lawful_basis</span>:<span style="color: #bbbbbb"> </span>contract
+<span style="color: #008000; font-weight: bold">retention</span>:<span style="color: #bbbbbb"> </span>3 years after last order, then delete
+<span style="color: #008000; font-weight: bold">subject_key</span>:<span style="color: #bbbbbb"> </span>customer_id
+<span style="color: #008000; font-weight: bold">processors</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">email-service-vendor</span>]
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Analytics reuse for a new purpose without review; subject keys inconsistent across systems so requests cannot be fulfilled completely; retention configured in the warehouse but not on object storage.</p>
+<p><strong>Validation.</strong> For a test subject, run access and deletion requests end to end and measure completeness and time.</p>
+<h2 id="data-privacy-by-design">Data Privacy by Design<a class="headerlink" href="#data-privacy-by-design" title="Permanent link">&para;</a></h2>
+<p>Privacy by design means building privacy protections into systems from the first design decision rather than adding them after launch. Ann Cavoukian's framework describes seven principles, and GDPR Article 25 makes "data protection by design and by default" a legal obligation in the EU.</p>
+<p>The seven principles, translated into data platform practice:</p>
+<ol>
+<li><strong>Proactive, not reactive:</strong> include a privacy review in design docs for new pipelines.</li>
+<li><strong>Privacy as the default setting:</strong> new columns are restricted until classified; new users get no access to personal data.</li>
+<li><strong>Privacy embedded into design:</strong> pseudonymise at ingestion; build deletion paths before launch.</li>
+<li><strong>Full functionality (positive-sum):</strong> offer aggregated or tokenised marts so analytics still works without raw identifiers.</li>
+<li><strong>End-to-end security:</strong> protect data across its life, from collection through deletion, including backups.</li>
+<li><strong>Visibility and transparency:</strong> document processing in the catalog and make it auditable.</li>
+<li><strong>Respect for user privacy:</strong> honour consent and preferences quickly and completely.</li>
+</ol>
+<p><strong>Example (illustrative design checklist item in a pipeline PR template):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">- [ ]</span> New personal data fields listed and classified
+<span style="color: #008000; font-weight: bold">- [ ]</span> Purpose and lawful basis recorded in the dataset privacy record
+<span style="color: #008000; font-weight: bold">- [ ]</span> Default access: restricted; masking policy attached
+<span style="color: #008000; font-weight: bold">- [ ]</span> Deletion path tested for one subject across raw, staging, mart, index
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> A checklist that is ticked without evidence; "default restricted" broken by schema-level grants; privacy review after the data is already flowing.</p>
+<p><strong>Validation.</strong> Audit a sample of recent pipelines for the checklist evidence.</p>
+<h2 id="gdpr">GDPR<a class="headerlink" href="#gdpr" title="Permanent link">&para;</a></h2>
+<p>The General Data Protection Regulation is the European Union law governing processing of personal data of people in the EU (and EEA). It applies to organisations established in the EU and to those outside it that offer goods or services to, or monitor, people in the EU.</p>
+<p><strong>What it demands of a data platform, in practice:</strong></p>
+<ul>
+<li>A lawful basis for each processing purpose (such as consent, contract, legal obligation, or legitimate interests).</li>
+<li>Data subject rights: access, rectification, erasure ("right to be forgotten"), restriction, portability, and objection, normally answered within one month.</li>
+<li>Data protection impact assessments (DPIAs) for high-risk processing, which can include large-scale profiling or AI use cases.</li>
+<li>Records of processing activities, processor contracts, and breach notification to the supervisory authority without undue delay and, where feasible, within 72 hours.</li>
+<li>Rules for transferring personal data outside the EEA, which affect where storage buckets, replicas, and AI providers are located (data residency).</li>
+<li>Penalties that can reach the higher of EUR 20 million or 4% of worldwide annual turnover for the most serious infringements.</li>
+</ul>
+<p><strong>Example (illustrative erasure request log):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;request_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;DSR-2026-0815&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;type&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;erasure&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;subject_key&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;C-1042&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;received_at&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-11-02T09:14:00Z&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;systems&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;crm.customers&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;deleted+expired 2026-11-05&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;analytics.fct_orders&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;deleted+expired 2026-11-05&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;raw/crm/&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;files rewritten 2026-11-05&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;vector_index.support_docs&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;chunks removed 2026-11-06&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;backups&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;expire by 2026-12-05 per backup policy&quot;</span>
+<span style="color: #bbbbbb">  </span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;verified_by&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;privacy-ops&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;completed_at&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-11-06T16:30:00Z&quot;</span>
+}
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Pseudonymised data treated as out of scope (it is still personal data); replicas or AI processing in a region not covered by transfer safeguards; erasure that misses snapshots or backups.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Use the deletion procedure from the <a href="#pii">PII</a> section, partition or bucket by region where residency matters, and confirm where the assistant's model provider processes prompts.</p>
+<h2 id="ccpa">CCPA<a class="headerlink" href="#ccpa" title="Permanent link">&para;</a></h2>
+<p>The California Consumer Privacy Act, as amended by the California Privacy Rights Act (CPRA), gives California residents rights over personal information held by businesses that meet its revenue or data-volume thresholds. It is enforced by the California Privacy Protection Agency and the Attorney General.</p>
+<p><strong>Key consumer rights:</strong> to know what personal information is collected and how it is used and shared; to delete; to correct; to opt out of the <em>sale</em> or <em>sharing</em> (for cross-context behavioural advertising) of personal information; to limit use of sensitive personal information; and freedom from discrimination for exercising these rights.</p>
+<p><strong>Compared with GDPR.</strong> CCPA is largely an opt-out model for sale and sharing, whereas GDPR requires a lawful basis before processing. Definitions, timelines, and exemptions differ, so the same platform capabilities (subject index, deletion, export, opt-out flags) are needed but configured per law.</p>
+<p><strong>Example (illustrative opt-out enforcement in a mart feeding an ad partner export):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">create</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">or</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">replace</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">view</span><span style="color: #bbbbbb"> </span>exports.ad_partner_audience<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.hashed_email,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.segment
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.dim_customer<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>
+<span style="color: #008000; font-weight: bold">left</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>privacy.consumer_preferences<span style="color: #bbbbbb"> </span>p<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>p.customer_id
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">coalesce</span>(p.opt_out_sale_share,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">false</span>)<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">false</span>;
+<span style="color: #3D7B7B; font-style: italic">-- Many companies apply the opt-out to all customers, not only California residents,</span>
+<span style="color: #3D7B7B; font-style: italic">-- because residency data is unreliable. Decide this with your privacy team.</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Opt-out flags stored but not joined into every export; "hashed email" treated as non-personal although it is shared to enable matching; deletion requests not propagated to service providers.</p>
+<p><strong>Validation.</strong> Opt out a test consumer and confirm they disappear from every sale or share export at the next run.</p>
+<h2 id="data-tokenization">Data Tokenization<a class="headerlink" href="#data-tokenization" title="Permanent link">&para;</a></h2>
+<p>Tokenization replaces a sensitive value (card number, national ID, email) with a surrogate token that has no exploitable meaning. The mapping between token and original is kept in a separate, tightly controlled <strong>token vault</strong>, or derived with a key in <em>vaultless</em> schemes such as format-preserving encryption (for example NIST FF1).</p>
+<p><strong>How it works.</strong> At ingestion, a tokenization service receives the value and returns a token. Deterministic tokens (same input, same token) allow joins and counts across tables without revealing the value; random tokens are safer but break joins. Detokenization is a separate, audited privilege granted to very few identities.</p>
+<p><strong>Example (illustrative):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Original email</th>
+<th>Token stored in lakehouse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maria@example.com</td>
+<td><code>tok_em_7Q2XK9</code></td>
+</tr>
+<tr>
+<td>tuan@example.com</td>
+<td><code>tok_em_P4R1ZB</code></td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Analysts can count distinct customers and join on the token without seeing emails.</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #008000; font-weight: bold">distinct</span><span style="color: #bbbbbb"> </span>email_token)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>order_date<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;=</span><span style="color: #bbbbbb"> </span><span style="color: #008000">date</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-11-01&#39;</span>;
+</code></pre></div>
+
+<p><strong>Compared with encryption and masking.</strong> Encrypted values can be decrypted by anyone with the key; tokens can be reversed only through the vault service. Masking typically produces values that cannot be reversed at all and are not meant to be joined.</p>
+<p><strong>Failure modes.</strong> The vault becoming a single point of failure or a high-value target; deterministic tokens enabling linkage across datasets that should stay separate (use different token domains per purpose); original values leaking into logs before tokenization.</p>
+<p><strong>Validation.</strong> Confirm raw values never appear in landing storage or logs; test that detokenization is denied for analyst roles and audited for approved roles.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Tokenised identifiers let the assistant answer "how many distinct customers" without the model ever seeing personal data.</p>
+<h2 id="data-anonymization">Data Anonymization<a class="headerlink" href="#data-anonymization" title="Permanent link">&para;</a></h2>
+<p>Data anonymization transforms data so individuals can no longer be identified by any means reasonably likely to be used, either directly or by linking with other data. Properly anonymised data falls outside GDPR; <strong>pseudonymised</strong> data (tokens, hashes, masked IDs) does not.</p>
+<p><strong>Techniques.</strong></p>
+<ul>
+<li><strong>Generalisation:</strong> replace precise values with ranges (age 34 -&gt; 30-39; postcode -&gt; region).</li>
+<li><strong>Suppression:</strong> remove rare records or values that would single someone out.</li>
+<li><strong>Noise addition / perturbation:</strong> alter values slightly while preserving aggregate patterns.</li>
+<li><strong>Aggregation:</strong> publish only group-level statistics above a minimum group size.</li>
+<li><strong>k-anonymity:</strong> every combination of quasi-identifiers appears for at least <em>k</em> records; extensions such as l-diversity and t-closeness also protect the sensitive attribute within each group.</li>
+</ul>
+<p><strong>Example (illustrative k-anonymity check, k = 10):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>age_band,<span style="color: #bbbbbb"> </span>region,<span style="color: #bbbbbb"> </span>gender,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>group_size
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>published.customer_profile_anon
+<span style="color: #008000; font-weight: bold">group</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>age_band,<span style="color: #bbbbbb"> </span>region,<span style="color: #bbbbbb"> </span>gender
+<span style="color: #008000; font-weight: bold">having</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">10</span>;<span style="color: #bbbbbb">     </span><span style="color: #3D7B7B; font-style: italic">-- expect zero rows before release</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Assuming that removing names anonymises data; releasing many overlapping anonymised tables that can be combined to re-identify; small groups in filtered dashboards (a filter for one rare combination shows one person).</p>
+<p><strong>Validation.</strong> Run k-anonymity checks on every release and attempt a linkage attack using a public auxiliary dataset in a controlled review.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Enforce a minimum group size in the semantic layer: the assistant should refuse or suppress results where any group falls below the threshold.</p>
+<h2 id="differential-privacy">Differential Privacy<a class="headerlink" href="#differential-privacy" title="Permanent link">&para;</a></h2>
+<p>Differential privacy (DP) is a mathematical guarantee that the output of an analysis changes very little whether or not any one individual's data is included. It is achieved by adding carefully calibrated random noise to results.</p>
+<p><strong>How it works.</strong> The privacy parameter <strong>epsilon (ε)</strong> bounds how much one person can influence the output; smaller ε means stronger privacy and more noise. For a count query, adding or removing one person changes the true answer by at most 1 (its <em>sensitivity</em>), so the Laplace mechanism adds noise drawn from Laplace(0, 1/ε). Each query spends part of a <strong>privacy budget</strong>; under basic composition, epsilons add up, so repeated queries must be limited.</p>
+<p><strong>Example (illustrative Python, not production-grade):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">numpy</span> <span style="color: #008000; font-weight: bold">as</span> <span style="color: #0000FF; font-weight: bold">np</span>
+
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">dp_count</span>(true_count: <span style="color: #008000">int</span>, epsilon: <span style="color: #008000">float</span>, rng<span style="color: #666666">=</span>np<span style="color: #666666">.</span>random<span style="color: #666666">.</span>default_rng()) <span style="color: #666666">-&gt;</span> <span style="color: #008000">float</span>:
+    sensitivity <span style="color: #666666">=</span> <span style="color: #666666">1.0</span>
+    <span style="color: #008000; font-weight: bold">return</span> true_count <span style="color: #666666">+</span> rng<span style="color: #666666">.</span>laplace(loc<span style="color: #666666">=0.0</span>, scale<span style="color: #666666">=</span>sensitivity <span style="color: #666666">/</span> epsilon)
+
+budget <span style="color: #666666">=</span> <span style="color: #666666">1.0</span>
+<span style="color: #008000; font-weight: bold">for</span> eps <span style="color: #AA22FF; font-weight: bold">in</span> (<span style="color: #666666">0.25</span>, <span style="color: #666666">0.25</span>, <span style="color: #666666">0.5</span>):      <span style="color: #3D7B7B; font-style: italic"># three queries spend the whole budget</span>
+    budget <span style="color: #666666">-=</span> eps
+    <span style="color: #008000">print</span>(<span style="color: #008000">round</span>(dp_count(<span style="color: #666666">1240</span>, eps)), <span style="color: #BA2121">&quot;remaining budget:&quot;</span>, budget)
+</code></pre></div>
+
+<p>Use vetted libraries (for example OpenDP or Google's differential privacy libraries) in practice; hand-rolled implementations often have floating-point and composition bugs.</p>
+<p><strong>Failure modes.</strong> Unlimited repeated queries averaging the noise away; ε chosen without justification; noisy results presented as exact; small groups where noise dominates the signal.</p>
+<p><strong>Validation.</strong> Track budget per dataset and consumer; test that queries are refused when the budget is exhausted; report noise scale alongside results.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> DP fits published statistics and external data sharing more than internal operational reporting. If an assistant serves DP results, it must state that values are noisy and approximate.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Scan your staging layer for PII in free-text and JSON columns; tag every finding in the catalog.</li>
+<li>Write a privacy record (purpose, lawful basis, retention, subject key) for two datasets.</li>
+<li>Execute a full erasure for one test subject in an Iceberg table, including compaction, snapshot expiry, and orphan file removal, and prove time travel no longer returns the rows.</li>
+<li>Replace emails with deterministic tokens in one mart; verify distinct counts match the original.</li>
+<li>Publish an aggregate table that passes a k = 10 check, and compute a DP count with ε = 0.5 for comparison.</li>
+</ol>
+<h3 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Every column containing personal data is tagged, has a purpose, and has a retention rule.</li>
+<li>An erasure request can be executed and evidenced across raw, mart, snapshots, and indexes within the target time.</li>
+<li>The assistant cannot return identifiers or groups below the minimum size, and its logs contain no raw PII.</li>
+<li>You can explain why tokenised data is still personal data while properly anonymised data is not.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

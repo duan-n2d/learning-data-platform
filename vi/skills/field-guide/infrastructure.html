@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cẩm nang hạ tầng dữ liệu hiện đại | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="So sánh lưu trữ, warehouse, lakehouse, query engine, định dạng mở và hạ tầng phân tích." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/field-guide/infrastructure.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="cam-nang-ha-tang-du-lieu-hien-ai">Cẩm nang hạ tầng dữ liệu hiện đại<a class="headerlink" href="#cam-nang-ha-tang-du-lieu-hien-ai" title="Permanent link">&para;</a></h1>
+<p>Lựa chọn hạ tầng phải dựa trên hình dạng dữ liệu, mẫu truy cập, độ trễ, năng lực nhóm, governance và chi phí. Danh sách sản phẩm không phải kiến trúc đích: cần hiểu ranh giới mỗi thành phần sở hữu và kiểu lỗi nó đưa vào.</p>
+<h2 id="bat-au-tu-workload">Bắt đầu từ workload<a class="headerlink" href="#bat-au-tu-workload" title="Permanent link">&para;</a></h2>
+<p>Phân loại workload trước khi chọn hệ thống:</p>
+<ul>
+<li>Ghi giao dịch và đọc ngắn theo khóa thường thuộc database OLTP.</li>
+<li>Scan, join, aggregate lặp lại trên lịch sử là workload phân tích (OLAP).</li>
+<li>Khám phá cục bộ trên file có thể không cần cluster hay warehouse quản lý.</li>
+<li>Phân tích production dùng chung cần concurrency được quản lý, vận hành dự đoán được, quyền và khôi phục.</li>
+<li>Streaming có yêu cầu event-time và dữ liệu đến muộn mà batch có thể không đáp ứng.</li>
+</ul>
+<p>Đo dung lượng dự kiến, số người dùng, concurrency, freshness, retention, mục tiêu khôi phục và ranh giới dữ liệu nhạy cảm. Rà lại giả định khi mức sử dụng tăng.</p>
+<h2 id="warehouse-lake-va-lakehouse">Warehouse, lake và lakehouse<a class="headerlink" href="#warehouse-lake-va-lakehouse" title="Permanent link">&para;</a></h2>
+<p>Cloud data warehouse thường quản lý metadata lưu trữ, lập kế hoạch query và compute cho phân tích SQL. Nhà cung cấp khác nhau về cô lập workload, transaction, tích hợp format mở, governance và giá. So hành vi workload và hợp đồng vận hành thay vì chỉ dựa nhãn tính năng.</p>
+<p>Object storage cung cấp lưu file/snapshot bền vững, chi phí tương đối thấp nhưng file đơn lẻ không có transaction bảng, kiểm soát concurrency hay schema được quản trị. Data lake thường chứa nhiều format và giai đoạn dữ liệu. Lakehouse thêm lớp metadata bảng/transaction để file hoạt động gần bảng phân tích được quản lý hơn. Cam kết chính xác phụ thuộc tổ hợp table format, catalog và engine.</p>
+<p>Microsoft Fabric là ví dụ nền tảng phân tích quản lý kết hợp di chuyển, lưu trữ, biến đổi và trải nghiệm BI. Hãy đánh giá dịch vụ tích hợp phù hợp với identity, governance, khả năng chuyển đổi, quản lý capacity và công cụ hiện có ra sao; giao diện thống nhất không xóa ranh giới kiến trúc.</p>
+<h2 id="file-format-va-open-table-format">File format và open table format<a class="headerlink" href="#file-format-va-open-table-format" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Hình dạng và cách dùng thường gặp</th>
+<th>Hạn chế quan trọng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td>Trao đổi đơn giản, dễ xem</td>
+<td>Kiểu, NULL, escaping và schema là quy ước bên ngoài</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Payload API/event lồng nhau</td>
+<td>Khóa lặp, record không đồng nhất làm tăng chi phí scan</td>
+</tr>
+<tr>
+<td>Avro</td>
+<td>Record dạng dòng, có schema</td>
+<td>Không tối ưu cho truy vấn phân tích chỉ lấy vài cột</td>
+</tr>
+<tr>
+<td>Parquet</td>
+<td>Lưu cột, nén và pruning</td>
+<td>File nhỏ, lệch dữ liệu, partition kém vẫn làm giảm hiệu năng</td>
+</tr>
+</tbody>
+</table>
+<p><strong>File format</strong> mã hóa record. <strong>Table format</strong> theo dõi trạng thái bảng qua nhiều file, có thể hỗ trợ cập nhật metadata nguyên tử, snapshot, tiến hóa schema/partition và time travel. Apache Iceberg và Delta Lake là ví dụ phổ biến, khác nhau về triển khai, tích hợp catalog, hỗ trợ engine và vận hành. Kiểm tra tính năng cần thiết trên tổ hợp cụ thể, không giả định mọi engine hỗ trợ giống nhau.</p>
+<p>Open table format có thể giảm phụ thuộc giữa storage và compute. Nó không bảo đảm chuyển đổi dễ dàng: catalog, quyền, kiểu dữ liệu, ngữ nghĩa transaction, job bảo trì và extension vẫn có thể riêng theo engine.</p>
+<h2 id="duckdb-arrow-va-datafusion">DuckDB, Arrow và DataFusion<a class="headerlink" href="#duckdb-arrow-va-datafusion" title="Permanent link">&para;</a></h2>
+<p>DuckDB là database phân tích nhúng, hữu ích cho khám phá cục bộ, script tái tạo được và truy vấn dữ liệu local/object store mà không vận hành server riêng. Nó không tự động thay thế warehouse nhiều người dùng; concurrency, governance, cô lập workload và nhu cầu triển khai quyết định mức phù hợp.</p>
+<p>Apache Arrow định nghĩa biểu diễn cột trong bộ nhớ và nhóm interface tương tác. Mục tiêu là trao đổi dữ liệu hiệu quả giữa hệ thống, không phải tự quản lý bảng bền vững. Dữ liệu Arrow giảm serialize/copy khi các hệ thống tương thích chia sẻ cách biểu diễn.</p>
+<p>DataFusion là query engine mở rộng dựa trên Arrow trong hệ Rust. Nó có thể nhúng để xây query service hoặc ứng dụng dữ liệu. Dùng framework engine đồng nghĩa nhóm sở hữu tích hợp, lựa chọn lập kế hoạch, bảo mật và vận hành mà warehouse quản lý có thể đã cung cấp.</p>
+<h2 id="modern-open-va-declarative-stack">Modern, open và declarative stack<a class="headerlink" href="#modern-open-va-declarative-stack" title="Permanent link">&para;</a></h2>
+<p>Modern data stack thường kết hợp ingestion, object storage/lakehouse, biến đổi, orchestration, catalog/governance, semantic serving và BI. Vẽ stack dưới dạng luồng dữ liệu và ranh giới ownership; nhóm công cụ có vùng giao nhau, không phải dự án nào cũng cần sản phẩm riêng cho từng tầng.</p>
+<p>Open data stack ưu tiên format có thể tương tác và thành phần thay thế được. Tính di động phụ thuộc contract và implementation tương thích, không chỉ giấy phép mã nguồn mở. Declarative stack mô tả asset, dependency, check mong muốn để công cụ lập kế hoạch. Dù cấu hình declarative, vẫn cần xem plan sinh ra và side effect.</p>
+<h2 id="metrics-layer-va-phuc-vu-phan-tich">Metrics layer và phục vụ phân tích<a class="headerlink" href="#metrics-layer-va-phuc-vu-phan-tich" title="Permanent link">&para;</a></h2>
+<p>Metrics layer tập trung metric và ngữ nghĩa để dashboard, API, ứng dụng dùng chung định nghĩa. Cần nêu grain, filter, cơ sở thời gian, dimension, đơn vị và quy tắc aggregate. Metrics layer không giải quyết bất đồng nghiệp vụ: chủ metric cần thống nhất và duy trì ví dụ.</p>
+<h2 id="checklist-quyet-inh-ha-tang">Checklist quyết định hạ tầng<a class="headerlink" href="#checklist-quyet-inh-ha-tang" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Hệ thống nào là chuẩn, dữ liệu nào cần giữ để replay?</li>
+<li>Mục tiêu latency và concurrency nào thực sự cần cho người dùng?</li>
+<li>Cam kết transaction và tiến hóa schema ở mỗi tầng là gì?</li>
+<li>Engine cần dùng đọc/ghi được format qua catalog đã chọn không?</li>
+<li>Quyền, lineage, retention và xóa được cưỡng chế trên các bản sao ra sao?</li>
+<li>Compute, storage, egress, bảo trì và capacity nhàn rỗi tốn bao nhiêu?</li>
+<li>Ai vận hành nâng cấp, compaction, khôi phục và sự cố?</li>
+</ul>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Thiết kế hạ tầng cho nhà bán lẻ nhỏ có đơn hàng hằng ngày, danh mục sản phẩm, workflow analyst cục bộ và dịch vụ báo cáo có quản trị. Chọn nguồn OLTP, raw format, table format curated, query engine và BI. Nêu DuckDB có đủ cho trường hợp nào không và kiến trúc đổi ra sao nếu freshness đơn hàng từ hằng ngày xuống vài phút.</p>
+<h2 id="hoc-tiep">Học tiếp<a class="headerlink" href="#hoc-tiep" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../data-engineering/storage-warehousing-and-formats.html">Lưu trữ, warehouse và table format</a></li>
+<li><a href="../data-engineering/query-engines-and-performance.html">Query engine và hiệu năng</a></li>
+<li><a href="../data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a></li>
+<li><a href="../../projects/project-1-analytics-warehouse.html">Dự án 1: Kho dữ liệu phân tích cốt lõi</a></li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

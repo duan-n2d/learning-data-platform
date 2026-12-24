@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Event Streaming Platforms | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Compare queues, pub/sub, and retained event logs, then operate Kafka-family platforms and schemas without losing order or meaning." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/event-streaming-platforms.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="event-streaming-platforms">Event Streaming Platforms<a class="headerlink" href="#event-streaming-platforms" title="Permanent link">&para;</a></h1>
+<p>This lesson covers the messaging layer that sits between operational systems and a lakehouse. It extends the <a href="ingestion-cdc-and-streaming.html">ingestion, CDC, and streaming</a> lesson: read that first for delivery semantics, event time, and backfills.</p>
+<p>Assumptions used in the examples: an <code>orders</code> service emits one event per order state change, the event key is <code>order_id</code>, timestamps are UTC, and the analytical target is an Apache Iceberg table. Commands and configs are <strong>illustrative</strong>; check the documentation of the exact version you run.</p>
+<h2 id="event-streaming">Event Streaming<a class="headerlink" href="#event-streaming" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Event streaming treats business facts ("order 42 was paid at 10:03:12Z") as an ordered, continuously growing sequence of immutable records. Producers append events; any number of consumers read them, at their own pace, now or later.</p>
+<p><strong>How it works.</strong> A streaming platform stores events durably in an append-only log for a retention period (time, size, or forever with tiered storage). Each consumer tracks its own position (an offset). Because the log is retained, a new consumer can start from the beginning and a broken consumer can rewind and replay.</p>
+<p><strong>Why it matters for data teams.</strong> The same event stream can feed a fraud service, a search index, and a raw lakehouse table without the source system knowing about any of them. The cost is that you now own a second copy of business truth whose ordering, retention, and schema must be managed.</p>
+<p><strong>Failure modes.</strong> Events published before the transaction that caused them commits (phantom events), events lost when the service writes to its database but crashes before publishing (the dual-write problem; use an outbox table or CDC), and consumers that assume global order when the platform guarantees order only per partition or key.</p>
+<p><strong>Validation.</strong> Compare event counts per business key and hour with the source system, check that every state transition is legal (no <code>shipped</code> before <code>paid</code> for the same key within one partition), and alert on consumer lag.</p>
+<h2 id="pubsub-architecture">Pub/Sub Architecture<a class="headerlink" href="#pubsub-architecture" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Publish/subscribe is a messaging pattern: publishers send messages to a named topic without knowing who receives them; subscribers register interest in topics and each receives its own copy.</p>
+<p><strong>How it works.</strong> A broker sits in the middle. Fan-out is the defining property: one published event can reach many independent subscriber groups. Delivery can be <em>push</em> (broker calls the subscriber, as with webhooks or push subscriptions) or <em>pull</em> (subscriber fetches, as with Kafka consumers). Within one subscriber group, work is usually shared across instances.</p>
+<p><strong>Example (illustrative).</strong> <code>orders</code> publishes <code>OrderPaid</code>. Three subscriptions exist: <code>billing</code> (sends invoices), <code>lake-ingest</code> (writes to Iceberg), and <code>notifications</code> (emails the customer). Adding a fourth subscriber requires no change to the publisher.</p>
+<p><strong>Failure modes.</strong> Hidden coupling through payload shape (subscribers break when a field changes), slow subscribers accumulating backlog, and subscribers that need ordering when the system only offers best-effort or per-key ordering. Pub/sub decouples <em>who</em> and <em>when</em>, not <em>what the message means</em>; that still needs a contract.</p>
+<h2 id="message-queue">Message Queue<a class="headerlink" href="#message-queue" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> A message queue is a buffer where producers place messages for asynchronous processing by consumers. Its typical semantics are <em>competing consumers</em>: each message is handled by one consumer, then acknowledged and removed.</p>
+<p><strong>How it works.</strong> A consumer receives a message, which becomes invisible to others for a lease (visibility timeout). If the consumer acknowledges within that time the message is deleted; otherwise it reappears and is retried. Systems such as RabbitMQ and Amazon SQS follow this model; many add priorities, delays, and dead letter queues.</p>
+<p><strong>Queue vs event stream.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Message queue</th>
+<th>Event stream (log)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After processing</td>
+<td>Message is deleted</td>
+<td>Record stays until retention expires</td>
+</tr>
+<tr>
+<td>Consumers</td>
+<td>Compete for messages</td>
+<td>Each group reads the full stream</td>
+</tr>
+<tr>
+<td>Replay</td>
+<td>Usually not possible</td>
+<td>Rewind the offset</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>Often best-effort; FIFO variants exist</td>
+<td>Per partition</td>
+</tr>
+<tr>
+<td>Good fit</td>
+<td>Task distribution, jobs, commands</td>
+<td>Shared facts, multiple consumers, replay</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Failure modes.</strong> A slow handler exceeds the visibility timeout, so the message is processed twice; poison messages retry forever without a DLQ (see <a href="streaming-architectures-and-recovery.html">streaming architectures and recovery</a>); a queue used as a system of record loses history once messages are acknowledged.</p>
+<h2 id="apache-kafka">Apache Kafka<a class="headerlink" href="#apache-kafka" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Apache Kafka is an open-source distributed event streaming platform. It stores records in <em>topics</em>, split into <em>partitions</em>, replicated across <em>brokers</em>.</p>
+<p><strong>How it works.</strong></p>
+<ul>
+<li>A <strong>producer</strong> sends a record with an optional key. The default partitioner hashes the key, so all records for <code>order_id=42</code> land in the same partition and keep their relative order.</li>
+<li>Each partition is an ordered log; each record gets a monotonically increasing <strong>offset</strong>.</li>
+<li>Partitions have a <strong>leader</strong> and <strong>follower replicas</strong>. With <code>acks=all</code> and <code>min.insync.replicas=2</code>, a write is acknowledged only after at least two in-sync replicas have it.</li>
+<li>A <strong>consumer group</strong> divides partitions among its members. Committed offsets record each group's progress, which is what makes restart and replay possible.</li>
+<li>Current Kafka uses <strong>KRaft</strong> (a built-in Raft-based controller quorum) for metadata; ZooKeeper mode was removed in Kafka 4.0.</li>
+<li><strong>Log compaction</strong> keeps at least the latest record per key, which suits changelog topics; time retention suits event topics.</li>
+</ul>
+<p><strong>Inspectable example (illustrative).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Six partitions bound the maximum parallelism of one consumer group.</span>
+kafka-topics.sh<span style="color: #bbbbbb"> </span>--bootstrap-server<span style="color: #bbbbbb"> </span>localhost:9092<span style="color: #bbbbbb"> </span>--create<span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>--topic<span style="color: #bbbbbb"> </span>shop.orders<span style="color: #bbbbbb"> </span>--partitions<span style="color: #bbbbbb"> </span><span style="color: #666666">6</span><span style="color: #bbbbbb"> </span>--replication-factor<span style="color: #bbbbbb"> </span><span style="color: #666666">3</span><span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>--config<span style="color: #bbbbbb"> </span>min.insync.replicas<span style="color: #666666">=2</span><span style="color: #bbbbbb"> </span>--config<span style="color: #bbbbbb"> </span>retention.ms<span style="color: #666666">=604800000</span>
+
+<span style="color: #3D7B7B; font-style: italic"># Check how far the lake ingestion group is behind.</span>
+kafka-consumer-groups.sh<span style="color: #bbbbbb"> </span>--bootstrap-server<span style="color: #bbbbbb"> </span>localhost:9092<span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>--describe<span style="color: #bbbbbb"> </span>--group<span style="color: #bbbbbb"> </span>orders-to-iceberg
+<span style="color: #3D7B7B; font-style: italic"># Columns to read: PARTITION, CURRENT-OFFSET, LOG-END-OFFSET, LAG</span>
+</code></pre></div>
+
+<p>Producer settings worth stating explicitly: <code>acks=all</code>, <code>enable.idempotence=true</code> (prevents duplicates from producer retries within a session), and a key that matches the entity whose order matters.</p>
+<p><strong>Failure modes.</strong></p>
+<ul>
+<li><em>Duplicates</em>: a consumer writes to Iceberg, crashes before committing its offset, and re-reads the batch. Make the sink idempotent (merge on <code>event_id</code>) or use a sink that commits offsets and data together.</li>
+<li><em>Ordering</em>: changing the partition count changes the key-to-partition mapping for new records, so events for one key can be split across partitions. Plan partition counts up front.</li>
+<li><em>Hot partitions</em>: a skewed key (one huge tenant) limits throughput to one partition.</li>
+<li><em>Retention loss</em>: a consumer down longer than <code>retention.ms</code> silently skips data once it resumes from the earliest available offset.</li>
+<li><em>Backpressure</em>: Kafka buffers on disk, so a slow consumer shows up as growing lag, not as producer failure. Lag is the primary health signal.</li>
+</ul>
+<p><strong>Recovery.</strong> Reset a consumer group to a timestamp or offset (<code>kafka-consumer-groups.sh --reset-offsets --to-datetime ... --execute</code> while the group is stopped) and rely on an idempotent sink to absorb the replayed range.</p>
+<h2 id="apache-zookeeper">Apache ZooKeeper<a class="headerlink" href="#apache-zookeeper" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Apache ZooKeeper is a coordination service for distributed systems. It stores small pieces of metadata in a tree of <em>znodes</em> and provides strong ordering for updates.</p>
+<p><strong>How it works.</strong> An ensemble (usually 3 or 5 servers) elects a leader and replicates writes with the ZAB protocol; a write succeeds when a majority acknowledges it. Clients use <em>ephemeral znodes</em> (deleted when the session dies) for liveness and leader election, and <em>watches</em> to be notified of changes.</p>
+<p><strong>Who still needs it.</strong> Kafka used ZooKeeper for cluster metadata and controller election until KRaft replaced it; Kafka 4.0 and later run without it, and older clusters must migrate to KRaft before upgrading. ZooKeeper still appears in HBase, Hadoop HDFS high-availability failover, Apache Solr (SolrCloud), some Flink high-availability setups (Kubernetes HA is an alternative), and as one of the metadata store options for Apache Pulsar.</p>
+<p><strong>Failure modes.</strong> Losing quorum (2 of 3 nodes down) blocks all writes; session timeouts set too low cause flapping leader elections during garbage-collection pauses; storing large data in znodes degrades the whole ensemble. <strong>Validation:</strong> use the <code>ruok</code>/<code>mntr</code> four-letter commands (if whitelisted) or the admin server to check leader/follower state and outstanding requests.</p>
+<p>For a new lakehouse stack, the practical question is usually "do any of my components still require ZooKeeper?" rather than "should I deploy it?".</p>
+<h2 id="schema-registry">Schema Registry<a class="headerlink" href="#schema-registry" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> A schema registry is a service that stores versioned schemas (Avro, Protobuf, JSON Schema) for messages and enforces compatibility rules when producers register a new version. Confluent Schema Registry is the most common; Apicurio Registry and AWS Glue Schema Registry fill the same role.</p>
+<p><strong>How it works.</strong> Schemas are grouped under <em>subjects</em>; with the default naming strategy the value schema of topic <code>shop.orders</code> lives under subject <code>shop.orders-value</code>. A serializer registers or looks up the schema and writes a small header with the schema ID before the payload, so consumers fetch the exact writer schema. Compatibility modes decide what changes are accepted:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Guarantee</th>
+<th>Typical safe change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BACKWARD</code> (common default)</td>
+<td>New readers can read data written with the previous schema</td>
+<td>Delete a field, add an optional field with a default</td>
+</tr>
+<tr>
+<td><code>FORWARD</code></td>
+<td>Old readers can read data written with the new schema</td>
+<td>Add a field, delete an optional field</td>
+</tr>
+<tr>
+<td><code>FULL</code></td>
+<td>Both directions</td>
+<td>Add/remove optional fields with defaults</td>
+</tr>
+<tr>
+<td><code>*_TRANSITIVE</code></td>
+<td>Checked against all prior versions, not only the last</td>
+<td>Same, stricter</td>
+</tr>
+<tr>
+<td><code>NONE</code></td>
+<td>No check</td>
+<td>Anything, including breaking changes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspectable example (illustrative).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Test a candidate schema before deploying the producer.</span>
+curl<span style="color: #bbbbbb"> </span>-s<span style="color: #bbbbbb"> </span>-X<span style="color: #bbbbbb"> </span>POST<span style="color: #bbbbbb"> </span>-H<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Content-Type: application/vnd.schemaregistry.v1+json&quot;</span><span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>--data<span style="color: #bbbbbb"> </span>@candidate-schema.json<span style="color: #bbbbbb"> </span><span style="color: #AA5D1F; font-weight: bold">\</span>
+<span style="color: #bbbbbb">  </span>http://schema-registry:8081/compatibility/subjects/shop.orders-value/versions/latest
+<span style="color: #3D7B7B; font-style: italic"># =&gt; {&quot;is_compatible&quot;: false}  -&gt; block the release in CI</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> A registry check proves structural compatibility only: renaming <code>amount</code> to <code>amount_cents</code> with a default is "compatible" but changes meaning. JSON producers that bypass the serializer skip the check entirely. Setting <code>NONE</code> "temporarily" during an incident often becomes permanent. When the sink is Iceberg, a compatible Avro change must still map to a legal Iceberg schema evolution (for example, widening <code>int</code> to <code>long</code> is allowed; narrowing is not).</p>
+<p><strong>Validation.</strong> Run the compatibility endpoint in CI for every schema change, review semantic changes in the data contract, and alert when a topic receives records with an unknown or unregistered schema ID.</p>
+<h2 id="schema-drift">Schema Drift<a class="headerlink" href="#schema-drift" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Schema drift is uncoordinated, unintentional divergence between schemas that are supposed to stay in sync: for example, two replicas of the same source database snapshotted at different times, several ingestion sources feeding the same downstream table that each independently decided how to represent a field, or a source system silently changing a column's type or meaning without notifying anyone downstream. Nobody planned the divergence and nobody versioned it.</p>
+<p><strong>How it differs from schema evolution.</strong> Schema evolution is intentional and managed: a producer adds a field, bumps a schema version, and the registry checks compatibility before the change ships (see Schema Registry above). Schema drift is the opposite failure mode: a change happens outside that process, unannounced, and is discovered only when something breaks or silently corrupts output.</p>
+<p><strong>How it differs from ML "concept drift" / "data drift".</strong> The similar name is a false friend. ML concept drift (and the related term data drift) describes a statistical shift in the distribution of model inputs, or in the relationship between inputs and the target, over time — for example customer spending patterns changing after a promotion. That is a modeling problem about values, not a change in the schema's structure or types. Schema drift is a structural/metadata problem: the shape or meaning of a field no longer matches what every consumer assumed, independent of whether the data's statistical properties changed at all.</p>
+<p><strong>Example (illustrative).</strong> A <code>lake-ingest</code> consumer reads from three regional replicas of the same <code>orders</code> table. One replica's DBA widens <code>discount_pct</code> from <code>decimal(5,2)</code> to <code>decimal(7,2)</code> to support a new promotion rule, without telling the data team; the other two replicas keep the old type. The CDC pipeline, which assumed one shared schema across replicas, either fails the batch from the changed replica or, worse, truncates values on write and silently corrupts discount totals for that region — corruption that stays invisible until a downstream reconciliation report breaks.</p>
+<p><strong>Failure modes / Validation.</strong> Treat drift detection as orthogonal to compatibility checks: compare observed schemas across all instances, replicas, or sources that are supposed to be identical, on a schedule rather than only at deploy time, and alert on any divergence even if each individual schema is internally "valid." A compatibility check in the registry only protects one producer's own version history; it says nothing about whether two producers that are supposed to agree have quietly stopped agreeing.</p>
+<h2 id="apache-pulsar">Apache Pulsar<a class="headerlink" href="#apache-pulsar" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Apache Pulsar is an open-source messaging and streaming platform that separates serving from storage: stateless <strong>brokers</strong> handle clients, while <strong>Apache BookKeeper</strong> nodes (bookies) store data as replicated <em>ledgers</em>.</p>
+<p><strong>How it works.</strong> A topic is a sequence of ledger segments spread across bookies, so adding storage does not require rebalancing whole partitions. Pulsar supports multi-tenancy (tenants and namespaces), built-in geo-replication, tiered storage to object stores, and several subscription types on the same topic: <em>exclusive</em>, <em>failover</em>, <em>shared</em> (queue-like competing consumers), and <em>key_shared</em> (parallelism with per-key ordering). Metadata lives in a pluggable store such as ZooKeeper, etcd, or Oxia depending on version and deployment.</p>
+<p><strong>Pulsar vs Kafka for lakehouse ingestion.</strong> Pulsar combines queue and stream semantics in one system and scales storage independently of brokers; Kafka has the larger connector ecosystem, more managed offerings, and broader engine support (Flink, Spark, Kafka Connect sinks to Iceberg). Pulsar can feed Iceberg through Pulsar IO sinks, Flink's Pulsar connector, or Kafka-protocol compatibility layers; verify the maturity of the specific sink you plan to use.</p>
+<p><strong>Failure modes.</strong> More moving parts (brokers, bookies, metadata store) to monitor; <em>shared</em> subscriptions trade away ordering; message acknowledgment is per message, so unacknowledged backlogs can grow silently. Validate with subscription backlog metrics and end-to-end count reconciliation.</p>
+<h2 id="redpanda">Redpanda<a class="headerlink" href="#redpanda" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Redpanda is a streaming platform that implements the Kafka API in C++, without a JVM or ZooKeeper. Existing Kafka clients, Kafka Connect, and most tooling work against it unchanged.</p>
+<p><strong>How it works.</strong> Each partition is replicated with Raft, and a thread-per-core architecture aims for low and predictable tail latency with fewer nodes. It ships as a single binary with a built-in schema registry and HTTP proxy. <em>Iceberg Topics</em> can write a topic's records into an Iceberg table registered in a catalog, so a topic is queryable as a table without a separate sink job; check which catalogs, schema mappings, and editions your release supports.</p>
+<p><strong>Choosing it.</strong> Treat "Kafka-compatible" as a claim to test: run your producers, consumers, transactions, and admin scripts against it in staging. Compatibility at the protocol level does not guarantee identical behavior for every configuration or edge case.</p>
+<p><strong>Failure modes.</strong> Topic-to-table writing still needs a schema (registered Avro/Protobuf or a declared format); records that fail translation must go somewhere visible (a DLQ table or topic). Table commits happen on an interval, so table freshness lags topic freshness.</p>
+<h2 id="confluent">Confluent<a class="headerlink" href="#confluent" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Confluent is the company founded by Kafka's original creators. It sells <strong>Confluent Platform</strong> (self-managed) and <strong>Confluent Cloud</strong> (fully managed Kafka, connectors, Schema Registry, Flink, and governance features). IBM announced an agreement to acquire Confluent in late 2025; check current ownership, packaging, and licensing when you evaluate it.</p>
+<p><strong>Tableflow.</strong> Confluent Cloud's Tableflow materializes Kafka topics as Apache Iceberg or Delta Lake tables in object storage, using the topic's registered schema, and publishes them to catalogs so engines can query them. It removes the need to operate a separate sink connector for straightforward topic-to-table cases.</p>
+<p><strong>When it fits.</strong> Teams that want Kafka without running brokers, upgrades, and connector clusters. The trade is cost (throughput, storage, and connector pricing), vendor-specific features, and data residency constraints.</p>
+<p><strong>Failure modes and checks.</strong> Managed does not mean correct: you still own keys, schemas, retention, and consumer idempotency. Before relying on a materialized table, confirm how deletes and upserts are represented, how often snapshots are committed, what happens to records that fail schema conversion, and how you would rebuild the table if needed.</p>
+<h2 id="apache-fluss">Apache Fluss<a class="headerlink" href="#apache-fluss" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Apache Fluss (incubating) is open-source streaming storage designed for real-time analytics, built around Apache Flink. It originated at Alibaba and entered the Apache Incubator in 2025.</p>
+<p><strong>How it works.</strong> Fluss offers <em>log tables</em> (append-only streams) and <em>primary-key tables</em> that accept updates, emit a changelog, and support point lookups. Log data is stored in a columnar, Arrow-based format, so a reader that needs 3 of 40 columns can avoid transferring the rest. A tiering service continuously compacts data into lake table formats (Apache Paimon first; Iceberg support was added in later releases), and readers can combine the recent Fluss data with the tiered lake data.</p>
+<p><strong>Fluss vs Kafka.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Kafka</th>
+<th>Fluss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage layout</td>
+<td>Row-oriented byte records</td>
+<td>Columnar log, projection pushdown</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Compacted topics, consumer applies upserts</td>
+<td>Primary-key tables with changelog</td>
+</tr>
+<tr>
+<td>Lookups by key</td>
+<td>Not supported</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Lake integration</td>
+<td>Separate sink or vendor feature</td>
+<td>Built-in tiering to lake formats</td>
+</tr>
+<tr>
+<td>Ecosystem maturity</td>
+<td>Very broad</td>
+<td>Young, Flink-centric</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When to evaluate it.</strong> Flink-heavy analytics that need fresh, updatable tables and key lookups. Validate maturity, operational tooling, and engine support before choosing it for a platform others depend on.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Create a local Kafka (or Redpanda) topic with 3 partitions. Produce 30 order events across 5 keys, consume them, and show that ordering holds per key but not across keys.</li>
+<li>Stop the consumer, produce 10 more events, then describe the consumer group and record the lag. Restart and confirm the lag returns to zero.</li>
+<li>Register an Avro schema for <code>shop.orders-value</code> with <code>BACKWARD</code> compatibility. Test one compatible change and one breaking change through the compatibility endpoint and capture both responses.</li>
+<li>Write a one-page comparison of Kafka, Pulsar, Redpanda, Confluent Cloud, and Fluss for a team of three engineers that needs a raw Iceberg table refreshed every five minutes. Include operational burden, cost drivers, and the exit path.</li>
+<li>Explain in your own words when you would use a message queue instead of an event stream, with one example of each.</li>
+</ol>
+<h2 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h2>
+<ul>
+<li>You can explain partitions, keys, offsets, consumer groups, and replication settings, and predict what ordering a consumer will see.</li>
+<li>You have measured consumer lag and recovered from a stopped consumer without duplicating rows in the sink.</li>
+<li>Your schema change process checks compatibility automatically and reviews meaning separately.</li>
+<li>Your platform comparison names concrete trade-offs and states which claims you verified versus took from documentation.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Platform Architecture and Lifecycle | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Trace data from operational sources to governed, decision-ready products." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="data-platform-architecture-and-lifecycle">Data Platform Architecture and Lifecycle<a class="headerlink" href="#data-platform-architecture-and-lifecycle" title="Permanent link">&para;</a></h1>
+<p>A data platform is a set of contracts and responsibilities across systems, not a single warehouse or orchestration tool. Architecture starts with the decisions and users the platform must serve, then works backward to the sources, transformations, and controls required to serve them reliably.</p>
+<h2 id="follow-one-datum-end-to-end">Follow one datum end to end<a class="headerlink" href="#follow-one-datum-end-to-end" title="Permanent link">&para;</a></h2>
+<p>Use one business event, such as a paid order, to map the lifecycle:</p>
+<ol>
+<li><strong>Operational capture:</strong> an application records the order in an OLTP system optimized for transactions.</li>
+<li><strong>Extraction and transport:</strong> a batch connector or change-data-capture (CDC) stream moves source changes while preserving source identity and event time.</li>
+<li><strong>Durable landing:</strong> immutable or versioned raw data allows replay and audit.</li>
+<li><strong>Transformation:</strong> staging standardizes names and types; intermediate models encode reusable logic; marts serve defined analytical questions.</li>
+<li><strong>Governance and quality:</strong> contracts, tests, lineage, ownership, access policies, and freshness checks make behavior visible.</li>
+<li><strong>Serving:</strong> BI, analytics APIs, semantic models, and approved applications expose the data to users.</li>
+<li><strong>Feedback and operations:</strong> incidents, usage, cost, and data-quality signals inform the next change.</li>
+</ol>
+<p>At every boundary, ask what identifier, timestamp, schema version, and ownership information must travel with the data.</p>
+<h2 id="common-platform-layers">Common platform layers<a class="headerlink" href="#common-platform-layers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+<th>Questions to answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sources</td>
+<td>Record operational events and reference entities</td>
+<td>Which system owns each fact? What is its update behavior?</td>
+</tr>
+<tr>
+<td>Ingestion</td>
+<td>Move snapshots or changes reliably</td>
+<td>Is delivery batch, CDC, or stream? How are duplicates handled?</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Retain raw and curated data durably</td>
+<td>What is the format, partitioning, retention, and recovery policy?</td>
+</tr>
+<tr>
+<td>Compute</td>
+<td>Transform, query, and validate data</td>
+<td>Which workload needs which engine and resource boundary?</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Schedule and observe dependencies</td>
+<td>How are retries, backfills, and partial failures handled?</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Define meaning, quality, access, and lineage</td>
+<td>Who owns the data and approves changes?</td>
+</tr>
+<tr>
+<td>Serving</td>
+<td>Make trusted data usable</td>
+<td>Which interface, latency, and freshness do users need?</td>
+</tr>
+</tbody>
+</table>
+<p>A modern data stack may combine managed services, open-source tools, and existing enterprise systems. Select tools by workload, operating capacity, portability, security, and total cost; do not adopt a stack merely because its components are popular.</p>
+<h2 id="architecture-patterns">Architecture patterns<a class="headerlink" href="#architecture-patterns" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Medallion layers</strong> commonly describe progressively refined data such as bronze/raw, silver/validated, and gold/serving. Treat these as quality and responsibility boundaries, not mandatory schemas or a substitute for clear contracts. Define what each layer guarantees and who may publish into it.</li>
+<li><strong>Data mesh</strong> organizes ownership around business domains and treats data products as supported interfaces. It can improve domain context and reduce a central team's bottleneck, but it does not remove the need for shared identity, interoperability, discoverability, and platform controls. Adopt it when domain ownership and operating maturity justify coordination across teams.</li>
+<li><strong>Open data stack</strong> is a broad approach that favors interoperable formats, interfaces, and replaceable components. Openness can improve portability, but compatibility, support, security, and total cost still need to be evaluated for the concrete versions in use.</li>
+<li><strong>Declarative data stack</strong> describes desired data assets, dependencies, and checks so tools can plan execution from the declared state. It contrasts with code that manually dictates every operational step. Declarative systems still require developers to understand generated plans, side effects, and recovery behavior.</li>
+</ul>
+<h2 id="a-short-history-of-distributed-processing">A short history of distributed processing<a class="headerlink" href="#a-short-history-of-distributed-processing" title="Permanent link">&para;</a></h2>
+<p>MapReduce and Hadoop made large-scale distributed batch processing accessible by splitting work across machines and coordinating map, shuffle, and reduce stages. Modern cloud warehouses and engines automate many of these details and add interactive or streaming execution. The durable lesson is to reason about data movement, partitioning, skew, and failure recovery; learning a legacy framework is optional unless a target platform requires it.</p>
+<h2 id="architecture-tradeoffs">Architecture tradeoffs<a class="headerlink" href="#architecture-tradeoffs" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Batch vs streaming:</strong> batch is often simpler and cheaper when hourly or daily freshness is sufficient. Streaming adds operational complexity and is justified by latency or event-driven needs.</li>
+<li><strong>ETL vs ELT:</strong> transforming before loading can minimize what enters an analytical store; ELT retains source-shaped data and uses warehouse compute for transformations. Privacy, scale, replay, and cost affect the choice.</li>
+<li><strong>Centralized vs domain-oriented ownership:</strong> central standards improve consistency; domain teams can improve context and responsiveness. Federated models need clear interfaces and decision rights.</li>
+<li><strong>Managed vs self-operated services:</strong> managed offerings reduce infrastructure work but can introduce cost, portability, or product-boundary tradeoffs.</li>
+</ul>
+<h2 id="draw-the-system-before-selecting-tools">Draw the system before selecting tools<a class="headerlink" href="#draw-the-system-before-selecting-tools" title="Permanent link">&para;</a></h2>
+<p>For each flow, document source of truth, direction of movement, trust boundary, storage location, transformation owner, freshness target, recovery path, and consumer. Mark sensitive data and external service boundaries. A useful architecture diagram explains failure and ownership, not only product logos.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Draw a platform for online orders and product catalog data. Show the transactional source, one batch or CDC path, raw retention, curated warehouse models, BI access, and a Text2SQL application. Label which identity can read or write each layer, how an order correction reaches the mart, and what happens if a load is delayed.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

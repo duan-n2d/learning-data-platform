@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kiến trúc streaming và khôi phục | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="So sánh kiến trúc Lambda và Kappa trên lakehouse, cô lập record lỗi bằng dead letter queue, và lên kế hoạch replay và backfill." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/streaming-architectures-and-recovery.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="kien-truc-streaming-va-khoi-phuc">Kiến trúc streaming và khôi phục<a class="headerlink" href="#kien-truc-streaming-va-khoi-phuc" title="Permanent link">&para;</a></h1>
+<p>Một pipeline streaming chỉ đáng tin bằng câu chuyện khôi phục của nó. Bài này so sánh hai kiến trúc kinh điển để kết hợp dữ liệu thời gian thực và lịch sử, sau đó bàn cách cô lập record lỗi và xử lý lại lịch sử an toàn.</p>
+<p>Giả định: event trong Kafka với retention bảy ngày, một job Flink hoặc Spark ghi bảng Iceberg (xem <a href="stream-processing-flink.html">xử lý luồng với Flink</a>), và một metric doanh thu ngày phải khớp với tài chính. Cấu hình chỉ mang tính <strong>minh họa</strong>.</p>
+<h2 id="lambda-architecture">Lambda Architecture<a class="headerlink" href="#lambda-architecture" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Kiến trúc Lambda tách xử lý thành hai đường: <strong>batch layer</strong> định kỳ tính lại kết quả chính xác từ toàn bộ dữ liệu lịch sử, và <strong>speed layer</strong> xử lý event gần đây theo thời gian thực với bảo đảm chính xác thấp hơn. <strong>Serving layer</strong> gộp cả hai lúc truy vấn: kết quả batch cho các kỳ cũ, kết quả speed cho khoảng trống kể từ lần batch gần nhất.</p>
+<p><strong>Cách hoạt động (ví dụ).</strong> Mỗi đêm, một job Spark tính lại doanh thu ngày từ bảng event raw trên Iceberg. Trong ngày, một job streaming duy trì tổng cộng dồn của hôm nay trong một kho nhanh. Một view trả giá trị batch cho các ngày đã đóng và giá trị streaming cho hôm nay; khi batch đêm hoàn tất, nó thay thế giá trị streaming của hôm qua.</p>
+<p><strong>Điểm mạnh.</strong> Batch layer sửa lỗi của streaming (dữ liệu muộn, trùng lặp, bug) mỗi đêm, và việc xử lý lại lịch sử là công việc batch bình thường.</p>
+<p><strong>Kiểu lỗi.</strong> Hai hiện thực của cùng một logic lệch nhau (khác múi giờ, quy tắc khử trùng hoặc quy đổi tiền tệ), nên con số hôm nay nhảy khi batch tiếp quản; gấp đôi mã, test và bề mặt trực sự cố; chính logic gộp trở thành nguồn bug ở ranh giới ngày.</p>
+<p><strong>Kiểm định.</strong> Mỗi ngày so sánh kết quả speed layer và batch layer cho cùng kỳ đã đóng và cảnh báo khi vượt ngưỡng dung sai; độ chênh lệch là thước đo trực tiếp độ đúng của streaming.</p>
+<h2 id="kappa-architecture">Kappa Architecture<a class="headerlink" href="#kappa-architecture" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Kiến trúc Kappa dùng một đường xử lý luồng duy nhất cho cả dữ liệu trực tiếp và lịch sử. Xử lý lại nghĩa là replay log được lưu giữ qua phiên bản mới của cùng job streaming, không chạy một hệ thống batch riêng.</p>
+<p><strong>Cách hoạt động (ví dụ).</strong></p>
+<ol>
+<li>Phiên bản 1 của job đọc <code>shop.orders</code> và ghi <code>lake.gold.revenue_v1</code>.</li>
+<li>Phát hiện bug. Triển khai phiên bản 2 đọc từ offset sớm nhất còn giữ (hoặc từ bảng raw Iceberg như một nguồn có giới hạn) vào <code>lake.gold.revenue_v2</code>.</li>
+<li>Khi v2 bắt kịp đầu stream trực tiếp, kiểm định nó với v1 và với số liệu tài chính cho các kỳ đã đóng.</li>
+<li>Chuyển reader (view hoặc alias trong catalog) sang v2, giữ v1 trong khoảng thời gian rollback, rồi loại bỏ.</li>
+</ol>
+<p><strong>Vai trò của Iceberg.</strong> Kappa thuần túy đòi hỏi log giữ mọi thứ bạn có thể cần replay, điều này tốn kém trong broker. Trên lakehouse, một thỏa hiệp phổ biến là: broker giữ vài ngày dữ liệu, còn bảng event raw Iceberg giữ toàn bộ lịch sử. Engine như Flink và Spark có thể đọc bảng Iceberg như stream có giới hạn cho phần lịch sử rồi chuyển sang broker cho dữ liệu gần đây, giữ một codebase trong khi dựa vào lưu trữ rẻ. Tiered storage của Kafka là lựa chọn thay thế, giữ các segment cũ trên object storage.</p>
+<p><strong>Kiểu lỗi.</strong> Replay hàng tháng event qua job streaming có trạng thái có thể mất rất lâu và cần mức song song cao hơn job trực tiếp; tác dụng phụ bên ngoài (email, gọi API) không được kích hoạt lại khi replay; kết quả replay khác bản gốc nếu job dựa vào processing time hoặc tra cứu dữ liệu đã thay đổi từ đó.</p>
+<h2 id="lambda-vs-kappa">Lambda vs Kappa<a class="headerlink" href="#lambda-vs-kappa" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Vấn đề</th>
+<th>Lambda</th>
+<th>Kappa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codebase</td>
+<td>Batch và streaming</td>
+<td>Một codebase streaming</td>
+</tr>
+<tr>
+<td>Cơ chế sửa sai</td>
+<td>Tính lại bằng batch mỗi đêm</td>
+<td>Replay vào phiên bản đầu ra mới</td>
+</tr>
+<tr>
+<td>Nguồn lịch sử</td>
+<td>Bảng raw hoặc file</td>
+<td>Log được giữ, hoặc bảng lake như stream có giới hạn</td>
+</tr>
+<tr>
+<td>Rủi ro nhất quán</td>
+<td>Logic lệch giữa các layer</td>
+<td>Thời gian replay và tác dụng phụ</td>
+</tr>
+<tr>
+<td>Phù hợp</td>
+<td>Đội mạnh về batch, nhu cầu realtime vừa phải</td>
+<td>Đội đầu tư vào xử lý luồng và nguồn replay được</td>
+</tr>
+</tbody>
+</table>
+<p>Nhiều nền tảng lakehouse rơi vào giữa: streaming ingestion vào bảng raw Iceberg, với cả consumer streaming và batch đọc cùng các bảng đó bằng logic biến đổi dùng chung.</p>
+<h2 id="dead-letter-queue-dlq">Dead Letter Queue (DLQ)<a class="headerlink" href="#dead-letter-queue-dlq" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Dead letter queue giữ các message mà consumer không xử lý được, để phần còn lại của stream tiếp tục chảy trong khi record lỗi được giữ lại để kiểm tra và xử lý lại.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li><strong>Kafka Connect:</strong> đặt <code>errors.tolerance=all</code>, <code>errors.deadletterqueue.topic.name</code> và <code>errors.deadletterqueue.context.headers.enable=true</code> cho sink connector; record lỗi đi vào DLQ topic kèm header mô tả lỗi, topic, partition và offset gốc.</li>
+<li><strong>Flink:</strong> định tuyến record parse hoặc kiểm định lỗi sang một <em>side output</em>, rồi sink stream đó vào DLQ topic hoặc bảng.</li>
+<li><strong>Message queue (ví dụ Amazon SQS):</strong> redrive policy chuyển message sang DLQ sau khi nó được nhận một số lần tối đa mà không bị xóa.</li>
+<li><strong>Lakehouse:</strong> một bảng Iceberg cách ly chứa payload raw, loại lỗi, thông điệp lỗi, tọa độ nguồn, phiên bản job và timestamp, dễ truy vấn và đếm.</li>
+</ul>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Minh họa bảng cách ly.</span>
+<span style="color: #008000; font-weight: bold">CREATE</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TABLE</span><span style="color: #bbbbbb"> </span>lake.ops.dlq_orders<span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span>source_topic<span style="color: #bbbbbb">     </span>STRING,
+<span style="color: #bbbbbb">  </span>source_partition<span style="color: #bbbbbb"> </span><span style="color: #008000">INT</span>,
+<span style="color: #bbbbbb">  </span>source_offset<span style="color: #bbbbbb">    </span><span style="color: #008000">BIGINT</span>,
+<span style="color: #bbbbbb">  </span>raw_payload<span style="color: #bbbbbb">      </span><span style="color: #008000">BINARY</span>,
+<span style="color: #bbbbbb">  </span>error_class<span style="color: #bbbbbb">      </span>STRING,<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic">-- ví dụ SCHEMA_MISMATCH, INVALID_VALUE, UNKNOWN_KEY</span>
+<span style="color: #bbbbbb">  </span>error_message<span style="color: #bbbbbb">    </span>STRING,
+<span style="color: #bbbbbb">  </span>job_version<span style="color: #bbbbbb">      </span>STRING,
+<span style="color: #bbbbbb">  </span>failed_at<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">TIMESTAMP</span>
+)<span style="color: #bbbbbb"> </span>PARTITIONED<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">BY</span><span style="color: #bbbbbb"> </span>(days(failed_at));
+</code></pre></div>
+
+<p><strong>Cái gì nên và không nên vào DLQ.</strong> Vấn đề xác định, riêng của từng record (JSON sai định dạng, giá trị ngoài miền cho phép, schema ID lạ) thuộc về DLQ. Vấn đề mang tính hệ thống (đích sập, credential hết hạn) nên làm pipeline thất bại hoặc tạm dừng: đẩy mọi record vào DLQ trong lúc sự cố chỉ là dời sự cố đi chỗ khác.</p>
+<p><strong>Kiểu lỗi.</strong></p>
+<ul>
+<li><em>DLQ câm lặng:</em> không ai giám sát, nên dữ liệu "mất" ngay trước mắt. Cảnh báo theo tỷ lệ DLQ so với đầu vào, không chỉ khi có bất kỳ record nào.</li>
+<li><em>Thứ tự:</em> redrive một update cũ của khóa 42 sau khi các update mới hơn đã được áp có thể ghi đè trạng thái hiện tại bằng giá trị cũ. Áp record được redrive theo version nguồn (vị trí log hoặc <code>updated_at</code>), không bao giờ áp mù quáng.</li>
+<li><em>Trùng lặp:</em> lần redrive thành công một phần rồi chạy lại sẽ chèn lại record nếu sink không idempotent.</li>
+<li><em>Bão schema drift:</em> một thay đổi ở producer đẩy 100% record vào DLQ; xem đợt tăng đột ngột là sự cố hợp đồng.</li>
+</ul>
+<p><strong>Khôi phục.</strong> Sửa nguyên nhân (mã, schema hoặc dữ liệu tham chiếu), sau đó redrive từ DLQ qua <em>cùng</em> đường kiểm định với upsert có xét version, và ghi lại record DLQ nào đã được xử lý lại. Xóa hoặc cho hết hạn record DLQ theo cùng quy tắc retention và quyền riêng tư như dữ liệu chính.</p>
+<h2 id="replay-va-backfill">Replay và backfill<a class="headerlink" href="#replay-va-backfill" title="Permanent link">&para;</a></h2>
+<p>Replay và backfill áp dụng cho cả hai kiến trúc:</p>
+<ul>
+<li>Khai báo khoảng (event time hoặc offset), nguồn (broker, bảng raw Iceberg hoặc snapshot hệ thống nguồn) và đích (ghi đè partition, bảng mới có version, hoặc merge idempotent).</li>
+<li>Ngăn chồng lấn với lần ghi theo lịch hoặc streaming vào cùng partition; optimistic concurrency của Iceberg sẽ từ chối commit xung đột, và bạn nên xem đó là tín hiệu thay vì retry mù quáng.</li>
+<li>Dùng snapshot Iceberg để an toàn: ghi lại snapshot ID trước khi backfill để có thể rollback (<code>rollback_to_snapshot</code>) nếu kiểm định thất bại.</li>
+<li>Đối soát số lượng và tổng với nguồn và với đầu ra trước đó trước khi chuyển reader.</li>
+</ul>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Hiện thực cùng metric doanh thu ngày hai lần: streaming (Flink hoặc Spark) và batch (SQL trên bảng raw Iceberg). So sánh kết quả cho ba ngày đã đóng và giải thích mọi chênh lệch.</li>
+<li>Cài một bug vào job streaming, rồi sửa theo kiểu Kappa: chạy job v2 vào bảng mới từ lịch sử raw, kiểm định, và chuyển một view sang v2.</li>
+<li>Thêm DLQ (DLQ topic của Kafka Connect hoặc side output của Flink vào bảng Iceberg). Bơm 20 record sai định dạng và một record không tương thích schema, xác nhận stream chính vẫn chảy.</li>
+<li>Redrive các record DLQ sau khi sửa, bao gồm một update cũ cho khóa đã có dữ liệu mới hơn. Chứng minh kiểm tra version ngăn được việc ghi đè bằng dữ liệu cũ.</li>
+<li>Thực hiện backfill một ngày có ghi lại snapshot bắt đầu, rồi rollback và áp lại.</li>
+</ol>
+<h2 id="tieu-chi-hoan-thanh">Tiêu chí hoàn thành<a class="headerlink" href="#tieu-chi-hoan-thanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Bạn giải thích được khi nào hai đường của Lambda đáng chi phí và Kappa xử lý lại lịch sử ra sao, bao gồm vai trò của Iceberg như kho để replay.</li>
+<li>Record DLQ mang loại lỗi và tọa độ nguồn, được giám sát theo tỷ lệ, và có thể redrive idempotent theo thứ tự version.</li>
+<li>Một lần replay hoặc backfill đã được kiểm định với tham chiếu trước khi chuyển reader, kèm rollback đã thử nghiệm.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

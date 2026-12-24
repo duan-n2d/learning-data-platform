@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BI Tools, Visualization, and Self-Service Analytics | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Compare Tableau, Power BI, Apache Superset, and Metabase, design honest charts, and make self-service analytics safe through literacy and governance." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/bi-tools-and-self-service.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="bi-tools-visualization-and-self-service-analytics">BI Tools, Visualization, and Self-Service Analytics<a class="headerlink" href="#bi-tools-visualization-and-self-service-analytics" title="Permanent link">&para;</a></h1>
+<p>A BI tool is where most people meet your data platform. If the chart is misleading, slow, or disagrees with the finance report, users will not care that the pipeline was well tested. This lesson covers chart design principles, four widely used BI tools, and the organizational practices that let non-engineers answer their own questions safely.</p>
+<p>Assumption used in examples: a mart <code>analytics.fct_orders</code> (one row per order, <code>paid_at</code> in UTC, <code>amount_usd</code>, <code>payment_status</code>, <code>region</code>) queried through a SQL engine such as Trino, DuckDB, or a cloud warehouse.</p>
+<h2 id="data-visualization">Data Visualization<a class="headerlink" href="#data-visualization" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Data visualization encodes data values as visual properties — position, length, angle, area, color, shape — so people can see patterns, comparisons, and outliers faster than in a table.</p>
+<p><strong>How it works.</strong> Viewers decode some encodings more accurately than others. Perception research (Cleveland and McGill, among others) ranks position on a common scale and length above angle, area, and color saturation for judging quantities. That gives practical defaults:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Usually good choice</th>
+<th>Usually poor choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare categories</td>
+<td>Sorted horizontal bar chart</td>
+<td>Pie chart with many slices</td>
+</tr>
+<tr>
+<td>Change over time</td>
+<td>Line chart with a labeled time grain</td>
+<td>Stacked area for many series</td>
+</tr>
+<tr>
+<td>Part of a whole (few parts)</td>
+<td>Stacked bar or a simple table</td>
+<td>3D pie</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Histogram or box plot</td>
+<td>Bar chart of averages only</td>
+</tr>
+<tr>
+<td>Relationship</td>
+<td>Scatter plot</td>
+<td>Two lines on dual axes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Concrete example (illustrative chart specification).</strong> Write down the chart contract before building it:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">chart</span>:<span style="color: #bbbbbb"> </span>paid_revenue_by_month
+<span style="color: #008000; font-weight: bold">question</span>:<span style="color: #bbbbbb"> </span>Is paid revenue growing in each region?
+<span style="color: #008000; font-weight: bold">metric</span>:<span style="color: #bbbbbb"> </span>paid_revenue<span style="color: #bbbbbb">            </span><span style="color: #3D7B7B; font-style: italic"># from the semantic layer, USD</span>
+<span style="color: #008000; font-weight: bold">grain</span>:<span style="color: #bbbbbb"> </span>month (UTC, by paid_at)
+<span style="color: #008000; font-weight: bold">encoding</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">x</span>:<span style="color: #bbbbbb"> </span>month
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">y</span>:<span style="color: #bbbbbb"> </span>paid_revenue (axis starts at 0)
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">color</span>:<span style="color: #bbbbbb"> </span>region (max 5 categories, rest grouped as &quot;Other&quot;)
+<span style="color: #008000; font-weight: bold">annotations</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">incomplete current month shaded</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">data freshness timestamp</span>]
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Truncated bar axes that exaggerate differences; dual axes that invent correlation; showing the current partial month as a "drop"; unlabeled units or currency; color palettes that are indistinguishable for color-blind viewers; too many series to read.</p>
+<p><strong>Validation.</strong> For every published chart, check that the totals match the semantic-layer value for the same filters; confirm the axis, unit, period, and timezone labels; view it in grayscale; ask a colleague what it says and compare with the intended message.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> When the assistant returns a chart, it should follow the same contract: show the metric name, period, filters, and freshness, and choose a chart type from a small allowed list rather than generating arbitrary visuals.</p>
+<h2 id="tableau">Tableau<a class="headerlink" href="#tableau" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Tableau, owned by Salesforce, is a visual analytics tool known for drag-and-drop exploration. Authors build worksheets and dashboards in Tableau Desktop or in the browser, then publish to Tableau Server (self-hosted) or Tableau Cloud.</p>
+<p><strong>How it works.</strong> A data source can be a <strong>live connection</strong>, where Tableau sends queries to the database on each interaction, or an <strong>extract</strong>, a snapshot stored in Tableau's Hyper format and refreshed on a schedule. Calculations are written in Tableau's formula language; level of detail (LOD) expressions such as <code>{ FIXED [customer_id] : MIN([paid_at]) }</code> compute values at a grain different from the view. Published data sources let many workbooks share one connection and set of calculations. Salesforce has been adding semantic-model and AI features to the platform; check current capabilities for your license.</p>
+<p><strong>Concrete example (illustrative).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>// Calculated field: Paid Revenue (USD)
+SUM(IF [payment_status] = &quot;paid&quot; THEN [amount_usd] END)
+
+// LOD: first paid date per customer, used to split new vs returning
+{ FIXED [customer_id] : MIN(IF [payment_status] = &quot;paid&quot; THEN [paid_at] END) }
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Extracts refreshed before the upstream pipeline finishes, so dashboards show yesterday's partial data; each workbook redefining revenue in its own calculated field; live connections generating expensive queries on large tables; user filters that hide data visually but are not real row-level security.</p>
+<p><strong>Validation.</strong> Trigger extract refreshes from the orchestrator after publication instead of on a fixed clock; certify a small set of published data sources; compare key dashboard totals against semantic-layer fixtures; review the query log for the heaviest live dashboards.</p>
+<h2 id="power-bi">Power BI<a class="headerlink" href="#power-bi" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Power BI is Microsoft's BI platform, tightly integrated with Microsoft 365, Azure, and Microsoft Fabric. Authors build reports in Power BI Desktop and publish to the Power BI service.</p>
+<p><strong>How it works.</strong> <strong>Power Query</strong> (the M language) shapes data on the way in. A <strong>semantic model</strong> (formerly called a dataset) holds tables, relationships, and <strong>DAX</strong> measures. Storage modes control where queries run: <strong>Import</strong> copies data into the in-memory engine, <strong>DirectQuery</strong> sends queries to the source at view time, composite models mix the two, and in Fabric <strong>Direct Lake</strong> reads Delta tables in OneLake directly. Row-level security is defined as roles with DAX filters. Projects can be saved in text-based formats (PBIP with TMDL) that work with Git.</p>
+<p><strong>Concrete example (illustrative DAX).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>Paid Revenue (USD) =
+CALCULATE ( SUM ( fct_orders[amount_usd] ), fct_orders[payment_status] = &quot;paid&quot; )
+
+Paid Revenue MoM % =
+VAR cur = [Paid Revenue (USD)]
+VAR prev = CALCULATE ( [Paid Revenue (USD)], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN DIVIDE ( cur - prev, prev )
+
+// RLS role filter on dim_region
+dim_region[manager_email] = USERPRINCIPALNAME ()
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Many near-duplicate semantic models built from personal workspaces; Import refresh schedules out of sync with the pipeline; DirectQuery against an engine that cannot handle the query volume; bidirectional relationships causing ambiguous filtering; RLS defined but not tested with the "view as role" feature; DAX time intelligence used without a proper marked date table.</p>
+<p><strong>Validation.</strong> Test every RLS role with representative users; compare measures to semantic-layer fixtures; store PBIP/TMDL in Git and review diffs; use deployment pipelines (development, test, production) rather than editing production directly.</p>
+<h2 id="apache-superset">Apache Superset<a class="headerlink" href="#apache-superset" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Apache Superset is an open-source BI and visualization platform from the Apache Software Foundation. It is a Python (Flask) web application that connects to almost any SQL engine with a SQLAlchemy dialect, including Trino, Dremio, and Athena for querying Iceberg tables in a lakehouse.</p>
+<p><strong>How it works.</strong> <strong>SQL Lab</strong> gives analysts a SQL editor. <strong>Datasets</strong> are either physical (a table) or virtual (a saved SQL query); metrics and calculated columns are defined on datasets. Charts and dashboards are built on datasets. A results cache (commonly Redis) stores query results, and Celery workers can run long queries asynchronously. Row-level security rules add SQL filter clauses per role. Superset does not compute data itself; performance depends on the engine underneath.</p>
+<p><strong>Concrete example (illustrative <code>superset_config.py</code> and connection).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Connection string added in the UI (Trino catalog backed by Iceberg)</span>
+<span style="color: #3D7B7B; font-style: italic"># trino://superset_svc@trino.internal:8443/iceberg</span>
+
+DATA_CACHE_CONFIG <span style="color: #666666">=</span> {
+    <span style="color: #BA2121">&quot;CACHE_TYPE&quot;</span>: <span style="color: #BA2121">&quot;RedisCache&quot;</span>,
+    <span style="color: #BA2121">&quot;CACHE_DEFAULT_TIMEOUT&quot;</span>: <span style="color: #666666">60</span> <span style="color: #666666">*</span> <span style="color: #666666">30</span>,      <span style="color: #3D7B7B; font-style: italic"># 30 minutes; align with pipeline cadence</span>
+    <span style="color: #BA2121">&quot;CACHE_KEY_PREFIX&quot;</span>: <span style="color: #BA2121">&quot;superset_data_&quot;</span>,
+    <span style="color: #BA2121">&quot;CACHE_REDIS_URL&quot;</span>: <span style="color: #BA2121">&quot;redis://redis:6379/1&quot;</span>,
+}
+FEATURE_FLAGS <span style="color: #666666">=</span> {<span style="color: #BA2121">&quot;ENABLE_TEMPLATE_PROCESSING&quot;</span>: <span style="color: #008000; font-weight: bold">True</span>}  <span style="color: #3D7B7B; font-style: italic"># Jinja in virtual datasets</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Cache TTL longer than the data refresh interval, so users see stale numbers after a correction; one shared database credential, making engine-side access control meaningless; virtual datasets that duplicate metric logic; unbounded queries in SQL Lab overloading the cluster; upgrades that break custom plugins.</p>
+<p><strong>Validation.</strong> Set a query row limit and timeout; add RLS rules and test them by logging in as a restricted role; flush or version caches after backfills; compare dashboard totals with semantic-layer fixtures.</p>
+<p><strong>When to consider alternatives.</strong> Choose Superset when you want an open-source, self-hosted tool with a SQL-first workflow and are willing to operate it. If business users need a gentler, question-builder interface, Metabase is often easier; if the organization is standardized on Microsoft or Salesforce, Power BI or Tableau may integrate better.</p>
+<h2 id="metabase">Metabase<a class="headerlink" href="#metabase" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Metabase is a BI tool with an open-source edition and commercial editions. It is aimed at fast self-service: users ask "questions" through a visual query builder or native SQL, then save them to dashboards. It connects to engines such as PostgreSQL, Trino (via a community or partner driver), Athena, and cloud warehouses, so it can read Iceberg tables through those engines.</p>
+<p><strong>How it works.</strong> Admins sync table metadata and can annotate columns with semantic types and descriptions. <strong>Models</strong> curate a cleaned dataset for others to build on; <strong>metrics</strong> save a reusable aggregation definition. Results can be cached per question or dashboard. Commercial editions add finer controls such as row and column security, and serialization for moving content between environments. Everything is also reachable through a REST API.</p>
+<p><strong>Concrete example (illustrative validation through the API).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Compare a saved Metabase question with the semantic-layer value for the same period</span>
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">requests</span>
+
+resp <span style="color: #666666">=</span> requests<span style="color: #666666">.</span>post(
+    <span style="color: #BA2121">f&quot;</span><span style="color: #A45A77; font-weight: bold">{</span>METABASE_URL<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">/api/card/</span><span style="color: #A45A77; font-weight: bold">{</span>CARD_ID<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">/query&quot;</span>,
+    headers<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;x-api-key&quot;</span>: METABASE_API_KEY},
+    timeout<span style="color: #666666">=60</span>,
+)
+resp<span style="color: #666666">.</span>raise_for_status()
+metabase_value <span style="color: #666666">=</span> resp<span style="color: #666666">.</span>json()[<span style="color: #BA2121">&quot;data&quot;</span>][<span style="color: #BA2121">&quot;rows&quot;</span>][<span style="color: #666666">0</span>][<span style="color: #666666">0</span>]
+
+expected <span style="color: #666666">=</span> <span style="color: #666666">1_284_530.25</span>   <span style="color: #3D7B7B; font-style: italic"># fixture: paid_revenue, October 2026, all regions, USD</span>
+<span style="color: #008000; font-weight: bold">assert</span> <span style="color: #008000">abs</span>(metabase_value <span style="color: #666666">-</span> expected) <span style="color: #666666">&lt;</span> <span style="color: #666666">0.01</span>, (metabase_value, expected)
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Users building questions directly on raw tables instead of models; dozens of slightly different "revenue" questions; metadata sync exposing new sensitive columns automatically; open-source edition lacking the row-level controls a use case actually needs.</p>
+<p><strong>Validation.</strong> Restrict which databases and schemas each group can see; build questions on curated models; periodically run consistency checks like the example above; review newly synced columns before granting access.</p>
+<h2 id="comparing-the-four-tools">Comparing the four tools<a class="headerlink" href="#comparing-the-four-tools" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tableau</th>
+<th>Power BI</th>
+<th>Apache Superset</th>
+<th>Metabase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>License</td>
+<td>Commercial</td>
+<td>Commercial</td>
+<td>Open source (Apache 2.0)</td>
+<td>Open source + commercial</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>Visual exploration depth</td>
+<td>Microsoft ecosystem, DAX modeling</td>
+<td>SQL-first, engine-agnostic, self-hosted</td>
+<td>Easy question builder for business users</td>
+</tr>
+<tr>
+<td>Own engine</td>
+<td>Hyper extracts</td>
+<td>VertiPaq (Import)</td>
+<td>No (results cache only)</td>
+<td>No (results cache only)</td>
+</tr>
+<tr>
+<td>Where metrics live</td>
+<td>Calculated fields, published sources</td>
+<td>Semantic model (DAX)</td>
+<td>Dataset metrics</td>
+<td>Models and metrics</td>
+</tr>
+<tr>
+<td>Main risk</td>
+<td>Logic scattered across workbooks</td>
+<td>Model sprawl, refresh timing</td>
+<td>Operating burden, shared credentials</td>
+<td>Ad hoc questions on raw tables</td>
+</tr>
+</tbody>
+</table>
+<p>In all four, the durable fix for inconsistency is the same: keep metric logic in one reviewed place (see <a href="headless-bi-and-semantic-layers.html">Headless BI and universal semantic layers</a>) and treat the tool as a presentation layer.</p>
+<h2 id="self-service-analytics">Self-Service Analytics<a class="headerlink" href="#self-service-analytics" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Self-service analytics lets business users answer their own questions — filtering, slicing, building simple charts — without filing a ticket with the data team.</p>
+<p><strong>How it works.</strong> It rests on four layers, and removing any one makes it unsafe:</p>
+<ol>
+<li><strong>Curated data</strong>: marts and semantic models with clear grain and descriptions, not raw tables.</li>
+<li><strong>Governed definitions</strong>: certified metrics so two people get the same number.</li>
+<li><strong>Access boundaries</strong>: row/column security inherited from the user's identity.</li>
+<li><strong>Support</strong>: documentation, office hours, and a path to escalate questions the curated layer cannot answer.</li>
+</ol>
+<p><strong>Concrete example (illustrative certification policy).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">content_tiers</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">certified</span>:<span style="color: #bbbbbb">      </span><span style="color: #3D7B7B; font-style: italic"># owned by data team + domain owner, tested, shown first in search</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">requirements</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">uses semantic-layer metrics</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">owner named</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">consistency test passing</span>]
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">team</span>:<span style="color: #bbbbbb">           </span><span style="color: #3D7B7B; font-style: italic"># shared inside one team, not tested</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">banner</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Not</span><span style="color: #19177C"> </span><span style="color: #BA2121">certified</span><span style="color: #19177C"> </span><span style="color: #BA2121">-</span><span style="color: #19177C"> </span><span style="color: #BA2121">check</span><span style="color: #19177C"> </span><span style="color: #BA2121">with</span><span style="color: #19177C"> </span><span style="color: #BA2121">#data-help</span><span style="color: #19177C"> </span><span style="color: #BA2121">before</span><span style="color: #19177C"> </span><span style="color: #BA2121">external</span><span style="color: #19177C"> </span><span style="color: #BA2121">use&quot;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">personal</span>:<span style="color: #bbbbbb">       </span><span style="color: #3D7B7B; font-style: italic"># sandbox, auto-archived after 90 days without views</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> "Dashboard sprawl" with hundreds of unowned reports; conflicting numbers in executive meetings; expensive queries from unbounded exploration; sensitive data exposed because access was granted at the database level for convenience.</p>
+<p><strong>Validation.</strong> Track the ratio of certified to uncertified content views, the number of metric-discrepancy tickets, query cost per user group, and stale content archived per quarter.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> A natural-language assistant is the most extreme form of self-service: anyone can ask anything. It needs all four layers above, plus a clear refusal path when the question falls outside certified metrics.</p>
+<h2 id="data-democratization">Data Democratization<a class="headerlink" href="#data-democratization" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Data democratization is the organizational goal of giving people across the company appropriate access to data and the means to use it, rather than concentrating all analysis in a central team.</p>
+<p><strong>How it works.</strong> It is a program, not a tool: it combines self-service platforms, discoverable catalogs, consistent definitions, training, and access policies based on role and need. "Appropriate" is the key word — democratization does not mean everyone sees everything. Privacy rules, least privilege, and data classification still apply.</p>
+<p><strong>Concrete example (illustrative access policy).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">datasets</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">marts.finance.paid_revenue_daily</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">classification</span>:<span style="color: #bbbbbb"> </span>internal
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">default_access</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">all_employees</span>]<span style="color: #bbbbbb">         </span><span style="color: #3D7B7B; font-style: italic"># aggregated, no PII</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">marts.sales.customer_orders</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">classification</span>:<span style="color: #bbbbbb"> </span>confidential
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">access</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">sales</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">support</span>]
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">row_filter</span>:<span style="color: #bbbbbb"> </span>region in user.allowed_regions
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">raw.payments.card_events</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">classification</span>:<span style="color: #bbbbbb"> </span>restricted
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">access</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">payments_engineering</span>]<span style="color: #bbbbbb">          </span><span style="color: #3D7B7B; font-style: italic"># never exposed through self-service</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Granting broad access before definitions and training exist, which produces confident but wrong analysis; treating democratization as a license purchase; ignoring privacy obligations.</p>
+<p><strong>Validation.</strong> Measure adoption (active users of certified content), quality (discrepancy tickets, repeated questions), and safety (access reviews, audit-log findings).</p>
+<h2 id="data-literacy">Data Literacy<a class="headerlink" href="#data-literacy" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Data literacy is the ability to read, interpret, question, and communicate with data: knowing what a metric measures, what population and period it covers, how uncertain it is, and when a chart is misleading.</p>
+<p><strong>How it works.</strong> Core skills include understanding definitions and grain, distinguishing correlation from causation, recognizing sampling and survivorship bias, reading distributions instead of only averages, and asking "compared with what?". Organizations build it through role-specific training, metric glossaries linked from dashboards, worked examples, and a culture where questioning a number is welcomed.</p>
+<p><strong>Concrete example (illustrative five questions to attach to any chart).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>1. What exactly is counted, and at what grain?
+2. Which period, timezone, and filters apply?
+3. Compared with what baseline (last period, target, other segment)?
+4. How fresh and how complete is the data?
+5. What else could explain this pattern?
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Training that teaches tool clicks but not reasoning; glossaries nobody can find; punishing people who raise discrepancies.</p>
+<p><strong>Validation.</strong> Short scenario-based assessments, fewer misinterpretation incidents, and better questions in data-help channels over time.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> An assistant can raise literacy by always stating the definition, period, filters, and freshness behind an answer — or lower it by presenting a fluent number without context. Design for the first.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Build one dashboard for <code>paid_revenue</code> by region and month in Metabase or Superset (both run locally with Docker) on your Project 1 mart.</li>
+<li>Write a chart contract for each tile and fix one deliberately misleading chart (truncated axis or partial month).</li>
+<li>Add one access rule (row-level filter or restricted dataset) and prove it with a restricted test user.</li>
+<li>Write a consistency check comparing one dashboard number with the semantic-layer fixture.</li>
+<li>Draft a one-page self-service policy with content tiers and the five literacy questions.</li>
+</ol>
+<p><strong>Completion criteria.</strong></p>
+<ul>
+<li>A running dashboard with chart contracts and visible freshness.</li>
+<li>A screenshot or log proving the restricted user cannot see other regions.</li>
+<li>A passing consistency check, and a note on what made the misleading chart misleading.</li>
+<li>A tool-choice note comparing at least two of the four BI tools for your context.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reverse ETL, phân tích vận hành và CDP | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Đẩy dữ liệu có quản trị từ warehouse và lakehouse vào công cụ vận hành một cách an toàn, và so sánh nền tảng reverse ETL với nền tảng dữ liệu khách hàng." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/reverse-etl-and-activation.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="reverse-etl-phan-tich-van-hanh-va-cdp">Reverse ETL, phân tích vận hành và CDP<a class="headerlink" href="#reverse-etl-phan-tich-van-hanh-va-cdp" title="Permanent link">&para;</a></h1>
+<p>Dashboard cung cấp thông tin; công cụ vận hành tạo ra hành động. Nhân viên hỗ trợ thấy giá trị vòng đời của khách hàng ngay trong help desk, nhân viên bán hàng thấy mức sử dụng sản phẩm trong CRM, công cụ marketing nhận một tập khách hàng lâu không mua. Việc đưa dữ liệu đã mô hình hóa từ nền tảng phân tích vào các công cụ đó gọi là <strong>reverse ETL</strong> hay <strong>data activation</strong> (kích hoạt dữ liệu). Nó biến mart của bạn thành đầu vào cho quy trình nghiệp vụ đang chạy, nên yêu cầu về độ tin cậy cao hơn.</p>
+<p>Giả định dùng trong ví dụ: mart <code>analytics.customer_360</code> mỗi dòng một khách hàng (<code>customer_id</code>, <code>email</code>, <code>lifetime_paid_revenue_usd</code>, <code>last_paid_at</code>, <code>region</code>, <code>marketing_consent</code>), được dựng lại hằng ngày.</p>
+<h2 id="operational-analytics">Operational Analytics<a class="headerlink" href="#operational-analytics" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Operational analytics (phân tích vận hành) đưa metric và thuộc tính được tính trên nền tảng phân tích tới các công cụ mà đội tuyến đầu dùng hằng ngày — CRM, help desk, nền tảng quảng cáo, công cụ email, ứng dụng nội bộ — để quyết định diễn ra ngay trong quy trình làm việc thay vì ở một dashboard riêng.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ol>
+<li>Mô hình hóa dataset vận hành trong warehouse hoặc lakehouse với khóa và grain ổn định.</li>
+<li>Ánh xạ cột tới trường ở đích (ví dụ <code>lifetime_paid_revenue_usd</code> → một trường tùy biến trong CRM).</li>
+<li>Đồng bộ theo lịch hoặc sau khi pipeline upstream công bố, chỉ gửi các dòng thay đổi.</li>
+<li>Giám sát việc chuyển giao, các dòng bị từ chối và độ lệch giữa nguồn và đích.</li>
+</ol>
+<p>Công cụ chính là nền tảng reverse ETL (bên dưới), job đồng bộ tự viết, API phân tích mà ứng dụng gọi khi cần, và CDP.</p>
+<p><strong>Ví dụ cụ thể (model đồng bộ, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Model cho đồng bộ CRM: mỗi dòng một khách hàng, chỉ các trường chủ sở hữu CRM đã duyệt</span>
+<span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span>customer_id,<span style="color: #bbbbbb">                                   </span><span style="color: #3D7B7B; font-style: italic">-- khóa đồng bộ</span>
+<span style="color: #bbbbbb">  </span>email,
+<span style="color: #bbbbbb">  </span>round(lifetime_paid_revenue_usd,<span style="color: #bbbbbb"> </span><span style="color: #666666">2</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>ltv_usd,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">case</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">when</span><span style="color: #bbbbbb"> </span>last_paid_at<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">current_date</span><span style="color: #bbbbbb"> </span><span style="color: #666666">-</span><span style="color: #bbbbbb"> </span><span style="color: #008000">interval</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;90&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">day</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">then</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;at_risk&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">else</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;active&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">end</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>health,
+<span style="color: #bbbbbb">  </span>region
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.customer_360
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>email<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">not</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong></p>
+<ul>
+<li><em>Xung đột sở hữu trường</em>: đồng bộ ghi đè một trường mà nhân viên bán hàng sửa tay.</li>
+<li><em>Hành động trên dữ liệu cũ</em>: đồng bộ chạy trước khi bản dựng hằng ngày xong và đẩy giá trị của hôm qua.</li>
+<li><em>Từ chối âm thầm</em>: API đích từ chối dòng (email không hợp lệ, độ dài trường) và không ai xem.</li>
+<li><em>Giới hạn tần suất</em>: đồng bộ lại toàn bộ hàng triệu dòng vượt hạn mức API và kéo dài nhiều ngày.</li>
+<li><em>Lệch định nghĩa</em>: "health" trong CRM không còn khớp định nghĩa trên dashboard.</li>
+</ul>
+<p><strong>Kiểm định.</strong> Đối soát số lượng và một mẫu giá trị giữa nguồn và đích sau mỗi lần đồng bộ; cảnh báo khi tỷ lệ từ chối vượt ngưỡng; ghi lại mỗi đồng bộ sở hữu những trường nào; kích hoạt đồng bộ từ orchestrator sau khi kiểm tra chất lượng dữ liệu đạt.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Trợ lý trả lời "khách hàng nào đang có rủi ro?" từ cùng model <code>customer_360</code> và cùng định nghĩa <code>health</code> mà CRM nhận. Nếu trợ lý từng đề xuất <em>ghi</em> vào công cụ vận hành, đó là một hành động chứ không phải câu trả lời: hãy đưa nó qua một đồng bộ đã được duyệt với phê duyệt của con người, không bao giờ qua lời gọi công cụ tự do.</p>
+<h2 id="hightouch">Hightouch<a class="headerlink" href="#hightouch" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Hightouch là nền tảng kích hoạt dữ liệu thương mại, khởi đầu là công cụ reverse ETL và nay tự định vị là "composable CDP". Nó đọc model từ warehouse hoặc engine lakehouse của bạn và đồng bộ tới hàng trăm đích SaaS.</p>
+<p><strong>Cách hoạt động.</strong> Bạn định nghĩa một <strong>model</strong> (truy vấn SQL, một bảng hoặc một dbt model) có khóa chính. Một <strong>sync</strong> ánh xạ cột của model tới trường ở đích và chọn chế độ như upsert, update-only, insert hoặc mirror (xóa cả bản ghi ở đích khi chúng rời khỏi model). Hightouch tính phần chênh lệch kể từ lần chạy trước để chỉ gửi dòng thay đổi; nó có thể giữ trạng thái theo dõi thay đổi đó ngay trong warehouse của bạn. Các tính năng khác gồm dựng audience cho marketer, identity resolution và thu thập sự kiện. Nó hỗ trợ các engine thường dùng trên lakehouse như Databricks, Snowflake, BigQuery và nguồn tương thích Trino — hãy kiểm tra danh sách connector hiện tại cho hệ thống của bạn.</p>
+<p><strong>Ví dụ cụ thể (định nghĩa sync minh họa; không phải cú pháp chính xác của sản phẩm).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">model</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>crm_customer_health
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">source</span>:<span style="color: #bbbbbb"> </span>warehouse_prod
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">sql_file</span>:<span style="color: #bbbbbb"> </span>models/crm_customer_health.sql
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">primary_key</span>:<span style="color: #bbbbbb"> </span>customer_id
+<span style="color: #008000; font-weight: bold">sync</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">destination</span>:<span style="color: #bbbbbb"> </span>salesforce_prod
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">object</span>:<span style="color: #bbbbbb"> </span>Contact
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">mode</span>:<span style="color: #bbbbbb"> </span>update_only<span style="color: #bbbbbb">               </span><span style="color: #3D7B7B; font-style: italic"># không bao giờ tạo contact; việc tạo thuộc về đội sales</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">match</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> source</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">email</span>,<span style="color: #008000; font-weight: bold"> destination</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">Email</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">fields</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">ltv_usd</span>:<span style="color: #bbbbbb"> </span>LTV_USD__c
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">health</span>:<span style="color: #bbbbbb"> </span>Customer_Health__c
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">schedule</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> trigger</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">after_dbt_job</span>,<span style="color: #008000; font-weight: bold"> job</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">daily_marts</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">on_failure</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> alert</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;#data-activation&quot;</span>,<span style="color: #008000; font-weight: bold"> reject_threshold_pct</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">2</span><span style="color: #bbbbbb"> </span>}
+</code></pre></div>
+
+<p><strong>Kiểu lỗi và kiểm định.</strong> Giống phân tích vận hành, cộng thêm: chế độ mirror xóa bản ghi khi một lỗi bộ lọc upstream làm model rỗng. Hãy chặn bằng kiểm tra số dòng tối thiểu trước khi đồng bộ, và ưu tiên update-only cho đến khi quyền sở hữu rõ ràng.</p>
+<h2 id="census">Census<a class="headerlink" href="#census" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Census là công cụ reverse ETL và kích hoạt dữ liệu với thiết kế model-và-sync tương tự. Fivetran mua lại Census năm 2025 và nay cung cấp năng lực này như một phần của nền tảng Fivetran (với thương hiệu activations), ghép ingestion (nguồn → warehouse) và kích hoạt (warehouse → ứng dụng) trong cùng một nhà cung cấp. Hãy kiểm tra tên gọi và cách đóng gói hiện tại trước khi lên kế hoạch mua.</p>
+<p><strong>Cách hoạt động.</strong> Bạn đăng ký kết nối warehouse hoặc lakehouse, định nghĩa model hoặc dùng dbt model, và tạo sync với khóa đồng bộ và hành vi (ví dụ update-or-create, update-only hoặc mirror). Census tính diff giữa các lần chạy, báo cáo từng bản ghi bị từ chối và có thể kích hoạt sync qua API hoặc sau job upstream.</p>
+<p><strong>Ví dụ cụ thể (kích hoạt từ orchestrator, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Task Airflow chỉ chạy sau khi mart và kiểm tra chất lượng thành công</span>
+<span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">airflow.decorators</span> <span style="color: #008000; font-weight: bold">import</span> task
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">requests</span>
+
+<span style="color: #AA22FF">@task</span>(retries<span style="color: #666666">=2</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">trigger_activation_sync</span>(sync_id: <span style="color: #008000">str</span>) <span style="color: #666666">-&gt;</span> <span style="color: #008000">str</span>:
+    resp <span style="color: #666666">=</span> requests<span style="color: #666666">.</span>post(
+        <span style="color: #BA2121">f&quot;</span><span style="color: #A45A77; font-weight: bold">{</span>ACTIVATION_API<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">/syncs/</span><span style="color: #A45A77; font-weight: bold">{</span>sync_id<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">/trigger&quot;</span>,   <span style="color: #3D7B7B; font-style: italic"># endpoint minh họa</span>
+        headers<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;Authorization&quot;</span>: <span style="color: #BA2121">f&quot;Bearer </span><span style="color: #A45A77; font-weight: bold">{</span>ACTIVATION_TOKEN<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">&quot;</span>},
+        timeout<span style="color: #666666">=30</span>,
+    )
+    resp<span style="color: #666666">.</span>raise_for_status()
+    <span style="color: #008000; font-weight: bold">return</span> resp<span style="color: #666666">.</span>json()[<span style="color: #BA2121">&quot;sync_run_id&quot;</span>]
+</code></pre></div>
+
+<p><strong>Kiểu lỗi và kiểm định.</strong> Kích hoạt theo giờ cố định thay vì theo kết quả upstream; retry một lệnh kích hoạt đã khởi động một lượt chạy (hãy kiểm tra lượt đang chạy trước); mất chi tiết từ chối theo bản ghi. Lưu sync run ID vào log lượt chạy và đối soát bản ghi bị từ chối hằng ngày.</p>
+<p><strong>Hightouch so với Census.</strong> Cả hai đều đáp ứng tốt mô hình reverse ETL cốt lõi; khác biệt nằm ở độ phủ đích, tính năng audience và định danh, giá, và — sau thương vụ mua lại — việc hợp nhất với nhà cung cấp ingestion giúp ích hay tạo lock-in. Hãy làm proof of concept với đích rủi ro cao nhất của bạn.</p>
+<h2 id="customer-data-platform-cdp">Customer Data Platform (CDP)<a class="headerlink" href="#customer-data-platform-cdp" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Customer data platform (nền tảng dữ liệu khách hàng) dựng hồ sơ khách hàng hợp nhất từ nhiều nguồn — sự kiện web và ứng dụng, CRM, hỗ trợ, mua hàng — và cung cấp các hồ sơ và audience đó cho công cụ marketing và dịch vụ.</p>
+<p><strong>Cách hoạt động.</strong> Chức năng cốt lõi là thu thập sự kiện, <strong>identity resolution</strong> (xác định một cookie ID, một email và một contact CRM là cùng một người, bằng quy tắc tất định hoặc so khớp xác suất), hợp nhất hồ sơ, phân khúc audience, quản lý đồng ý (consent) và kích hoạt tới đích.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CDP đóng gói</th>
+<th>Composable CDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dữ liệu nằm ở đâu</td>
+<td>Kho riêng của nhà cung cấp</td>
+<td>Warehouse hoặc lakehouse của bạn</td>
+</tr>
+<tr>
+<td>Identity resolution</td>
+<td>Nhà cung cấp quản lý</td>
+<td>Model của bạn hoặc tính năng của công cụ kích hoạt</td>
+</tr>
+<tr>
+<td>Thế mạnh</td>
+<td>Khởi đầu nhanh, giao diện thân thiện với marketer, tính năng thời gian thực</td>
+<td>Một nguồn sự thật, tái sử dụng model có quản trị, không thêm bản sao</td>
+</tr>
+<tr>
+<td>Rủi ro</td>
+<td>Bản sao thứ hai của dữ liệu khách hàng với định nghĩa riêng</td>
+<td>Cần năng lực data engineering và model tốt</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ CDP đóng gói gồm Twilio Segment, Salesforce Data Cloud và Adobe Real-Time CDP. Composable CDP kết hợp nền tảng của bạn với công cụ như Hightouch hoặc Census.</p>
+<p><strong>Ví dụ cụ thể (quy tắc định danh tất định, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Nối các định danh có chung email đã xác minh; mỗi cụm có một person_id ổn định</span>
+<span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">coalesce</span>(<span style="color: #008000; font-weight: bold">c</span>.customer_id,<span style="color: #bbbbbb"> </span>w.anonymous_id)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>identifier,
+<span style="color: #bbbbbb">  </span>md5(<span style="color: #008000; font-weight: bold">lower</span>(<span style="color: #008000; font-weight: bold">trim</span>(<span style="color: #008000; font-weight: bold">coalesce</span>(<span style="color: #008000; font-weight: bold">c</span>.email,<span style="color: #bbbbbb"> </span>w.login_email))))<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>person_id
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>staging.crm_contacts<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>
+<span style="color: #008000; font-weight: bold">full</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">outer</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>staging.web_logins<span style="color: #bbbbbb"> </span>w
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">lower</span>(<span style="color: #008000; font-weight: bold">trim</span>(<span style="color: #008000; font-weight: bold">c</span>.email))<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">lower</span>(<span style="color: #008000; font-weight: bold">trim</span>(w.login_email))
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">coalesce</span>(<span style="color: #008000; font-weight: bold">c</span>.email,<span style="color: #bbbbbb"> </span>w.login_email)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">not</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Gộp quá mức (email gia đình hoặc email công việc dùng chung gộp nhiều người thành một hồ sơ); gộp thiếu (hồ sơ trùng lặp); kích hoạt người đã rút lại đồng ý; rủi ro pháp lý khi sao chép dữ liệu cá nhân vào nhiều công cụ.</p>
+<p><strong>Kiểm định.</strong> Đo tỷ lệ gộp và xem mẫu các cụm lớn nhất; kiểm thử bộ lọc đồng ý với khách hàng fixture đã từ chối; lưu vết kiểm toán audience nào đi tới đích nào và khi nào.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Hồ sơ cấp khách hàng là dữ liệu nhạy cảm. Mặc định trợ lý nên trả lời câu hỏi tổng hợp về phân khúc và chỉ hiển thị hồ sơ cá nhân cho người dùng có vai trò được phép, với mọi lượt tra cứu được ghi log.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Dựng <code>customer_360</code> từ mart của Dự án 1, ghi rõ grain, khóa và chủ sở hữu.</li>
+<li>Viết model đồng bộ cho một CRM giả lập (bảng PostgreSQL cục bộ hoặc file JSON là đủ) và hiện thực job upsert idempotent theo khóa <code>customer_id</code>.</li>
+<li>Thêm chốt chặn trước đồng bộ: dừng nếu số dòng của model giảm hơn 20% so với lần chạy trước.</li>
+<li>Chèn ba dòng lỗi (email null, khóa trùng, trường quá dài) và chỉ ra từng dòng bị từ chối và báo cáo thế nào.</li>
+<li>Viết bảng sở hữu trường: trường nào do đồng bộ sở hữu, trường nào do con người sở hữu.</li>
+</ol>
+<p><strong>Tiêu chí hoàn thành.</strong></p>
+<ul>
+<li>Chạy đồng bộ hai lần không tạo bản ghi trùng hay thay đổi ở đích.</li>
+<li>Chốt số dòng chặn được một model bị cố ý làm rỗng.</li>
+<li>Báo cáo đối soát liệt kê số lượng ở nguồn, ở đích và các dòng bị từ chối kèm lý do.</li>
+<li>Ghi chú quyết định một đoạn về CDP đóng gói so với composable cho một công ty giả định.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

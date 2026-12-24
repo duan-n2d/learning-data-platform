@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reverse ETL, Operational Analytics, and CDPs | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Push governed warehouse and lakehouse data into operational tools safely, and compare reverse ETL platforms with customer data platforms." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/reverse-etl-and-activation.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="reverse-etl-operational-analytics-and-cdps">Reverse ETL, Operational Analytics, and CDPs<a class="headerlink" href="#reverse-etl-operational-analytics-and-cdps" title="Permanent link">&para;</a></h1>
+<p>Dashboards inform; operational tools act. A support agent sees a customer's lifetime value in the help desk, a sales rep sees product usage in the CRM, a marketing tool receives an audience of lapsed buyers. Getting modeled data from the analytical platform into those tools is called <strong>reverse ETL</strong> or <strong>data activation</strong>. It turns your marts into inputs for live business processes, so the reliability bar goes up.</p>
+<p>Assumption used in examples: a mart <code>analytics.customer_360</code> with one row per customer (<code>customer_id</code>, <code>email</code>, <code>lifetime_paid_revenue_usd</code>, <code>last_paid_at</code>, <code>region</code>, <code>marketing_consent</code>), rebuilt daily.</p>
+<h2 id="operational-analytics">Operational Analytics<a class="headerlink" href="#operational-analytics" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Operational analytics delivers metrics and attributes computed on the analytical platform to the tools frontline teams use every day — CRM, help desk, ad platforms, email tools, internal apps — so decisions happen inside the workflow rather than in a separate dashboard.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>Model the operational dataset in the warehouse or lakehouse with a stable key and grain.</li>
+<li>Map columns to fields in the destination (for example <code>lifetime_paid_revenue_usd</code> → a custom CRM field).</li>
+<li>Sync on a schedule or after the upstream pipeline publishes, sending only changed rows.</li>
+<li>Monitor delivery, rejections, and drift between source and destination.</li>
+</ol>
+<p>The main tools are reverse ETL platforms (below), custom sync jobs, analytics APIs that applications call on demand, and CDPs.</p>
+<p><strong>Concrete example (illustrative sync model).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Model for a CRM sync: one row per customer, only fields the CRM owner approved</span>
+<span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span>customer_id,<span style="color: #bbbbbb">                                   </span><span style="color: #3D7B7B; font-style: italic">-- sync key</span>
+<span style="color: #bbbbbb">  </span>email,
+<span style="color: #bbbbbb">  </span>round(lifetime_paid_revenue_usd,<span style="color: #bbbbbb"> </span><span style="color: #666666">2</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>ltv_usd,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">case</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">when</span><span style="color: #bbbbbb"> </span>last_paid_at<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">current_date</span><span style="color: #bbbbbb"> </span><span style="color: #666666">-</span><span style="color: #bbbbbb"> </span><span style="color: #008000">interval</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;90&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">day</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">then</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;at_risk&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">else</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;active&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">end</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>health,
+<span style="color: #bbbbbb">  </span>region
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.customer_360
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>email<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">not</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong></p>
+<ul>
+<li><em>Field ownership conflict</em>: a sync overwrites a field that sales reps edit by hand.</li>
+<li><em>Stale action</em>: the sync runs before the daily build finishes and pushes yesterday's values.</li>
+<li><em>Silent rejections</em>: the destination API rejects rows (invalid email, field length) and nobody looks.</li>
+<li><em>Rate limits</em>: a full resync of millions of rows exceeds API quotas and takes days.</li>
+<li><em>Definition drift</em>: "health" in the CRM no longer matches the definition in the dashboard.</li>
+</ul>
+<p><strong>Validation.</strong> Reconcile counts and a sample of values between source and destination after each sync; alert on rejection rate above a threshold; record which fields each sync owns; trigger syncs from the orchestrator after data quality checks pass.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> The assistant answers "which customers are at risk?" from the same <code>customer_360</code> model and the same <code>health</code> definition the CRM receives. If the assistant ever proposes <em>writing</em> to an operational tool, that is an action, not an answer: route it through a reviewed sync with human approval, never through free-form tool calls.</p>
+<h2 id="hightouch">Hightouch<a class="headerlink" href="#hightouch" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Hightouch is a commercial data activation platform that started as a reverse ETL tool and now positions itself as a "composable CDP". It reads models from your warehouse or lakehouse engine and syncs them to hundreds of SaaS destinations.</p>
+<p><strong>How it works.</strong> You define a <strong>model</strong> (a SQL query, a table, or a dbt model) with a primary key. A <strong>sync</strong> maps model columns to destination fields and chooses a mode such as upsert, update-only, insert, or mirror (also deleting destination records that leave the model). Hightouch computes the difference since the last run so only changed rows are sent; it can keep that change-tracking state inside your warehouse. Additional features cover audience building for marketers, identity resolution, and event collection. It supports engines commonly used on lakehouses, such as Databricks, Snowflake, BigQuery, and Trino-compatible sources — check the current connector list for yours.</p>
+<p><strong>Concrete example (illustrative sync definition; not exact product syntax).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">model</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>crm_customer_health
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">source</span>:<span style="color: #bbbbbb"> </span>warehouse_prod
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">sql_file</span>:<span style="color: #bbbbbb"> </span>models/crm_customer_health.sql
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">primary_key</span>:<span style="color: #bbbbbb"> </span>customer_id
+<span style="color: #008000; font-weight: bold">sync</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">destination</span>:<span style="color: #bbbbbb"> </span>salesforce_prod
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">object</span>:<span style="color: #bbbbbb"> </span>Contact
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">mode</span>:<span style="color: #bbbbbb"> </span>update_only<span style="color: #bbbbbb">               </span><span style="color: #3D7B7B; font-style: italic"># never create contacts; sales owns creation</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">match</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> source</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">email</span>,<span style="color: #008000; font-weight: bold"> destination</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">Email</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">fields</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">ltv_usd</span>:<span style="color: #bbbbbb"> </span>LTV_USD__c
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">health</span>:<span style="color: #bbbbbb"> </span>Customer_Health__c
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">schedule</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> trigger</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">after_dbt_job</span>,<span style="color: #008000; font-weight: bold"> job</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">daily_marts</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">on_failure</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> alert</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;#data-activation&quot;</span>,<span style="color: #008000; font-weight: bold"> reject_threshold_pct</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">2</span><span style="color: #bbbbbb"> </span>}
+</code></pre></div>
+
+<p><strong>Failure modes and validation.</strong> Same as operational analytics, plus: mirror mode deleting records when an upstream filter bug empties the model. Guard with a minimum-row-count check before the sync, and prefer update-only until ownership is clear.</p>
+<h2 id="census">Census<a class="headerlink" href="#census" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Census is a reverse ETL and data activation tool with a similar model-and-sync design. Fivetran acquired Census in 2025 and now offers its capability as part of the Fivetran platform (branded as activations), pairing ingestion (source → warehouse) and activation (warehouse → apps) in one vendor. Check current naming and packaging before planning a purchase.</p>
+<p><strong>How it works.</strong> You register a warehouse or lakehouse connection, define models or use dbt models, and create syncs with a sync key and behavior (for example update-or-create, update-only, or mirror). Census computes diffs between runs, reports per-record rejections, and can trigger syncs via API or after upstream jobs.</p>
+<p><strong>Concrete example (illustrative orchestration trigger).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Airflow task that runs only after marts and quality checks succeed</span>
+<span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">airflow.decorators</span> <span style="color: #008000; font-weight: bold">import</span> task
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">requests</span>
+
+<span style="color: #AA22FF">@task</span>(retries<span style="color: #666666">=2</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">trigger_activation_sync</span>(sync_id: <span style="color: #008000">str</span>) <span style="color: #666666">-&gt;</span> <span style="color: #008000">str</span>:
+    resp <span style="color: #666666">=</span> requests<span style="color: #666666">.</span>post(
+        <span style="color: #BA2121">f&quot;</span><span style="color: #A45A77; font-weight: bold">{</span>ACTIVATION_API<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">/syncs/</span><span style="color: #A45A77; font-weight: bold">{</span>sync_id<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">/trigger&quot;</span>,   <span style="color: #3D7B7B; font-style: italic"># illustrative endpoint</span>
+        headers<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;Authorization&quot;</span>: <span style="color: #BA2121">f&quot;Bearer </span><span style="color: #A45A77; font-weight: bold">{</span>ACTIVATION_TOKEN<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">&quot;</span>},
+        timeout<span style="color: #666666">=30</span>,
+    )
+    resp<span style="color: #666666">.</span>raise_for_status()
+    <span style="color: #008000; font-weight: bold">return</span> resp<span style="color: #666666">.</span>json()[<span style="color: #BA2121">&quot;sync_run_id&quot;</span>]
+</code></pre></div>
+
+<p><strong>Failure modes and validation.</strong> Triggering by fixed clock instead of upstream success; retrying a trigger that already started a run (check for an in-progress run first); losing per-record rejection details. Store the sync run ID in your run log and reconcile rejections daily.</p>
+<p><strong>Hightouch vs Census.</strong> Both cover the core reverse ETL pattern well; the differences are in destination coverage, audience and identity features, pricing, and — after the acquisition — whether consolidating with your ingestion vendor helps or creates lock-in. Run a proof of concept with your own highest-risk destination.</p>
+<h2 id="customer-data-platform-cdp">Customer Data Platform (CDP)<a class="headerlink" href="#customer-data-platform-cdp" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> A customer data platform builds unified customer profiles from many sources — web and app events, CRM, support, purchases — and makes those profiles and audiences available to marketing and service tools.</p>
+<p><strong>How it works.</strong> Core functions are event collection, <strong>identity resolution</strong> (deciding that a cookie ID, an email, and a CRM contact are one person, using deterministic rules or probabilistic matching), profile unification, audience segmentation, consent management, and activation to destinations.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Packaged CDP</th>
+<th>Composable CDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where data lives</td>
+<td>Vendor's own store</td>
+<td>Your warehouse or lakehouse</td>
+</tr>
+<tr>
+<td>Identity resolution</td>
+<td>Vendor-managed</td>
+<td>Your models or the activation tool's feature</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>Fast start, marketer-friendly UI, real-time features</td>
+<td>One source of truth, reuse of governed models, no extra copy</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>Second copy of customer data with its own definitions</td>
+<td>Requires data engineering capacity and good models</td>
+</tr>
+</tbody>
+</table>
+<p>Examples of packaged CDPs include Twilio Segment, Salesforce Data Cloud, and Adobe Real-Time CDP. A composable CDP combines your platform with tools such as Hightouch or Census.</p>
+<p><strong>Concrete example (illustrative deterministic identity rule).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Link identifiers that share a verified email; one stable person_id per cluster</span>
+<span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">coalesce</span>(<span style="color: #008000; font-weight: bold">c</span>.customer_id,<span style="color: #bbbbbb"> </span>w.anonymous_id)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>identifier,
+<span style="color: #bbbbbb">  </span>md5(<span style="color: #008000; font-weight: bold">lower</span>(<span style="color: #008000; font-weight: bold">trim</span>(<span style="color: #008000; font-weight: bold">coalesce</span>(<span style="color: #008000; font-weight: bold">c</span>.email,<span style="color: #bbbbbb"> </span>w.login_email))))<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>person_id
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>staging.crm_contacts<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>
+<span style="color: #008000; font-weight: bold">full</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">outer</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>staging.web_logins<span style="color: #bbbbbb"> </span>w
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">lower</span>(<span style="color: #008000; font-weight: bold">trim</span>(<span style="color: #008000; font-weight: bold">c</span>.email))<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">lower</span>(<span style="color: #008000; font-weight: bold">trim</span>(w.login_email))
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">coalesce</span>(<span style="color: #008000; font-weight: bold">c</span>.email,<span style="color: #bbbbbb"> </span>w.login_email)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">not</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span>
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Over-merging (shared family or work emails collapse different people into one profile); under-merging (duplicate profiles); activating people who withdrew consent; regulatory exposure from copying personal data into many tools.</p>
+<p><strong>Validation.</strong> Measure merge rates and inspect samples of the largest clusters; test consent filters with fixture customers who opted out; keep an audit trail of which audience went to which destination when.</p>
+<p><strong>Connection to the governed analytics assistant.</strong> Customer-level profiles are sensitive. The assistant should answer aggregate questions about segments by default and only expose individual profiles to users whose role allows it, with every lookup logged.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Build <code>customer_360</code> from your Project 1 marts with grain, key, and owner documented.</li>
+<li>Write a sync model for a mock CRM (a local PostgreSQL table or a JSON file works) and implement an idempotent upsert job keyed on <code>customer_id</code>.</li>
+<li>Add a pre-sync guard: abort if the model row count drops more than 20% versus the previous run.</li>
+<li>Inject three bad rows (null email, duplicate key, overlong field) and show how each is rejected and reported.</li>
+<li>Write a field-ownership table: which fields the sync owns and which humans own.</li>
+</ol>
+<p><strong>Completion criteria.</strong></p>
+<ul>
+<li>Running the sync twice produces no duplicate or changed records in the destination.</li>
+<li>The row-count guard blocks a deliberately emptied model.</li>
+<li>A reconciliation report lists source count, destination count, and rejected rows with reasons.</li>
+<li>A one-paragraph decision note on packaged versus composable CDP for a hypothetical company.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

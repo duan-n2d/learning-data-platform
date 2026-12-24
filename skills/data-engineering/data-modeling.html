@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analytics Data Modeling | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Design facts, dimensions, grains, and history for reliable analytics." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/data-modeling.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="analytics-data-modeling">Analytics Data Modeling<a class="headerlink" href="#analytics-data-modeling" title="Permanent link">&para;</a></h1>
+<p>A good analytical model makes the meaning and grain of data obvious. It is not just a set of tables that happens to answer today's dashboard question.</p>
+<h2 id="start-with-grain">Start with grain<a class="headerlink" href="#start-with-grain" title="Permanent link">&para;</a></h2>
+<p>Write one sentence describing what one row represents before choosing columns. Examples:</p>
+<ul>
+<li>One row per order line as recorded by the source.</li>
+<li>One row per customer per calendar day with at least one qualifying activity.</li>
+<li>One row per account balance snapshot at the end of each UTC day.</li>
+</ul>
+<p>The grain determines which measures can be safely aggregated and which joins preserve meaning. A primary key should identify one row at that grain; if it does not, explain the composite key or deduplication rule.</p>
+<h2 id="facts-and-dimensions">Facts and dimensions<a class="headerlink" href="#facts-and-dimensions" title="Permanent link">&para;</a></h2>
+<p>A fact table records events or periodic measurements. A dimension describes the context in which facts occurred.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Example grain</th>
+<th>Typical contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fct_order_lines</code></td>
+<td>One row per order line</td>
+<td>Quantity, gross amount, discount, event timestamps</td>
+</tr>
+<tr>
+<td><code>fct_daily_inventory</code></td>
+<td>One row per product, location, and day</td>
+<td>On-hand quantity, reserved quantity</td>
+</tr>
+<tr>
+<td><code>dim_customer</code></td>
+<td>One row per customer version</td>
+<td>Segment, region, account status</td>
+</tr>
+<tr>
+<td><code>dim_date</code></td>
+<td>One row per calendar date</td>
+<td>Week, month, fiscal period, holiday flags</td>
+</tr>
+</tbody>
+</table>
+<p>Use surrogate keys when warehouse identity differs from source identity or when history must be retained. Keep source keys for traceability. Avoid storing descriptive attributes redundantly in every fact unless there is a deliberate performance or snapshotting reason.</p>
+<h2 id="slowly-changing-attributes">Slowly changing attributes<a class="headerlink" href="#slowly-changing-attributes" title="Permanent link">&para;</a></h2>
+<p>For a Type 1 change, overwrite an attribute when historical values are not needed. For a Type 2 change, keep versions with <code>valid_from</code>, <code>valid_to</code>, and an <code>is_current</code> flag. Facts must join to the dimension version valid at the event time when historical reporting depends on the attribute as it was then.</p>
+<p>Define timezone and interval boundaries explicitly. A common convention is half-open validity intervals: <code>valid_from &lt;= event_time AND event_time &lt; valid_to</code>. This avoids overlapping adjacent versions.</p>
+<h2 id="join-safety">Join safety<a class="headerlink" href="#join-safety" title="Permanent link">&para;</a></h2>
+<p>Before a join, state the grain on both sides and expected cardinality. A one-to-many join can multiply fact rows; aggregate the many-side to the target grain first when appropriate. For many-to-many relationships, use an explicit bridge and define allocation behavior if measures are distributed across the relationship.</p>
+<h2 id="modeling-levels-and-erds">Modeling levels and ERDs<a class="headerlink" href="#modeling-levels-and-erds" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A <strong>conceptual model</strong> names business concepts and how they relate, without committing to storage details.</li>
+<li>A <strong>logical model</strong> defines entities, attributes, identifiers, and relationship cardinality.</li>
+<li>A <strong>physical model</strong> maps those decisions to tables, columns, types, keys, partitions, and engine-specific constraints.</li>
+</ul>
+<p>An entity-relationship diagram (ERD) is useful only when its entity definitions and cardinalities are clear. Mark optional relationships, identifying keys, and the grain of event entities. Use the conceptual model to resolve business meaning before optimizing the physical schema.</p>
+<h2 id="modeling-levels-across-the-pipeline">Modeling levels across the pipeline<a class="headerlink" href="#modeling-levels-across-the-pipeline" title="Permanent link">&para;</a></h2>
+<p>The conceptual/logical/physical axis above is about how committed a model is to implementation detail. A second, complementary axis is about <em>where in the data lifecycle</em> a modeling decision is made. The same business entity is reasonably modeled differently at each stage, and that is not a contradiction to resolve — it reflects a different audience and a different concern at each point:</p>
+<ul>
+<li><strong>Source database schema</strong>: owned by the application team, optimized for transactional correctness and single-row writes. Analytics teams rarely control it and should treat it as an external contract that can change without notice.</li>
+<li><strong>Integration / staging layer</strong>: standardizes types, names, and keys across sources before any business logic runs. Usually close to the source grain, with light typing, renaming, and deduplication.</li>
+<li><strong>ETL / transformation layer</strong>: modeled around the transformation steps themselves. Intermediate tables here exist to make a pipeline testable and debuggable, not to be queried directly by business consumers.</li>
+<li><strong>Warehouse / dimensional schema</strong>: modeled for conformed, auditable reporting — the facts and dimensions described above.</li>
+<li><strong>BI / presentation layer</strong>: modeled for how people explore it, often a further-denormalized or semantically labeled view (a single wide table, or a semantic layer's metric definitions) that trades some flexibility for discoverability.</li>
+<li><strong>ML feature-engineering layer</strong>: modeled around point-in-time correctness between training and serving. The main failure mode here is leakage of information from the future into a training row, which is a different problem from a dimensional join getting the grain wrong, even though both are "modeling mistakes."</li>
+</ul>
+<p>Use this lifecycle axis to ask "where does this decision live and who consumes it," and the conceptual/logical/physical axis to ask "how committed is this decision to implementation detail." A single physical warehouse table can still be described at a conceptual, logical, or physical level of detail; the two axes describe different things and are meant to be used together, not in place of each other.</p>
+<h2 id="normalization-and-denormalization">Normalization and denormalization<a class="headerlink" href="#normalization-and-denormalization" title="Permanent link">&para;</a></h2>
+<p>Normalization separates facts that belong to different entities and reduces update anomalies in operational systems. First, second, and third normal form are useful ways to reason about repeating groups and dependencies; they are not a requirement to split every analytical model into the maximum number of tables.</p>
+<p>Analytical marts often denormalize dimensions or precompute derived values to make common access patterns easier and more consistent. Denormalization adds duplicated state that needs a clear owner, refresh strategy, and reconciliation. Choose based on workload and semantics rather than treating either style as universally correct.</p>
+<h2 id="dimensional-planning-and-data-vault">Dimensional planning and Data Vault<a class="headerlink" href="#dimensional-planning-and-data-vault" title="Permanent link">&para;</a></h2>
+<p>A bus matrix lists business processes against shared dimensions. It helps teams agree which dimensions, such as date, customer, product, or location, should be conformed across facts before building many independent marts.</p>
+<p>Dimensional modeling is effective for stable, decision-oriented analytics. Data Vault separates business keys and relationships into hubs and links, with satellites retaining descriptive history and source context. It can help integrate many changing sources and preserve auditability, but it introduces more structures and transformations. Choose it when source integration and historical traceability justify the complexity; it is not automatically a better reporting model. Some platforms use a historized integration layer and publish dimensional marts for consumption.</p>
+<h2 id="other-modeling-approaches">Other modeling approaches<a class="headerlink" href="#other-modeling-approaches" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Inmon-style enterprise modeling</strong> commonly integrates an enterprise-wide, normalized warehouse before publishing downstream marts. It emphasizes shared consistency but may require more upfront coordination and design.</li>
+<li><strong>Kimball-style dimensional modeling</strong> builds around business processes, facts, and conformed dimensions, often delivering usable marts incrementally. A bus matrix helps keep those marts consistent.</li>
+</ul>
+<p>Anchor Modeling and Activity Schema design are worth a closer look because each has specific vocabulary that is easy to misuse without seeing the named parts.</p>
+<h3 id="anchor-modeling-vocabulary">Anchor Modeling vocabulary<a class="headerlink" href="#anchor-modeling-vocabulary" title="Permanent link">&para;</a></h3>
+<p>Anchor Modeling is a historized relational approach that separates stable identities from changing attributes and relationships, using four named kinds of tables:</p>
+<ul>
+<li><strong>Anchors</strong> hold only an identity — a surrogate key and nothing else, similar to a hub in Data Vault. An <code>Anchor_Customer</code> table has no descriptive columns at all, only the key and metadata about when the row was created.</li>
+<li><strong>Attributes</strong> hold one time-versioned property per table, each keyed back to its anchor. A customer's email and a customer's segment live in two separate attribute tables, so one can carry history independently of the other instead of forcing every attribute to version together.</li>
+<li><strong>Ties</strong> record relationships between anchors — the equivalent of a link table in Data Vault — and can themselves be time-versioned when the relationship changes over time (for example, which sales rep owns an account).</li>
+<li><strong>Knots</strong> hold small, reusable, low-cardinality lookup values, such as a status code or a country, shared across multiple anchors so the same code list is not duplicated per entity.</li>
+</ul>
+<p><strong>Example (illustrative).</strong> A <code>Customer</code> anchor with <code>Email</code> and <code>Segment</code> attribute tables and a <code>Country</code> knot means a segment change writes a new row to the segment attribute table only; the email attribute table, the anchor, and the country knot are untouched.</p>
+<p><strong>Failure mode.</strong> Splitting every attribute into its own table makes schema changes additive — add a table rather than alter one — but a simple "show me this customer" query now joins across many tables. Most Anchor Modeling implementations generate wide reporting views on top specifically to hide this from downstream consumers; querying the anchor structure directly in a BI tool is a common adoption mistake.</p>
+<h3 id="activity-schema-design-philosophy">Activity Schema design philosophy<a class="headerlink" href="#activity-schema-design-philosophy" title="Permanent link">&para;</a></h3>
+<p>Activity Schema design (closely associated with the Narrator / "activity schema" approach popularized by Ahmed Elsamadisi) starts from a different assumption than dimensional modeling: instead of splitting an event into facts and dimensions that are joined back together at query time, every event the business cares about is appended as one row to a single wide table, usually called an <strong>activity stream</strong>. Each row already carries the actor, the activity, the timestamp, and whatever feature columns that activity needs, so most "how many customers did X" or "time between X and Y" questions can be answered by filtering and self-joining that one table rather than assembling a star schema.</p>
+<p>Two design rules carry most of the benefit:</p>
+<ul>
+<li><strong>One canonical definition per activity.</strong> "Placed an order" is defined once, in one place, and every team reads from that same definition instead of writing their own SQL for what counts as an order. This is what makes the resulting metrics shareable and comparable across a team — nobody quietly redefines the same activity with a slightly different filter.</li>
+<li><strong>No required joins for most analysis.</strong> Because the grain is "one activity occurrence," a large share of funnel, retention, and time-between-events analysis only needs to read and self-join the activity stream, not navigate a bus matrix of conformed dimensions.</li>
+</ul>
+<p><strong>Failure modes.</strong> A current-state snapshot (for example, "customer's plan today") still has to be derived from the activity history when a consumer needs one — the activity stream does not remove the need for derived state described earlier in this page. A single wide table can also accumulate a very large number of sparse feature columns if every activity's attributes are kept on the same row; that cost is traded against the simplicity of not joining, and should be weighed deliberately rather than assumed away.</p>
+<p>These are design families, not competing laws. A platform may use a normalized integration layer, historized structures, and dimensional serving marts for different needs. Choose the simplest approach that supports integration, history, change, and consumption requirements.</p>
+<h2 id="master-and-reference-data">Master and reference data<a class="headerlink" href="#master-and-reference-data" title="Permanent link">&para;</a></h2>
+<p>Master data describes shared business entities such as customer or product; reference data provides controlled values such as country codes or statuses. Identify authoritative sources, cross-system keys, match/merge rules, and conflict ownership. Preserve source identifiers and history so a unified entity does not erase provenance.</p>
+<h2 id="practical-review-checklist">Practical review checklist<a class="headerlink" href="#practical-review-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] Every model has a grain statement and stable key.</li>
+<li>[ ] Measures are classified as additive, semi-additive, or non-additive.</li>
+<li>[ ] Timestamps include timezone and business-date rules.</li>
+<li>[ ] History behavior is intentional for changing attributes.</li>
+<li>[ ] Join keys and cardinality are tested.</li>
+<li>[ ] Null, unknown, and late-arriving records have documented treatment.</li>
+<li>[ ] Conceptual, logical, and physical decisions are separated and reviewed at the appropriate level.</li>
+<li>[ ] Normalization or denormalization is justified by update behavior and consumer workload.</li>
+<li>[ ] Shared dimensions and master/reference identifiers have clear ownership.</li>
+</ul>
+<h2 id="data-engineering-approaches-a-consolidated-checklist">Data engineering approaches: a consolidated checklist<a class="headerlink" href="#data-engineering-approaches-a-consolidated-checklist" title="Permanent link">&para;</a></h2>
+<p>Modeling decisions do not stand alone; they interact with ingestion, orchestration, and governance practices covered elsewhere in this roadmap. The checklist below collects those practices into one cross-check to run alongside the modeling-specific checklist above. Each item links to the page that covers it in depth rather than re-explaining it here.</p>
+<ul>
+<li>[ ] <strong>Land raw before you model.</strong> Prefer a lake / raw-zone-first landing so a modeling mistake can be recomputed from an unmodified copy of the source instead of being baked in permanently. See <a href="storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a> and <a href="platform-architecture-and-lifecycle.html">Platform Architecture and Lifecycle</a>.</li>
+<li>[ ] <strong>Make transformations idempotent.</strong> Re-running a modeling pipeline should produce the same result, not duplicate or drift, especially after a retry or backfill. See <a href="orchestration.html">Pipeline Orchestration</a>.</li>
+<li>[ ] <strong>Prefer stable business/natural keys for joins</strong> where they are genuinely stable, rather than inventing a surrogate key before you know whether source identity is reliable. Introduce a surrogate key once history or cross-system identity actually requires one — see "Facts and dimensions" above.</li>
+<li>[ ] <strong>Keep pipelines declarative where possible</strong>, describing desired outputs and dependencies rather than imperative step-by-step control flow, so dependency and backfill logic stays in the orchestrator rather than scattered across scripts. See <a href="orchestration.html">Pipeline Orchestration</a>.</li>
+<li>[ ] <strong>Centralize metadata in a catalog</strong> so table identity, schema, ownership, and lineage are discoverable instead of tribal knowledge spread across teams. See <a href="metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>.</li>
+<li>[ ] <strong>Avoid in-place ALTER DDL on production tables.</strong> Prefer additive, versioned schema changes, or a table format's own schema-evolution feature, over altering a live table's shape underneath running consumers. See <a href="storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>.</li>
+</ul>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Model a subscription business with subscriptions, invoices, invoice lines, customers, and plans. State each table's grain, identify a metric that would be double-counted by a naive join, and choose which customer attributes need historical versions.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

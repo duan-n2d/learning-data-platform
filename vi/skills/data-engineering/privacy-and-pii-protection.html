@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quyền riêng tư và bảo vệ PII | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Tìm và bảo vệ dữ liệu cá nhân, đáp ứng nghĩa vụ GDPR và CCPA kể cả xóa thật sự trong Iceberg, và chọn giữa tokenization, anonymization và differential privacy." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/privacy-and-pii-protection.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="quyen-rieng-tu-va-bao-ve-pii">Quyền riêng tư và bảo vệ PII<a class="headerlink" href="#quyen-rieng-tu-va-bao-ve-pii" title="Permanent link">&para;</a></h1>
+<p>Quyền riêng tư là việc sử dụng dữ liệu cá nhân hợp pháp, cho mục đích đã nêu, không thu thập nhiều hơn và không lưu lâu hơn mức cần thiết, đồng thời tôn trọng quyền của những người mà dữ liệu mô tả. Kiểm soát bảo mật (truy cập, mã hóa) là cần thiết cho quyền riêng tư nhưng chưa đủ: một bảng được bảo mật hoàn hảo vẫn có thể bị dùng cho mục đích mà không ai đồng ý.</p>
+<p>Trang này là hướng dẫn kỹ thuật, <strong>không phải tư vấn pháp lý</strong>. Luật khác nhau theo khu vực pháp lý và thay đổi theo thời gian; hãy xác nhận nghĩa vụ với team quyền riêng tư hoặc pháp chế. Giả định cho các ví dụ: lakehouse Iceberg với các lớp raw, staging và mart, Spark cho các thủ tục bảo trì, và một trợ lý Text2SQL trên các mart đã tuyển chọn.</p>
+<h2 id="pii">PII<a class="headerlink" href="#pii" title="Permanent link">&para;</a></h2>
+<p>Thông tin nhận dạng cá nhân (PII) là mọi dữ liệu có thể nhận diện một người cụ thể, trực tiếp (tên, email, số định danh quốc gia, số điện thoại) hoặc gián tiếp khi kết hợp với dữ liệu khác (mã bưu chính + ngày sinh + giới tính, ID thiết bị, vị trí chính xác, ghi chú dạng văn bản tự do). GDPR dùng khái niệm rộng hơn là <em>dữ liệu cá nhân (personal data)</em>, bao gồm cả định danh trực tuyến và ID bí danh có thể liên kết ngược tới một người.</p>
+<p><strong>Cách tìm.</strong> Kết hợp (1) phân loại do producer khai báo trong contract, (2) quét tự động tên cột, mẫu giá trị và nội dung mẫu, và (3) rà soát trường văn bản tự do, payload JSON, log và file nơi PII hay ẩn nấp. Ghi kết quả thành tag trong catalog để chính sách có thể gắn vào (xem <a href="governance-and-data-products.html#data-classification">Data Classification</a>).</p>
+<p><strong>Ví dụ (minh họa câu quét giá trị giống email trong cột không ngờ tới):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;support_tickets.body&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">location</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>hits
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>staging.support_tickets
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>regexp_like(body,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}&#39;</span>);
+</code></pre></div>
+
+<p><strong>Cách xóa thật sự trong Iceberg.</strong> Một lệnh <code>DELETE</code> trong Iceberg tạo snapshot mới; các snapshot cũ vẫn tham chiếu tới file dữ liệu chứa dòng đã xóa, nên time travel vẫn đọc được chúng. Với merge-on-read, các dòng còn nằm vật lý trong file dữ liệu cho tới khi compaction. Vì vậy một lần xóa hoàn chỉnh cần nhiều bước:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- 1. Xóa logic (Spark SQL).</span>
+<span style="color: #008000; font-weight: bold">delete</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>lake.crm.customers<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;C-1042&#39;</span>;
+<span style="color: #008000; font-weight: bold">delete</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>lake.analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;C-1042&#39;</span>;
+
+<span style="color: #3D7B7B; font-style: italic">-- 2. Ghi lại file dữ liệu để áp dụng các delete file của merge-on-read.</span>
+<span style="color: #008000; font-weight: bold">call</span><span style="color: #bbbbbb"> </span>lake.<span style="color: #008000; font-weight: bold">system</span>.rewrite_data_files(<span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;crm.customers&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">options</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">map</span>(<span style="color: #BA2121">&#39;delete-file-threshold&#39;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;1&#39;</span>));
+
+<span style="color: #3D7B7B; font-style: italic">-- 3. Expire các snapshot còn tham chiếu tới file cũ (tuân theo chính sách lưu giữ của bạn).</span>
+<span style="color: #008000; font-weight: bold">call</span><span style="color: #bbbbbb"> </span>lake.<span style="color: #008000; font-weight: bold">system</span>.expire_snapshots(<span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;crm.customers&#39;</span>,<span style="color: #bbbbbb"> </span>older_than<span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">timestamp</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-11-17 00:00:00&#39;</span>,<span style="color: #bbbbbb"> </span>retain_last<span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span>);
+
+<span style="color: #3D7B7B; font-style: italic">-- 4. Xóa các file không còn được metadata nào tham chiếu.</span>
+<span style="color: #008000; font-weight: bold">call</span><span style="color: #bbbbbb"> </span>lake.<span style="color: #008000; font-weight: bold">system</span>.remove_orphan_files(<span style="color: #008000; font-weight: bold">table</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;crm.customers&#39;</span>);
+</code></pre></div>
+
+<p>Sau đó xử lý các bản sao bên ngoài bảng: file landing raw, bản sao lưu, extract downstream, cache, search index và vector index, và log. Chỉ mang tính minh họa; hãy kiểm tra tùy chọn thủ tục cho phiên bản Iceberg của bạn và thử trên bản sao trước.</p>
+<p><strong>Lỗi thường gặp.</strong> PII trong văn bản tự do hoặc JSON mà công cụ quét tên cột bỏ sót; xóa ở mart nhưng không xóa ở file raw; lưu snapshot 90 ngày âm thầm giữ lại dữ liệu đã xóa; PII bị gửi tới LLM bên ngoài trong prompt hoặc lưu trong log của trợ lý.</p>
+<p><strong>Kiểm chứng.</strong> Sau một lần xóa, tìm định danh của chủ thể trong mọi lớp và index, bao gồm time travel về snapshot cũ nhất còn giữ, và lưu lại bằng chứng.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Giữ PII ngoài ngữ cảnh schema mặc định của trợ lý và ngoài log prompt; điều hướng câu hỏi cần dữ liệu cá nhân sang một đường đã được duyệt và có audit.</p>
+<h2 id="data-privacy">Data Privacy<a class="headerlink" href="#data-privacy" title="Permanent link">&para;</a></h2>
+<p>Quyền riêng tư dữ liệu là kỷ luật xử lý dữ liệu cá nhân theo quyền của cá nhân và nghĩa vụ pháp lý của tổ chức: có cơ sở pháp lý hoặc sự đồng ý để xử lý, giới hạn mục đích, tối thiểu hóa dữ liệu, chính xác, giới hạn lưu trữ, bảo mật và minh bạch.</p>
+<p><strong>Cách vận hành theo góc nhìn kỹ thuật.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nguyên tắc</th>
+<th>Biện pháp kỹ thuật</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giới hạn mục đích</td>
+<td>Ghi mục đích cho từng dataset; hạn chế truy cập theo mục đích, không chỉ theo team</td>
+</tr>
+<tr>
+<td>Tối thiểu hóa</td>
+<td>Không nạp cột mà không use case nào cần; bỏ hoặc hash định danh sớm</td>
+</tr>
+<tr>
+<td>Giới hạn lưu trữ</td>
+<td>Retention job cho từng bảng và lớp, gồm cả expire snapshot</td>
+</tr>
+<tr>
+<td>Xử lý quyền</td>
+<td>Chỉ mục chủ thể tìm kiếm được, workflow xóa và xuất dữ liệu, bằng chứng</td>
+</tr>
+<tr>
+<td>Minh bạch</td>
+<td>Catalog ghi lại dữ liệu cá nhân nào tồn tại và vì sao</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ví dụ (minh họa bản ghi quyền riêng tư của dataset):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">dataset</span>:<span style="color: #bbbbbb"> </span>crm.customers
+<span style="color: #008000; font-weight: bold">personal_data</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">name</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">email</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">phone</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">address</span>]
+<span style="color: #008000; font-weight: bold">purpose</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">order fulfilment</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">customer support</span>]
+<span style="color: #008000; font-weight: bold">lawful_basis</span>:<span style="color: #bbbbbb"> </span>contract
+<span style="color: #008000; font-weight: bold">retention</span>:<span style="color: #bbbbbb"> </span>3 years after last order, then delete
+<span style="color: #008000; font-weight: bold">subject_key</span>:<span style="color: #bbbbbb"> </span>customer_id
+<span style="color: #008000; font-weight: bold">processors</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">email-service-vendor</span>]
+</code></pre></div>
+
+<p><strong>Lỗi thường gặp.</strong> Tái sử dụng cho phân tích với mục đích mới mà không rà soát; khóa chủ thể không nhất quán giữa các hệ thống nên không đáp ứng yêu cầu đầy đủ được; cấu hình lưu giữ trong warehouse nhưng không trên object storage.</p>
+<p><strong>Kiểm chứng.</strong> Với một chủ thể thử nghiệm, chạy yêu cầu truy cập và xóa từ đầu đến cuối, đo mức đầy đủ và thời gian.</p>
+<h2 id="data-privacy-by-design">Data Privacy by Design<a class="headerlink" href="#data-privacy-by-design" title="Permanent link">&para;</a></h2>
+<p>Privacy by design nghĩa là xây dựng biện pháp bảo vệ quyền riêng tư vào hệ thống ngay từ quyết định thiết kế đầu tiên thay vì bổ sung sau khi ra mắt. Khung của Ann Cavoukian mô tả bảy nguyên tắc, và Điều 25 GDPR biến "data protection by design and by default" thành nghĩa vụ pháp lý tại EU.</p>
+<p>Bảy nguyên tắc, chuyển thành thực hành trên nền tảng dữ liệu:</p>
+<ol>
+<li><strong>Chủ động, không bị động:</strong> đưa bước rà soát quyền riêng tư vào tài liệu thiết kế cho pipeline mới.</li>
+<li><strong>Quyền riêng tư là thiết lập mặc định:</strong> cột mới bị hạn chế cho tới khi được phân loại; người dùng mới không có quyền vào dữ liệu cá nhân.</li>
+<li><strong>Quyền riêng tư gắn vào thiết kế:</strong> đặt bí danh (pseudonymise) ngay khi ingestion; xây đường xóa trước khi ra mắt.</li>
+<li><strong>Đầy đủ chức năng (cùng có lợi):</strong> cung cấp mart tổng hợp hoặc đã tokenize để phân tích vẫn hoạt động mà không cần định danh thô.</li>
+<li><strong>Bảo mật đầu-cuối:</strong> bảo vệ dữ liệu suốt vòng đời, từ thu thập tới xóa, gồm cả bản sao lưu.</li>
+<li><strong>Hiển thị và minh bạch:</strong> ghi lại việc xử lý trong catalog và giúp nó audit được.</li>
+<li><strong>Tôn trọng quyền riêng tư của người dùng:</strong> thực hiện đồng ý và lựa chọn của họ nhanh chóng và đầy đủ.</li>
+</ol>
+<p><strong>Ví dụ (minh họa mục checklist thiết kế trong template PR của pipeline):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">- [ ]</span> New personal data fields listed and classified
+<span style="color: #008000; font-weight: bold">- [ ]</span> Purpose and lawful basis recorded in the dataset privacy record
+<span style="color: #008000; font-weight: bold">- [ ]</span> Default access: restricted; masking policy attached
+<span style="color: #008000; font-weight: bold">- [ ]</span> Deletion path tested for one subject across raw, staging, mart, index
+</code></pre></div>
+
+<p><strong>Lỗi thường gặp.</strong> Checklist được tick mà không có bằng chứng; "mặc định hạn chế" bị phá vỡ bởi grant cấp schema; rà soát quyền riêng tư sau khi dữ liệu đã chảy.</p>
+<p><strong>Kiểm chứng.</strong> Audit một mẫu pipeline gần đây để tìm bằng chứng cho checklist.</p>
+<h2 id="gdpr">GDPR<a class="headerlink" href="#gdpr" title="Permanent link">&para;</a></h2>
+<p>Quy định chung về bảo vệ dữ liệu (GDPR) là luật của Liên minh châu Âu điều chỉnh việc xử lý dữ liệu cá nhân của người ở EU (và EEA). Luật áp dụng cho tổ chức thành lập tại EU và cho tổ chức bên ngoài cung cấp hàng hóa, dịch vụ cho, hoặc giám sát hành vi của, người ở EU.</p>
+<p><strong>Yêu cầu đối với nền tảng dữ liệu, trên thực tế:</strong></p>
+<ul>
+<li>Cơ sở pháp lý cho từng mục đích xử lý (như đồng ý, hợp đồng, nghĩa vụ pháp lý hoặc lợi ích hợp pháp).</li>
+<li>Quyền của chủ thể dữ liệu: truy cập, sửa, xóa ("quyền được lãng quên"), hạn chế, chuyển dữ liệu và phản đối, thường phải đáp ứng trong vòng một tháng.</li>
+<li>Đánh giá tác động bảo vệ dữ liệu (DPIA) cho xử lý rủi ro cao, có thể gồm profiling quy mô lớn hoặc các use case AI.</li>
+<li>Hồ sơ hoạt động xử lý, hợp đồng với bên xử lý, và thông báo vi phạm cho cơ quan giám sát không chậm trễ quá mức và, nếu khả thi, trong vòng 72 giờ.</li>
+<li>Quy tắc chuyển dữ liệu cá nhân ra ngoài EEA, ảnh hưởng tới vị trí đặt bucket, bản sao và AI provider (data residency).</li>
+<li>Mức phạt có thể tới 20 triệu EUR hoặc 4% doanh thu toàn cầu hằng năm, tùy giá trị nào cao hơn, cho các vi phạm nghiêm trọng nhất.</li>
+</ul>
+<p><strong>Ví dụ (minh họa log yêu cầu xóa):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;request_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;DSR-2026-0815&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;type&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;erasure&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;subject_key&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;C-1042&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;received_at&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-11-02T09:14:00Z&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;systems&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;crm.customers&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;deleted+expired 2026-11-05&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;analytics.fct_orders&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;deleted+expired 2026-11-05&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;raw/crm/&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;files rewritten 2026-11-05&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;vector_index.support_docs&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;chunks removed 2026-11-06&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;backups&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;expire by 2026-12-05 per backup policy&quot;</span>
+<span style="color: #bbbbbb">  </span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;verified_by&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;privacy-ops&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;completed_at&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-11-06T16:30:00Z&quot;</span>
+}
+</code></pre></div>
+
+<p><strong>Lỗi thường gặp.</strong> Coi dữ liệu đã đặt bí danh là ngoài phạm vi (nó vẫn là dữ liệu cá nhân); bản sao hoặc xử lý AI ở khu vực không có cơ chế bảo vệ cho việc chuyển dữ liệu; xóa nhưng bỏ sót snapshot hoặc bản sao lưu.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Dùng quy trình xóa trong phần <a href="#pii">PII</a>, partition hoặc bucket theo khu vực khi cần data residency, và xác nhận nơi nhà cung cấp mô hình của trợ lý xử lý prompt.</p>
+<h2 id="ccpa">CCPA<a class="headerlink" href="#ccpa" title="Permanent link">&para;</a></h2>
+<p>Đạo luật Quyền riêng tư Người tiêu dùng California (CCPA), được sửa đổi bởi Đạo luật Quyền Riêng tư California (CPRA), trao cho cư dân California các quyền đối với thông tin cá nhân mà doanh nghiệp nắm giữ, nếu doanh nghiệp vượt ngưỡng về doanh thu hoặc khối lượng dữ liệu. Luật được thực thi bởi Cơ quan Bảo vệ Quyền riêng tư California và Tổng chưởng lý bang.</p>
+<p><strong>Các quyền chính của người tiêu dùng:</strong> được biết thông tin cá nhân nào được thu thập và được dùng, chia sẻ ra sao; được xóa; được sửa; được từ chối (opt out) việc <em>bán</em> hoặc <em>chia sẻ</em> (cho quảng cáo hành vi xuyên ngữ cảnh) thông tin cá nhân; được giới hạn việc sử dụng thông tin cá nhân nhạy cảm; và không bị phân biệt đối xử khi thực hiện các quyền này.</p>
+<p><strong>So sánh với GDPR.</strong> CCPA chủ yếu là mô hình opt-out cho việc bán và chia sẻ, trong khi GDPR yêu cầu cơ sở pháp lý trước khi xử lý. Định nghĩa, thời hạn và ngoại lệ khác nhau, nên cần cùng các năng lực nền tảng (chỉ mục chủ thể, xóa, xuất, cờ opt-out) nhưng cấu hình theo từng luật.</p>
+<p><strong>Ví dụ (minh họa cưỡng chế opt-out trong mart cấp dữ liệu cho đối tác quảng cáo):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">create</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">or</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">replace</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">view</span><span style="color: #bbbbbb"> </span>exports.ad_partner_audience<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.hashed_email,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.segment
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.dim_customer<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>
+<span style="color: #008000; font-weight: bold">left</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>privacy.consumer_preferences<span style="color: #bbbbbb"> </span>p<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>p.customer_id
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">coalesce</span>(p.opt_out_sale_share,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">false</span>)<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">false</span>;
+<span style="color: #3D7B7B; font-style: italic">-- Nhiều công ty áp dụng opt-out cho mọi khách hàng, không chỉ cư dân California,</span>
+<span style="color: #3D7B7B; font-style: italic">-- vì dữ liệu nơi cư trú không đáng tin cậy. Hãy quyết định điều này cùng team quyền riêng tư.</span>
+</code></pre></div>
+
+<p><strong>Lỗi thường gặp.</strong> Cờ opt-out được lưu nhưng không được join vào mọi bản xuất; coi "email đã hash" là không phải dữ liệu cá nhân dù nó được chia sẻ để khớp người dùng; yêu cầu xóa không được chuyển tới nhà cung cấp dịch vụ.</p>
+<p><strong>Kiểm chứng.</strong> Cho một người tiêu dùng thử nghiệm opt-out và xác nhận họ biến mất khỏi mọi bản xuất bán hoặc chia sẻ ở lần chạy kế tiếp.</p>
+<h2 id="data-tokenization">Data Tokenization<a class="headerlink" href="#data-tokenization" title="Permanent link">&para;</a></h2>
+<p>Tokenization thay một giá trị nhạy cảm (số thẻ, số định danh, email) bằng một token thay thế không mang ý nghĩa khai thác được. Ánh xạ giữa token và bản gốc được giữ trong một <strong>token vault</strong> riêng, được kiểm soát chặt, hoặc được suy ra bằng khóa trong các phương án <em>vaultless</em> như mã hóa giữ định dạng (ví dụ NIST FF1).</p>
+<p><strong>Cách hoạt động.</strong> Khi ingestion, dịch vụ tokenization nhận giá trị và trả về token. Token tất định (cùng đầu vào, cùng token) cho phép join và đếm giữa các bảng mà không lộ giá trị; token ngẫu nhiên an toàn hơn nhưng làm mất khả năng join. Detokenization là một đặc quyền riêng, có audit, chỉ cấp cho rất ít danh tính.</p>
+<p><strong>Ví dụ (minh họa):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Email gốc</th>
+<th>Token lưu trong lakehouse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maria@example.com</td>
+<td><code>tok_em_7Q2XK9</code></td>
+</tr>
+<tr>
+<td>tuan@example.com</td>
+<td><code>tok_em_P4R1ZB</code></td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Analyst đếm được số khách hàng phân biệt và join theo token mà không thấy email.</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #008000; font-weight: bold">distinct</span><span style="color: #bbbbbb"> </span>email_token)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.fct_orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>order_date<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;=</span><span style="color: #bbbbbb"> </span><span style="color: #008000">date</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-11-01&#39;</span>;
+</code></pre></div>
+
+<p><strong>So sánh với mã hóa và masking.</strong> Giá trị đã mã hóa có thể được giải mã bởi bất kỳ ai có khóa; token chỉ có thể đảo ngược qua dịch vụ vault. Masking thường tạo giá trị không thể đảo ngược và không nhằm mục đích join.</p>
+<p><strong>Lỗi thường gặp.</strong> Vault trở thành điểm lỗi duy nhất hoặc mục tiêu giá trị cao; token tất định cho phép liên kết giữa các dataset lẽ ra phải tách biệt (dùng miền token khác nhau cho từng mục đích); giá trị gốc lọt vào log trước khi được tokenize.</p>
+<p><strong>Kiểm chứng.</strong> Xác nhận giá trị thô không bao giờ xuất hiện trong storage landing hoặc log; kiểm thử rằng detokenization bị từ chối với vai trò analyst và được audit với vai trò được duyệt.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Định danh đã tokenize cho phép trợ lý trả lời "có bao nhiêu khách hàng phân biệt" mà mô hình không bao giờ thấy dữ liệu cá nhân.</p>
+<h2 id="data-anonymization">Data Anonymization<a class="headerlink" href="#data-anonymization" title="Permanent link">&para;</a></h2>
+<p>Data anonymization biến đổi dữ liệu sao cho không còn nhận diện được cá nhân bằng bất kỳ phương tiện nào có khả năng hợp lý được sử dụng, dù trực tiếp hay bằng cách liên kết với dữ liệu khác. Dữ liệu được ẩn danh đúng cách nằm ngoài phạm vi GDPR; dữ liệu <strong>đặt bí danh (pseudonymised)</strong> (token, hash, ID đã che) thì không.</p>
+<p><strong>Kỹ thuật.</strong></p>
+<ul>
+<li><strong>Tổng quát hóa:</strong> thay giá trị chính xác bằng khoảng (tuổi 34 -&gt; 30-39; mã bưu chính -&gt; vùng).</li>
+<li><strong>Loại bỏ:</strong> bỏ bản ghi hoặc giá trị hiếm có thể làm lộ riêng một người.</li>
+<li><strong>Thêm nhiễu / xáo trộn:</strong> thay đổi nhẹ giá trị nhưng giữ mẫu tổng hợp.</li>
+<li><strong>Tổng hợp:</strong> chỉ công bố thống kê cấp nhóm trên một kích thước nhóm tối thiểu.</li>
+<li><strong>k-anonymity:</strong> mọi tổ hợp quasi-identifier xuất hiện ở ít nhất <em>k</em> bản ghi; các mở rộng như l-diversity và t-closeness bảo vệ thêm thuộc tính nhạy cảm trong mỗi nhóm.</li>
+</ul>
+<p><strong>Ví dụ (minh họa kiểm tra k-anonymity, k = 10):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>age_band,<span style="color: #bbbbbb"> </span>region,<span style="color: #bbbbbb"> </span>gender,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>group_size
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>published.customer_profile_anon
+<span style="color: #008000; font-weight: bold">group</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>age_band,<span style="color: #bbbbbb"> </span>region,<span style="color: #bbbbbb"> </span>gender
+<span style="color: #008000; font-weight: bold">having</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">10</span>;<span style="color: #bbbbbb">     </span><span style="color: #3D7B7B; font-style: italic">-- kỳ vọng 0 dòng trước khi phát hành</span>
+</code></pre></div>
+
+<p><strong>Lỗi thường gặp.</strong> Cho rằng bỏ tên là đã ẩn danh; phát hành nhiều bảng ẩn danh chồng lấn có thể kết hợp để tái nhận diện; nhóm nhỏ trong dashboard có bộ lọc (lọc một tổ hợp hiếm hiển thị đúng một người).</p>
+<p><strong>Kiểm chứng.</strong> Chạy kiểm tra k-anonymity ở mọi lần phát hành và thử tấn công liên kết bằng một dataset phụ trợ công khai trong một buổi rà soát có kiểm soát.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Cưỡng chế kích thước nhóm tối thiểu trong semantic layer: trợ lý nên từ chối hoặc ẩn kết quả khi bất kỳ nhóm nào dưới ngưỡng.</p>
+<h2 id="differential-privacy">Differential Privacy<a class="headerlink" href="#differential-privacy" title="Permanent link">&para;</a></h2>
+<p>Differential privacy (DP) là một đảm bảo toán học rằng kết quả phân tích thay đổi rất ít dù dữ liệu của một cá nhân bất kỳ có được đưa vào hay không. Điều này đạt được bằng cách thêm nhiễu ngẫu nhiên được hiệu chỉnh cẩn thận vào kết quả.</p>
+<p><strong>Cách hoạt động.</strong> Tham số quyền riêng tư <strong>epsilon (ε)</strong> giới hạn mức một người có thể ảnh hưởng tới kết quả; ε càng nhỏ thì quyền riêng tư càng mạnh và nhiễu càng nhiều. Với truy vấn đếm, thêm hoặc bớt một người làm kết quả thật thay đổi tối đa 1 (<em>độ nhạy - sensitivity</em>), nên cơ chế Laplace thêm nhiễu lấy từ Laplace(0, 1/ε). Mỗi truy vấn tiêu tốn một phần <strong>ngân sách quyền riêng tư (privacy budget)</strong>; theo nguyên lý kết hợp cơ bản, các epsilon cộng dồn, nên phải giới hạn số truy vấn lặp lại.</p>
+<p><strong>Ví dụ (minh họa Python, chưa đạt mức production):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">numpy</span> <span style="color: #008000; font-weight: bold">as</span> <span style="color: #0000FF; font-weight: bold">np</span>
+
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">dp_count</span>(true_count: <span style="color: #008000">int</span>, epsilon: <span style="color: #008000">float</span>, rng<span style="color: #666666">=</span>np<span style="color: #666666">.</span>random<span style="color: #666666">.</span>default_rng()) <span style="color: #666666">-&gt;</span> <span style="color: #008000">float</span>:
+    sensitivity <span style="color: #666666">=</span> <span style="color: #666666">1.0</span>
+    <span style="color: #008000; font-weight: bold">return</span> true_count <span style="color: #666666">+</span> rng<span style="color: #666666">.</span>laplace(loc<span style="color: #666666">=0.0</span>, scale<span style="color: #666666">=</span>sensitivity <span style="color: #666666">/</span> epsilon)
+
+budget <span style="color: #666666">=</span> <span style="color: #666666">1.0</span>
+<span style="color: #008000; font-weight: bold">for</span> eps <span style="color: #AA22FF; font-weight: bold">in</span> (<span style="color: #666666">0.25</span>, <span style="color: #666666">0.25</span>, <span style="color: #666666">0.5</span>):      <span style="color: #3D7B7B; font-style: italic"># ba truy vấn tiêu hết ngân sách</span>
+    budget <span style="color: #666666">-=</span> eps
+    <span style="color: #008000">print</span>(<span style="color: #008000">round</span>(dp_count(<span style="color: #666666">1240</span>, eps)), <span style="color: #BA2121">&quot;remaining budget:&quot;</span>, budget)
+</code></pre></div>
+
+<p>Trên thực tế, hãy dùng thư viện đã được kiểm chứng (ví dụ OpenDP hoặc các thư viện differential privacy của Google); bản tự cài đặt thường có lỗi về số thực dấu phẩy động và kết hợp ngân sách.</p>
+<p><strong>Lỗi thường gặp.</strong> Truy vấn lặp không giới hạn khiến nhiễu bị trung bình hóa mất; chọn ε không có lý do; trình bày kết quả có nhiễu như số chính xác; nhóm nhỏ nơi nhiễu lấn át tín hiệu.</p>
+<p><strong>Kiểm chứng.</strong> Theo dõi ngân sách theo dataset và consumer; kiểm thử rằng truy vấn bị từ chối khi hết ngân sách; báo cáo mức nhiễu kèm kết quả.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> DP phù hợp cho thống kê công bố và chia sẻ dữ liệu ra bên ngoài hơn là báo cáo vận hành nội bộ. Nếu trợ lý phục vụ kết quả DP, nó phải nói rõ giá trị có nhiễu và là xấp xỉ.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Quét lớp staging để tìm PII trong cột văn bản tự do và JSON; gắn tag mọi phát hiện trong catalog.</li>
+<li>Viết bản ghi quyền riêng tư (mục đích, cơ sở pháp lý, lưu giữ, khóa chủ thể) cho hai dataset.</li>
+<li>Thực hiện xóa hoàn toàn một chủ thể thử nghiệm trong bảng Iceberg, gồm compaction, expire snapshot và xóa file mồ côi, và chứng minh time travel không còn trả về các dòng đó.</li>
+<li>Thay email bằng token tất định trong một mart; xác nhận số đếm phân biệt khớp với bản gốc.</li>
+<li>Công bố một bảng tổng hợp vượt qua kiểm tra k = 10, và tính một DP count với ε = 0.5 để so sánh.</li>
+</ol>
+<h3 id="tieu-chi-hoan-thanh">Tiêu chí hoàn thành<a class="headerlink" href="#tieu-chi-hoan-thanh" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mọi cột chứa dữ liệu cá nhân đều có tag, có mục đích và có quy tắc lưu giữ.</li>
+<li>Một yêu cầu xóa có thể được thực hiện và có bằng chứng trên raw, mart, snapshot và index trong thời gian mục tiêu.</li>
+<li>Trợ lý không thể trả về định danh hoặc nhóm dưới kích thước tối thiểu, và log của nó không chứa PII thô.</li>
+<li>Bạn giải thích được vì sao dữ liệu đã tokenize vẫn là dữ liệu cá nhân còn dữ liệu đã ẩn danh đúng cách thì không.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Container và Kubernetes cho dữ liệu | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Đóng gói job dữ liệu bằng Docker để chạy tái lập được, và dùng Kubernetes để lập lịch, cô lập, mở rộng pipeline, Spark và dịch vụ AI." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/containers-and-kubernetes-for-data.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="container-va-kubernetes-cho-du-lieu">Container và Kubernetes cho dữ liệu<a class="headerlink" href="#container-va-kubernetes-cho-du-lieu" title="Permanent link">&para;</a></h1>
+<p>"Chạy được trên laptop của tôi" cũng là vấn đề của dữ liệu: một lượt dbt phụ thuộc vào phiên bản adapter cụ thể, một job Python cần thư viện hệ thống, một dịch vụ trợ lý phải dùng cùng bộ kiểm định SQL ở môi trường test và production. Container biến chính môi trường chạy thành một artifact có phiên bản. Kubernetes sau đó chạy nhiều container như vậy một cách tin cậy trên cả cluster.</p>
+<h2 id="containerization-docker">Containerization (Docker)<a class="headerlink" href="#containerization-docker" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Containerization (container hóa) đóng gói ứng dụng cùng các phụ thuộc — runtime ngôn ngữ, thư viện, gói hệ thống, cấu hình mặc định — thành một <strong>image</strong> chạy giống nhau trên mọi máy chủ tương thích. <strong>Container</strong> là một instance đang chạy của image. Docker phổ biến hóa bộ công cụ; image tuân theo chuẩn mở OCI, nên các runtime khác (containerd, Podman) cũng chạy được.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li><strong>Dockerfile</strong> liệt kê các bước build; mỗi bước tạo một <strong>layer</strong> được cache.</li>
+<li>Image được đẩy lên <strong>registry</strong> (Docker Hub, GitHub Container Registry, registry trên cloud) và được định danh bằng tag (<code>1.4.0</code>) và, một cách bất biến, bằng digest (<code>sha256:...</code>).</li>
+<li>Lúc chạy, kernel của máy chủ cô lập tiến trình, hệ thống file và mạng của container bằng namespace, và giới hạn tài nguyên bằng cgroup.</li>
+</ul>
+<p><strong>Container so với máy ảo.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Container</th>
+<th>Máy ảo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranh giới cô lập</td>
+<td>Dùng chung kernel của máy chủ</td>
+<td>Có hệ điều hành và kernel khách riêng trên hypervisor</td>
+</tr>
+<tr>
+<td>Khởi động</td>
+<td>Vài giây hoặc nhanh hơn</td>
+<td>Thường vài chục giây trở lên</td>
+</tr>
+<tr>
+<td>Kích thước</td>
+<td>Từ vài megabyte đến vài gigabyte</td>
+<td>Nhiều gigabyte</td>
+</tr>
+<tr>
+<td>Mức cô lập bảo mật</td>
+<td>Mặc định yếu hơn; cần gia cố cẩn thận</td>
+<td>Mạnh hơn</td>
+</tr>
+<tr>
+<td>Dùng điển hình cho dữ liệu</td>
+<td>Task pipeline, lượt dbt, API, notebook</td>
+<td>Cơ sở dữ liệu, ứng dụng cũ, cô lập tenant chặt chẽ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ví dụ cụ thể (Dockerfile cho job dbt + kiểm định, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">python:3.12-slim</span>
+
+<span style="color: #3D7B7B; font-style: italic"># Chỉ cài gói hệ thống khi cần; ghim phiên bản trong lock file, không phải ở đây</span>
+<span style="color: #008000; font-weight: bold">RUN</span><span style="color: #bbbbbb"> </span>useradd<span style="color: #bbbbbb"> </span>--create-home<span style="color: #bbbbbb"> </span>--uid<span style="color: #bbbbbb"> </span><span style="color: #666666">10001</span><span style="color: #bbbbbb"> </span>runner
+<span style="color: #008000; font-weight: bold">WORKDIR</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">/app</span>
+
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>requirements.lock<span style="color: #bbbbbb"> </span>.
+<span style="color: #008000; font-weight: bold">RUN</span><span style="color: #bbbbbb"> </span>pip<span style="color: #bbbbbb"> </span>install<span style="color: #bbbbbb"> </span>--no-cache-dir<span style="color: #bbbbbb"> </span>-r<span style="color: #bbbbbb"> </span>requirements.lock
+
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>--chown<span style="color: #666666">=</span>runner:runner<span style="color: #bbbbbb"> </span>models/<span style="color: #bbbbbb"> </span>models/
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>--chown<span style="color: #666666">=</span>runner:runner<span style="color: #bbbbbb"> </span>semantic/<span style="color: #bbbbbb"> </span>semantic/
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>--chown<span style="color: #666666">=</span>runner:runner<span style="color: #bbbbbb"> </span>dbt_project.yml<span style="color: #bbbbbb"> </span>profiles.yml<span style="color: #bbbbbb"> </span>./
+<span style="color: #008000; font-weight: bold">COPY</span><span style="color: #bbbbbb"> </span>--chown<span style="color: #666666">=</span>runner:runner<span style="color: #bbbbbb"> </span>scripts/<span style="color: #bbbbbb"> </span>scripts/
+
+<span style="color: #008000; font-weight: bold">USER</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">runner</span>
+<span style="color: #008000; font-weight: bold">ENTRYPOINT</span><span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;dbt&quot;</span>]
+<span style="color: #008000; font-weight: bold">CMD</span><span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;build&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;--target&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;prod&quot;</span>]
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>docker<span style="color: #bbbbbb"> </span>build<span style="color: #bbbbbb"> </span>-t<span style="color: #bbbbbb"> </span>ghcr.io/acme/dbt-runner:1.4.0<span style="color: #bbbbbb"> </span>.
+docker<span style="color: #bbbbbb"> </span>run<span style="color: #bbbbbb"> </span>--rm<span style="color: #bbbbbb"> </span>--env-file<span style="color: #bbbbbb"> </span>.env.ci<span style="color: #bbbbbb"> </span>ghcr.io/acme/dbt-runner:1.4.0<span style="color: #bbbbbb"> </span>build<span style="color: #bbbbbb"> </span>--select<span style="color: #bbbbbb"> </span>marts
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong></p>
+<ul>
+<li><em>Không ghim image gốc và phụ thuộc</em>: <code>FROM python:latest</code> và <code>pip install</code> không ghim phiên bản khiến hai lần build của "cùng" image khác nhau.</li>
+<li><em>Secret nằm trong layer</em>: file <code>.env</code> được copy vào image vẫn còn trong lịch sử dù bị xóa ở bước sau.</li>
+<li><em>Chạy bằng root</em>: tăng mức thiệt hại khi bị xâm nhập.</li>
+<li><em>Image cồng kềnh</em>: kéo image chậm mỗi lần task khởi động.</li>
+<li><em>Dữ liệu nằm trong container</em>: mọi thứ ghi vào hệ thống file của container biến mất khi nó kết thúc; hãy ghi vào object storage hoặc volume được mount.</li>
+<li><em>Giả định về múi giờ và locale</em>: image slim mặc định dùng UTC và locale tối thiểu — tốt cho pipeline, nhưng hãy ghi rõ.</li>
+</ul>
+<p><strong>Kiểm định.</strong> Build trong CI và quét image tìm lỗ hổng đã biết; triển khai theo digest, không theo tag có thể thay đổi; chạy test của container bên trong chính image đó; kiểm tra <code>docker history</code> không chứa secret; tiêm credential lúc chạy từ kho secret.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Đóng gói bộ kiểm định SQL, kiểm tra chính sách và trình chạy đánh giá của trợ lý vào cùng image dùng ở CI và production. Khi một lượt đánh giá đạt, bạn biết chính xác digest image đã đạt, và có thể triển khai đúng digest đó — chứ không phải một bản build lại gần giống.</p>
+<h2 id="kubernetes">Kubernetes<a class="headerlink" href="#kubernetes" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Kubernetes (thường viết "K8s") là nền tảng mã nguồn mở lập lịch và quản lý container trên một cluster nhiều máy. Bạn khai báo trạng thái mong muốn — "chạy ba bản sao của API này", "chạy batch job này đến khi xong" — và các controller của Kubernetes liên tục làm cho thực tế khớp với nó, khởi động lại container lỗi và lập lịch lại công việc khi node biến mất. Các phiên bản managed gồm Amazon EKS, Google GKE và Azure AKS.</p>
+<p><strong>Cách hoạt động.</strong> Các đối tượng cốt lõi mà đội dữ liệu dùng:</p>
+<table>
+<thead>
+<tr>
+<th>Đối tượng</th>
+<th>Mục đích trong nền tảng dữ liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod</td>
+<td>Một hoặc nhiều container được lập lịch cùng nhau; đơn vị chạy một task</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Dịch vụ chạy lâu dài: API trợ lý, Superset, coordinator của Trino</td>
+</tr>
+<tr>
+<td>Job / CronJob</td>
+<td>Công việc batch chạy đến khi xong, có thể theo lịch cron</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Tách nhóm hoặc môi trường; gắn quota và chính sách</td>
+</tr>
+<tr>
+<td>ConfigMap / Secret</td>
+<td>Cấu hình và credential được tiêm vào lúc chạy</td>
+</tr>
+<tr>
+<td>ServiceAccount + RBAC</td>
+<td>Workload được làm gì trong cluster; có thể ánh xạ tới role IAM trên cloud</td>
+</tr>
+<tr>
+<td>Requests / limits</td>
+<td>CPU và bộ nhớ được giữ chỗ và giới hạn cho mỗi container</td>
+</tr>
+</tbody>
+</table>
+<p>Các mẫu dùng phổ biến cho dữ liệu:</p>
+<ul>
+<li><strong>Cô lập task của orchestrator</strong>: <code>KubernetesPodOperator</code> hoặc <code>KubernetesExecutor</code> của Airflow, run launcher và work pool Kubernetes của Dagster và Prefect — mỗi task chạy trong pod riêng với image và tài nguyên riêng.</li>
+<li><strong>Spark on Kubernetes</strong>: Spark có thể dùng Kubernetes làm cluster manager, khởi chạy pod driver và executor; các operator như Kubeflow Spark Operator quản lý ứng dụng Spark theo kiểu declarative.</li>
+<li><strong>Dịch vụ mô hình và AI</strong>: inference server và LLM gateway chạy dưới dạng Deployment có autoscaling.</li>
+<li><strong>Dịch vụ nền tảng</strong>: query engine, công cụ BI và catalog, thường được cài bằng Helm chart.</li>
+</ul>
+<p><strong>Ví dụ cụ thể (task Airflow chạy trong pod cô lập, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">airflow.providers.cncf.kubernetes.operators.pod</span> <span style="color: #008000; font-weight: bold">import</span> KubernetesPodOperator
+<span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">kubernetes.client</span> <span style="color: #008000; font-weight: bold">import</span> models <span style="color: #008000; font-weight: bold">as</span> k8s
+
+build_marts <span style="color: #666666">=</span> KubernetesPodOperator(
+    task_id<span style="color: #666666">=</span><span style="color: #BA2121">&quot;build_marts&quot;</span>,
+    name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;build-marts&quot;</span>,
+    namespace<span style="color: #666666">=</span><span style="color: #BA2121">&quot;data-pipelines&quot;</span>,
+    image<span style="color: #666666">=</span><span style="color: #BA2121">&quot;ghcr.io/acme/dbt-runner@sha256:3f1c...&quot;</span>,       <span style="color: #3D7B7B; font-style: italic"># ghim theo digest</span>
+    arguments<span style="color: #666666">=</span>[<span style="color: #BA2121">&quot;build&quot;</span>, <span style="color: #BA2121">&quot;--select&quot;</span>, <span style="color: #BA2121">&quot;marts&quot;</span>, <span style="color: #BA2121">&quot;--vars&quot;</span>, <span style="color: #BA2121">&quot;{day: &#39;{{ ds }}&#39;}&quot;</span>],
+    service_account_name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;dbt-runner&quot;</span>,                    <span style="color: #3D7B7B; font-style: italic"># ánh xạ tới role cloud đặc quyền tối thiểu</span>
+    container_resources<span style="color: #666666">=</span>k8s<span style="color: #666666">.</span>V1ResourceRequirements(
+        requests<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;cpu&quot;</span>: <span style="color: #BA2121">&quot;500m&quot;</span>, <span style="color: #BA2121">&quot;memory&quot;</span>: <span style="color: #BA2121">&quot;1Gi&quot;</span>},
+        limits<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;memory&quot;</span>: <span style="color: #BA2121">&quot;2Gi&quot;</span>},
+    ),
+    get_logs<span style="color: #666666">=</span><span style="color: #008000; font-weight: bold">True</span>,
+    on_finish_action<span style="color: #666666">=</span><span style="color: #BA2121">&quot;delete_pod&quot;</span>,
+    retries<span style="color: #666666">=2</span>,
+)
+</code></pre></div>
+
+<p><strong>Ví dụ cụ thể (CronJob cho một tác vụ bảo trì độc lập, minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">apiVersion</span>:<span style="color: #bbbbbb"> </span>batch/v1
+<span style="color: #008000; font-weight: bold">kind</span>:<span style="color: #bbbbbb"> </span>CronJob
+<span style="color: #008000; font-weight: bold">metadata</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>iceberg-compaction
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">namespace</span>:<span style="color: #bbbbbb"> </span>data-pipelines
+<span style="color: #008000; font-weight: bold">spec</span>:
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">schedule</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;30</span><span style="color: #19177C"> </span><span style="color: #BA2121">3</span><span style="color: #19177C"> </span><span style="color: #BA2121">*</span><span style="color: #19177C"> </span><span style="color: #BA2121">*</span><span style="color: #19177C"> </span><span style="color: #BA2121">*&quot;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">timeZone</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Etc/UTC&quot;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">concurrencyPolicy</span>:<span style="color: #bbbbbb"> </span>Forbid<span style="color: #bbbbbb">          </span><span style="color: #3D7B7B; font-style: italic"># không cho các lượt chạy chồng nhau</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">jobTemplate</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">spec</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">backoffLimit</span>:<span style="color: #bbbbbb"> </span>2
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">activeDeadlineSeconds</span>:<span style="color: #bbbbbb"> </span>3600
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">template</span>:
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">spec</span>:
+<span style="color: #bbbbbb">          </span><span style="color: #008000; font-weight: bold">restartPolicy</span>:<span style="color: #bbbbbb"> </span>Never
+<span style="color: #bbbbbb">          </span><span style="color: #008000; font-weight: bold">serviceAccountName</span>:<span style="color: #bbbbbb"> </span>compaction
+<span style="color: #bbbbbb">          </span><span style="color: #008000; font-weight: bold">containers</span>:
+<span style="color: #bbbbbb">            </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>compact
+<span style="color: #bbbbbb">              </span><span style="color: #008000; font-weight: bold">image</span>:<span style="color: #bbbbbb"> </span>ghcr.io/acme/lake-maintenance@sha256:9ab2...
+<span style="color: #bbbbbb">              </span><span style="color: #008000; font-weight: bold">args</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;compact&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;--table&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;analytics.fct_orders&quot;</span>]
+<span style="color: #bbbbbb">              </span><span style="color: #008000; font-weight: bold">resources</span>:
+<span style="color: #bbbbbb">                </span><span style="color: #008000; font-weight: bold">requests</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> cpu</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;1&quot;</span>,<span style="color: #008000; font-weight: bold"> memory</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2Gi&quot;</span><span style="color: #bbbbbb"> </span>}
+<span style="color: #bbbbbb">                </span><span style="color: #008000; font-weight: bold">limits</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold"> memory</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;4Gi&quot;</span><span style="color: #bbbbbb"> </span>}
+</code></pre></div>
+
+<p>Lưu ý <code>concurrencyPolicy: Forbid</code> và <code>activeDeadlineSeconds</code> giải quyết đúng các vấn đề chồng lượt và chạy mất kiểm soát mà cron thuần để bạn tự lo (xem <a href="orchestrators-compared.html">So sánh cron và các orchestrator</a>).</p>
+<p><strong>Kiểu lỗi.</strong></p>
+<ul>
+<li><em>OOMKilled</em>: giới hạn bộ nhớ quá thấp khi khối lượng dữ liệu tăng đột biến; pod bị kill và retry, có thể lặp lại nhiều lần.</li>
+<li><em>Pod ở trạng thái Pending</em>: requests vượt quá dung lượng trống; job nằm chờ không được lập lịch trong khi SLA trôi qua.</li>
+<li><em>Eviction và preemption</em>: node spot hoặc preemptible biến mất giữa chừng; task không idempotent để lại dữ liệu ghi dở.</li>
+<li><em>Quyền quá rộng</em>: service account của pipeline đọc được mọi secret trong cluster.</li>
+<li><em>Quá tải vận hành</em>: một nhóm nhỏ tự vận hành cluster chỉ cho ba job.</li>
+</ul>
+<p><strong>Kiểm định.</strong> Theo dõi sự kiện pod và lý do kết thúc (<code>kubectl describe pod</code>, <code>kubectl get events</code>); cảnh báo khi có OOMKilled và Pending kéo dài; đặt requests dựa trên mức dùng quan sát được; rà soát RBAC và network policy; diễn tập drain node để xác nhận task retry một cách idempotent.</p>
+<p><strong>Khi nào không nên dùng.</strong> Nếu pipeline chỉ là vài job theo lịch, một orchestrator managed, container serverless hoặc một VM chạy Docker thường đơn giản hơn. Kubernetes đáng giá khi bạn có nhiều workload không đồng nhất, cần cô lập và kiểm soát tài nguyên chặt chẽ, hoặc đã có đội platform vận hành.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Chạy API trợ lý trong namespace riêng, với service account chỉ tới được role cơ sở dữ liệu chỉ đọc và dịch vụ semantic layer, network policy chặn các đường ra khác, resource limit để giới hạn chi phí, và số bản sao đủ giữ dịch vụ sẵn sàng. Job đánh giá có thể chạy dưới dạng Kubernetes Job dùng cùng digest image với dịch vụ.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Viết Dockerfile cho dbt project (hoặc job ingestion) của Dự án 1, chạy bằng người dùng không phải root và ghim phụ thuộc.</li>
+<li>Build hai lần từ cache sạch và xác nhận danh sách gói được cài giống hệt nhau; ghi lại digest của image.</li>
+<li>Chạy image cục bộ với warehouse development, tiêm credential lúc chạy.</li>
+<li>Dùng cluster cục bộ (kind, minikube hoặc k3d), chạy nó dưới dạng Kubernetes Job có requests và limits, rồi hạ giới hạn bộ nhớ cho đến khi bị OOMKilled và quan sát lỗi.</li>
+<li>Chuyển một tác vụ bảo trì thành CronJob với <code>concurrencyPolicy: Forbid</code> và deadline.</li>
+</ol>
+<p><strong>Tiêu chí hoàn thành.</strong></p>
+<ul>
+<li>Một Dockerfile, một digest image và báo cáo quét lỗ hổng với các phát hiện đã được phân loại.</li>
+<li>Bằng chứng không có secret nào trong lịch sử image.</li>
+<li>Log Job cho một lần thành công và một lần lỗi OOMKilled, kèm giải thích và thiết lập tài nguyên đã sửa.</li>
+<li>Ghi chú ngắn quyết định Kubernetes có đáng dùng cho capstone của bạn không, kèm phương án đơn giản hơn đã so sánh.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

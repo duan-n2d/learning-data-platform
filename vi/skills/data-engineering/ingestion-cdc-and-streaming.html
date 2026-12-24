@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ingestion, CDC và Streaming | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Chọn mẫu batch, incremental, capture thay đổi và làm rõ cam kết phân phối." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/ingestion-cdc-and-streaming.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="ingestion-cdc-va-streaming">Ingestion, CDC và Streaming<a class="headerlink" href="#ingestion-cdc-va-streaming" title="Permanent link">&para;</a></h1>
+<p>Ingestion chuyển dữ liệu qua một ranh giới hệ thống. Thiết kế phải giữ định danh, thời điểm sự kiện, ngữ cảnh schema và đủ thông tin tiến độ để khôi phục mà không mất hoặc nhân đôi record âm thầm.</p>
+<h2 id="tai-ay-u-incremental-va-cdc">Tải đầy đủ, incremental và CDC<a class="headerlink" href="#tai-ay-u-incremental-va-cdc" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Snapshot đầy đủ</strong> sao chép trạng thái nguồn hiện tại. Dễ suy luận với dataset nhỏ nhưng có thể tốn kém và không giữ được bản ghi đã xóa hay các trạng thái trung gian.</li>
+<li><strong>Tải incremental theo watermark</strong> đọc bản ghi mới hơn timestamp hoặc sequence. Hiệu quả khi nguồn có trường cập nhật đáng tin; cập nhật muộn và sai lệch đồng hồ cần lookback hoặc đối soát.</li>
+<li><strong>Change Data Capture (CDC)</strong> đọc insert, update, delete từ log thay đổi database hoặc cơ chế tương đương. Có thể giữ thứ tự và metadata transaction nhưng cần quản lý offset, schema và ngữ nghĩa xóa cẩn thận.</li>
+</ul>
+<p>Hai chiến lược delta-load khác đáng đặt tên riêng, dùng cho nguồn không hỗ trợ CDC hoặc khi việc bắt được các bản ghi bị xóa quan trọng hơn độ mới:</p>
+<ul>
+<li><strong>Trigger-based delta capture</strong> thêm trigger database để ghi mọi bản ghi insert, update, delete vào một bảng change-log riêng ngay khi thao tác ghi xảy ra. <em>Ưu điểm:</em> bắt được delete một cách đáng tin cậy mà không cần truy cập transaction log nội bộ của database. <em>Nhược điểm:</em> tăng tải ghi trực tiếp lên hệ thống nguồn (mỗi lần ghi nghiệp vụ giờ kích hoạt thêm một lần ghi nữa), và bản thân bảng change-log có thể trở thành điểm nghẽn hoặc điểm tranh chấp mới khi lượng ghi lớn.</li>
+<li><strong>Full-scan hash-and-compare reconciliation</strong> đọc toàn bộ bảng nguồn ở mỗi lượt chạy, tính hash cho từng dòng (hoặc theo business key), rồi so với hash của lượt chạy trước để phát hiện dòng thay đổi, mới hoặc đã xóa. <em>Ưu điểm:</em> hoạt động với bất kỳ nguồn nào, không cần CDC, trigger hay quyền truy cập log. <em>Nhược điểm:</em> tốn kém ở quy mô lớn vì phải quét và hash lại toàn bộ bảng mỗi lượt chạy, nên chỉ thực tế với bảng nhỏ đến trung bình.</li>
+</ul>
+<p>Chọn theo khả năng nguồn, freshness, volume, nhu cầu lịch sử và năng lực vận hành. CDC không mặc định chính xác hơn snapshot batch thiết kế tốt, và hai chiến lược dự phòng này đánh đổi freshness và hiệu năng để lấy độ tin cậy trên các nguồn không hỗ trợ CDC.</p>
+<h2 id="etl-elt-va-cac-mau-di-chuyen">ETL, ELT và các mẫu di chuyển<a class="headerlink" href="#etl-elt-va-cac-mau-di-chuyen" title="Permanent link">&para;</a></h2>
+<p>ETL biến đổi trước khi nạp vào đích phân tích. ELT đưa dữ liệu gần nguồn vào trước rồi biến đổi bằng compute của đích. Cách kết hợp có thể kiểm định, lọc, token hóa hoặc giảm dữ liệu nhạy cảm trước khi lưu, sau đó mới áp dụng biến đổi dùng lại.</p>
+<p>Reverse ETL đẩy thuộc tính phân tích đã chọn và được quản trị về công cụ vận hành. Xem đây là đường serving riêng, cần chủ sở hữu, freshness, quyền ghi, đối soát và cách dừng/rollback rõ.</p>
+<h2 id="ngu-nghia-phan-phoi-va-idempotency">Ngữ nghĩa phân phối và idempotency<a class="headerlink" href="#ngu-nghia-phan-phoi-va-idempotency" title="Permanent link">&para;</a></h2>
+<p>Connector có thể giao cùng record nhiều lần sau retry hoặc reset offset. Thiết kế consumer khử trùng bằng event/source key ổn định và áp dụng update theo thứ tự hoặc version nguồn. Giữ transaction ID, log position và timestamp ingestion nếu hữu ích cho audit/khôi phục.</p>
+<p>“Exactly once” chỉ áp dụng trong ranh giới hệ thống/transaction cụ thể. Pipeline đầu-cuối thường đi qua hệ thống có commit protocol khác nhau; ưu tiên idempotency và đối soát rõ thay vì dựa vào tuyên bố exactly-once rộng.</p>
+<h2 id="event-time-processing-time-va-streaming">Event time, processing time và streaming<a class="headerlink" href="#event-time-processing-time-va-streaming" title="Permanent link">&para;</a></h2>
+<p>Event time là lúc sự kiện xảy ra theo nguồn; processing time là lúc pipeline xử lý. Hệ thống streaming dùng window và watermark để quyết định chờ event muộn bao lâu. Định nghĩa điều gì xảy ra khi event tới sau thời gian cho phép: cập nhật aggregate cũ, phát correction, chuyển duyệt hay từ chối.</p>
+<p>Distributed log như Kafka tách producer/consumer và giữ thứ tự record theo partition. Khóa partition ảnh hưởng ordering và parallelism. Hiểu retention, consumer offset, replay, backpressure và xử lý poison message trước khi xem topic là nguồn chuẩn bền vững.</p>
+<h2 id="thay-oi-schema-va-hop-ong">Thay đổi schema và hợp đồng<a class="headerlink" href="#thay-oi-schema-va-hop-ong" title="Permanent link">&para;</a></h2>
+<p>Phân loại thay đổi schema là tương thích, có điều kiện hoặc phá vỡ với producer/consumer cụ thể. Thêm trường vẫn có thể làm parser nghiêm ngặt lỗi; đổi tên/kiểu có thể âm thầm thay nghĩa. Dùng contract có version hoặc schema registry khi nhiều bên cần phối hợp tiến hóa. Kiểm định schema đầu vào và làm drift lộ ra trước khi model downstream công bố.</p>
+<h2 id="backfill-va-oi-soat">Backfill và đối soát<a class="headerlink" href="#backfill-va-oi-soat" title="Permanent link">&para;</a></h2>
+<p>Backfill xử lý lại khoảng event time đã khai báo bằng snapshot nguồn đã biết hoặc log có thể replay. Nêu cách thay thế/merge đầu ra, ngăn lịch chạy đồng thời ghi đè nhau và đối soát tổng ra sao. Ghi phiên bản mã và schema để sau này giải thích được kết quả.</p>
+<h2 id="bai-hoc-chuyen-sau">Bài học chuyên sâu<a class="headerlink" href="#bai-hoc-chuyen-sau" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="event-streaming-platforms.html">Nền tảng event streaming</a>: queue, pub/sub và log, nội bộ Apache Kafka, các chế độ tương thích của Schema Registry, cùng Pulsar, Redpanda, Confluent và Fluss.</li>
+<li><a href="stream-processing-flink.html">Xử lý luồng với Flink</a>: checkpoint, commit Iceberg, streaming analytics, micro-batching so với xử lý liên tục.</li>
+<li><a href="cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>: capture dựa trên log vào Iceberg, replication và zero-ETL.</li>
+<li><a href="managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>: Airbyte, Fivetran và dlt.</li>
+<li><a href="api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>: REST, GraphQL, webhook và event sourcing.</li>
+<li><a href="streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>: Lambda và Kappa, dead letter queue và replay.</li>
+</ul>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Thiết kế ingestion cho nguồn có thể cập nhật trạng thái đơn và xóa record thử nghiệm. So sánh snapshot ngày, watermark timestamp và log CDC. Xác định khóa, xử lý xóa, offset, dữ liệu muộn, chính sách schema, khoảng replay, khử trùng và bước đối soát. Nêu freshness nào đủ để chọn streaming thay batch.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

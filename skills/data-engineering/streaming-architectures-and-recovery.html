@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Streaming Architectures and Recovery | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Compare Lambda and Kappa architectures on a lakehouse, isolate bad records with dead letter queues, and plan replays and backfills." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/streaming-architectures-and-recovery.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="streaming-architectures-and-recovery">Streaming Architectures and Recovery<a class="headerlink" href="#streaming-architectures-and-recovery" title="Permanent link">&para;</a></h1>
+<p>A streaming pipeline is only as trustworthy as its recovery story. This lesson compares the two classic architectures for combining real-time and historical data, then covers how to isolate bad records and how to reprocess history safely.</p>
+<p>Assumptions: events in Kafka with seven days of retention, a Flink or Spark job writing Iceberg tables (see <a href="stream-processing-flink.html">stream processing with Flink</a>), and a daily revenue metric that must match finance. Configurations are <strong>illustrative</strong>.</p>
+<h2 id="lambda-architecture">Lambda Architecture<a class="headerlink" href="#lambda-architecture" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Lambda architecture splits processing into two paths: a <strong>batch layer</strong> that periodically recomputes accurate results from the complete historical dataset, and a <strong>speed layer</strong> that processes recent events in real time with lower accuracy guarantees. A <strong>serving layer</strong> merges both at query time: batch results for older periods, speed results for the gap since the last batch run.</p>
+<p><strong>How it works (example).</strong> Nightly, a Spark job recomputes daily revenue from the raw Iceberg event table. During the day, a streaming job maintains today's running total in a fast store. A view returns batch values for closed days and streaming values for today; when the nightly batch finishes, it replaces the streaming values for yesterday.</p>
+<p><strong>Strengths.</strong> The batch layer corrects streaming mistakes (late data, duplicates, bugs) every night, and historical reprocessing is ordinary batch work.</p>
+<p><strong>Failure modes.</strong> Two implementations of the same logic drift apart (different time zones, dedup rules, or currency conversion), so today's number jumps when the batch takes over; twice the code, tests, and on-call surface; the merge logic itself becomes a source of bugs at day boundaries.</p>
+<p><strong>Validation.</strong> Compare speed-layer and batch-layer results for the same closed period every day and alert above a tolerance; the difference is a direct measure of streaming correctness.</p>
+<h2 id="kappa-architecture">Kappa Architecture<a class="headerlink" href="#kappa-architecture" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Kappa architecture uses a single stream processing path for both live and historical data. Reprocessing means replaying the retained log through a new version of the same streaming job, not running a separate batch system.</p>
+<p><strong>How it works (example).</strong></p>
+<ol>
+<li>Version 1 of the job reads <code>shop.orders</code> and writes <code>lake.gold.revenue_v1</code>.</li>
+<li>A bug is found. Deploy version 2 reading from the earliest retained offset (or from the Iceberg raw table as a bounded source) into <code>lake.gold.revenue_v2</code>.</li>
+<li>When v2 catches up to the live head, validate it against v1 and against finance for closed periods.</li>
+<li>Switch readers (a view or catalog alias) to v2, keep v1 for a rollback window, then retire it.</li>
+</ol>
+<p><strong>Iceberg's role.</strong> A pure Kappa design requires the log to retain everything you might need to replay, which is costly in a broker. On a lakehouse, a common compromise is: the broker keeps days of data, and the raw Iceberg event table keeps full history. Engines like Flink and Spark can read the Iceberg table as a bounded stream for history and then switch to the broker for recent data, which keeps one codebase while relying on cheap storage. Kafka tiered storage is an alternative that keeps older segments in object storage.</p>
+<p><strong>Failure modes.</strong> Replaying months of events through a stateful streaming job can take a long time and need more parallelism than the live job; external side effects (emails, API calls) must not fire again during replay; replay results differ from the original if the job relies on processing time or lookups against data that has since changed.</p>
+<h2 id="lambda-vs-kappa">Lambda vs Kappa<a class="headerlink" href="#lambda-vs-kappa" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Lambda</th>
+<th>Kappa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codebases</td>
+<td>Batch and streaming</td>
+<td>One streaming codebase</td>
+</tr>
+<tr>
+<td>Correction mechanism</td>
+<td>Nightly batch recompute</td>
+<td>Replay into a new output version</td>
+</tr>
+<tr>
+<td>History source</td>
+<td>Raw table or files</td>
+<td>Retained log, or lake table as bounded stream</td>
+</tr>
+<tr>
+<td>Consistency risk</td>
+<td>Logic drift between layers</td>
+<td>Replay time and side effects</td>
+</tr>
+<tr>
+<td>Good fit</td>
+<td>Teams strong in batch with modest real-time needs</td>
+<td>Teams invested in stream processing and replayable sources</td>
+</tr>
+</tbody>
+</table>
+<p>Many lakehouse platforms end up in between: streaming ingestion into raw Iceberg tables, with both streaming and batch consumers reading the same tables using shared transformation logic.</p>
+<h2 id="dead-letter-queue-dlq">Dead Letter Queue (DLQ)<a class="headerlink" href="#dead-letter-queue-dlq" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> A dead letter queue holds messages that a consumer could not process, so the rest of the stream keeps flowing while bad records are kept for inspection and reprocessing.</p>
+<p><strong>How it works.</strong></p>
+<ul>
+<li><strong>Kafka Connect:</strong> set <code>errors.tolerance=all</code>, <code>errors.deadletterqueue.topic.name</code>, and <code>errors.deadletterqueue.context.headers.enable=true</code> on a sink connector; failed records go to the DLQ topic with headers describing the error, original topic, partition, and offset.</li>
+<li><strong>Flink:</strong> route records that fail parsing or validation to a <em>side output</em>, then sink that stream to a DLQ topic or table.</li>
+<li><strong>Message queues (for example Amazon SQS):</strong> a redrive policy moves a message to the DLQ after it has been received a maximum number of times without being deleted.</li>
+<li><strong>Lakehouse:</strong> a quarantine Iceberg table with the raw payload, error class, error message, source coordinates, job version, and timestamp is easy to query and count.</li>
+</ul>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Illustrative quarantine table.</span>
+<span style="color: #008000; font-weight: bold">CREATE</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TABLE</span><span style="color: #bbbbbb"> </span>lake.ops.dlq_orders<span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span>source_topic<span style="color: #bbbbbb">     </span>STRING,
+<span style="color: #bbbbbb">  </span>source_partition<span style="color: #bbbbbb"> </span><span style="color: #008000">INT</span>,
+<span style="color: #bbbbbb">  </span>source_offset<span style="color: #bbbbbb">    </span><span style="color: #008000">BIGINT</span>,
+<span style="color: #bbbbbb">  </span>raw_payload<span style="color: #bbbbbb">      </span><span style="color: #008000">BINARY</span>,
+<span style="color: #bbbbbb">  </span>error_class<span style="color: #bbbbbb">      </span>STRING,<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic">-- e.g. SCHEMA_MISMATCH, INVALID_VALUE, UNKNOWN_KEY</span>
+<span style="color: #bbbbbb">  </span>error_message<span style="color: #bbbbbb">    </span>STRING,
+<span style="color: #bbbbbb">  </span>job_version<span style="color: #bbbbbb">      </span>STRING,
+<span style="color: #bbbbbb">  </span>failed_at<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">TIMESTAMP</span>
+)<span style="color: #bbbbbb"> </span>PARTITIONED<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">BY</span><span style="color: #bbbbbb"> </span>(days(failed_at));
+</code></pre></div>
+
+<p><strong>What should and should not go to a DLQ.</strong> Deterministic, record-specific problems (malformed JSON, a value outside an allowed range, an unknown schema ID) belong there. Systemic problems (destination down, credentials expired) should fail or pause the pipeline instead: sending every record to the DLQ during an outage just moves the incident.</p>
+<p><strong>Failure modes.</strong></p>
+<ul>
+<li><em>Silent DLQ:</em> nobody monitors it, so data is "lost" in plain sight. Alert on DLQ rate relative to input, not just on any record.</li>
+<li><em>Ordering:</em> redriving an old update for key 42 after newer updates were applied can overwrite current state with stale values. Apply redriven records by source version (log position or <code>updated_at</code>), never blindly.</li>
+<li><em>Duplicates:</em> a redrive that partially succeeds and is re-run reinserts records unless the sink is idempotent.</li>
+<li><em>Schema drift storms:</em> a producer change sends 100% of records to the DLQ; treat a sudden spike as a contract incident.</li>
+</ul>
+<p><strong>Recovery.</strong> Fix the cause (code, schema, or reference data), then redrive from the DLQ through the <em>same</em> validation path with version-aware upserts, and record which DLQ records were reprocessed. Delete or expire DLQ records according to the same retention and privacy rules as the main data.</p>
+<h2 id="replay-and-backfill">Replay and backfill<a class="headerlink" href="#replay-and-backfill" title="Permanent link">&para;</a></h2>
+<p>Replays and backfills apply to both architectures:</p>
+<ul>
+<li>Declare the range (event time or offsets), the source (broker, raw Iceberg table, or source system snapshot), and the target (overwrite partitions, a new versioned table, or idempotent merge).</li>
+<li>Prevent overlap with scheduled or streaming writes to the same partitions; Iceberg's optimistic concurrency will reject conflicting commits, which you should treat as a signal rather than retry blindly.</li>
+<li>Use Iceberg snapshots for safety: record the snapshot ID before the backfill so you can roll back (<code>rollback_to_snapshot</code>) if validation fails.</li>
+<li>Reconcile counts and totals against the source and against the previous output before switching readers.</li>
+</ul>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Implement the same daily revenue metric twice: streaming (Flink or Spark) and batch (SQL over the raw Iceberg table). Compare results for three closed days and explain any difference.</li>
+<li>Introduce a bug in the streaming job, then fix it Kappa-style: run a v2 job into a new table from the raw history, validate, and switch a view to v2.</li>
+<li>Add a DLQ (Kafka Connect DLQ topic or Flink side output to an Iceberg table). Inject 20 malformed records and one schema-incompatible record and confirm the main stream keeps flowing.</li>
+<li>Redrive the DLQ records after a fix, including one stale update for a key that has newer data. Show your version check prevents the stale overwrite.</li>
+<li>Perform a one-day backfill with a recorded starting snapshot, then roll back and re-apply it.</li>
+</ol>
+<h2 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h2>
+<ul>
+<li>You can explain when Lambda's dual paths are worth their cost and how Kappa reprocesses history, including the role of Iceberg as replay storage.</li>
+<li>Your DLQ records carry error class and source coordinates, are monitored by rate, and can be redriven idempotently and in version order.</li>
+<li>A replay or backfill was validated against a reference before readers were switched, with a tested rollback.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

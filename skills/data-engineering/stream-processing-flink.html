@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stream Processing with Flink | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Land and analyze streams continuously, understand checkpoints and commits, and choose between micro-batching and continuous processing for Iceberg tables." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/stream-processing-flink.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="stream-processing-with-flink">Stream Processing with Flink<a class="headerlink" href="#stream-processing-with-flink" title="Permanent link">&para;</a></h1>
+<p>A broker such as Kafka stores events; a stream processor reads them, keeps state, and writes results. This lesson focuses on Apache Flink and on how processing style (micro-batches or record-at-a-time) shapes latency, cost, and table layout in an Iceberg lakehouse.</p>
+<p>Assumptions: events come from topic <code>shop.orders</code> (see <a href="event-streaming-platforms.html">event streaming platforms</a>), carry an <code>event_time</code> in UTC, and are keyed by <code>order_id</code>. SQL and configuration below are <strong>illustrative</strong>; option names vary across Flink, Spark, and Iceberg versions.</p>
+<h2 id="streaming-ingestion">Streaming Ingestion<a class="headerlink" href="#streaming-ingestion" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Streaming ingestion lands data continuously as it is produced, instead of on a schedule. The usual path is source → broker (Kafka, Pulsar, Kinesis) → processor or connector (Flink, Spark, Kafka Connect) → table (Iceberg, Delta, a warehouse).</p>
+<p><strong>How it works.</strong> The ingestion job reads from the broker, optionally parses, validates, deduplicates, or masks records, then appends or upserts them into a raw or bronze table. Progress (offsets) and output (table commits) must move together, or a restart duplicates or skips data.</p>
+<p><strong>Design decisions to write down.</strong></p>
+<ul>
+<li>Freshness target (for example "raw table at most 5 minutes behind the topic, p95").</li>
+<li>Append-only or upsert. Raw event tables are usually append-only; current-state tables need a key and an upsert or merge strategy.</li>
+<li>What happens to invalid records (DLQ, quarantine table, or job failure).</li>
+<li>Commit interval and compaction plan, because every commit creates files and snapshots.</li>
+</ul>
+<p><strong>Failure modes.</strong> <em>Small files</em>: committing every 10 seconds across 20 parallel writers creates thousands of tiny files per hour, slowing every reader. <em>Snapshot growth</em>: each commit adds Iceberg metadata; without snapshot expiry, metadata grows indefinitely. <em>Schema drift</em>: a new field in the topic is silently dropped if the table schema is not evolved. <em>Backpressure</em>: a slow sink stalls the whole pipeline and grows broker lag.</p>
+<p><strong>Validation.</strong> Compare record counts per hour between the topic and the table, track the maximum <code>event_time</code> in the table versus wall clock (freshness), monitor files-per-partition and average file size, and run scheduled compaction (<code>rewrite_data_files</code>) and snapshot expiry.</p>
+<h2 id="apache-flink">Apache Flink<a class="headerlink" href="#apache-flink" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Apache Flink is an open-source, distributed, stateful stream processing engine. It processes records one at a time as they arrive, keeps keyed state (counts, windows, last-seen values), and treats batch as a bounded stream.</p>
+<p><strong>How it works.</strong></p>
+<ul>
+<li>A job is a dataflow graph of operators running in parallel <em>tasks</em>. Keyed operators partition state by key so each key's state lives on one task.</li>
+<li><strong>State backends</strong> keep state in memory (heap) or on local disk (RocksDB, and newer disaggregated options), so state can exceed RAM.</li>
+<li><strong>Checkpoints</strong> periodically take consistent snapshots of all operator state and source positions using barriers that flow through the stream. On failure, Flink restores the last completed checkpoint and rewinds sources to the stored offsets.</li>
+<li><strong>Watermarks</strong> track event-time progress so windows can close even when events arrive out of order.</li>
+<li><strong>Savepoints</strong> are user-triggered snapshots used for upgrades, rescaling, or migrations.</li>
+</ul>
+<p><strong>Why Iceberg commits follow checkpoints.</strong> The Flink Iceberg sink writes data files continuously, but only commits them to the table (creating a new snapshot) when a checkpoint completes. That ties table contents to the checkpointed source offsets: after a failure, uncommitted files are discarded and the data is re-read, giving exactly-once results in the table. The consequence is that <strong>table freshness is bounded by the checkpoint interval</strong>: a 60-second checkpoint means readers see new data roughly once a minute at best.</p>
+<p><strong>Inspectable example (illustrative Flink SQL).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">SET</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;execution.checkpointing.interval&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;60s&#39;</span>;
+
+<span style="color: #008000; font-weight: bold">CREATE</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">CATALOG</span><span style="color: #bbbbbb"> </span>lake<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">WITH</span><span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;type&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;iceberg&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;catalog-type&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;rest&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;uri&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;http://iceberg-rest:8181&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;warehouse&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;s3://lake/warehouse&#39;</span>
+);
+
+<span style="color: #008000; font-weight: bold">CREATE</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TEMPORARY</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TABLE</span><span style="color: #bbbbbb"> </span>orders_src<span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span>event_id<span style="color: #bbbbbb">     </span>STRING,
+<span style="color: #bbbbbb">  </span>order_id<span style="color: #bbbbbb">     </span><span style="color: #008000">BIGINT</span>,
+<span style="color: #bbbbbb">  </span>status<span style="color: #bbbbbb">       </span>STRING,
+<span style="color: #bbbbbb">  </span>amount_cents<span style="color: #bbbbbb"> </span><span style="color: #008000">BIGINT</span>,
+<span style="color: #bbbbbb">  </span>event_time<span style="color: #bbbbbb">   </span><span style="color: #008000; font-weight: bold">TIMESTAMP</span>(<span style="color: #666666">3</span>),
+<span style="color: #bbbbbb">  </span>WATERMARK<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">FOR</span><span style="color: #bbbbbb"> </span>event_time<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AS</span><span style="color: #bbbbbb"> </span>event_time<span style="color: #bbbbbb"> </span><span style="color: #666666">-</span><span style="color: #bbbbbb"> </span><span style="color: #008000">INTERVAL</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">MINUTE</span>
+)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">WITH</span><span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;connector&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;kafka&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;topic&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;shop.orders&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;properties.bootstrap.servers&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;kafka:9092&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;properties.group.id&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;flink-orders-to-iceberg&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;scan.startup.mode&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;group-offsets&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;properties.auto.offset.reset&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;earliest&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;format&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;avro-confluent&#39;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #BA2121">&#39;avro-confluent.url&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;http://schema-registry:8081&#39;</span>
+);
+
+<span style="color: #3D7B7B; font-style: italic">-- Append raw events; dedupe downstream on event_id.</span>
+<span style="color: #008000; font-weight: bold">INSERT</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">INTO</span><span style="color: #bbbbbb"> </span>lake.raw.order_events
+<span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span>event_id,<span style="color: #bbbbbb"> </span>order_id,<span style="color: #bbbbbb"> </span>status,<span style="color: #bbbbbb"> </span>amount_cents,<span style="color: #bbbbbb"> </span>event_time
+<span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>orders_src;
+</code></pre></div>
+
+<p>For a current-state table, declare a primary key on the Iceberg table (format v2) and enable upsert writes; Flink then emits equality deletes plus inserts. Upsert tables produce delete files that readers must merge, so compaction matters even more.</p>
+<p><strong>Flink vs Spark Structured Streaming.</strong> Flink is record-at-a-time with first-class event-time state and low latency; Spark Structured Streaming defaults to micro-batches and fits naturally when the team already runs Spark for batch. Both can write Iceberg; in both, table commit frequency, not engine latency, usually sets end-to-end freshness.</p>
+<p><strong>Failure modes.</strong> Checkpoints that time out (often due to backpressure or huge state) mean no Iceberg commits at all, so the table stops advancing while the job looks "running". Changing a stateful query can make old state incompatible; plan savepoint-based upgrades. Watermarks set too tight drop late events from windows; too loose delays results.</p>
+<p><strong>Recovery.</strong> Restart from the latest checkpoint for crashes; restart from a savepoint for planned changes; for logic bugs, run a new job version from a chosen offset or timestamp into a new table, validate it, then swap readers (see the Kappa pattern in <a href="streaming-architectures-and-recovery.html">streaming architectures and recovery</a>).</p>
+<h2 id="streaming-analytics">Streaming Analytics<a class="headerlink" href="#streaming-analytics" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Streaming analytics computes results continuously over moving data: rolling revenue per minute, fraud scores per card, inventory alerts, live funnel conversion. It differs from streaming ingestion in that the output is an answer, not a copy.</p>
+<p><strong>How it works.</strong> Continuous queries group events into windows:</p>
+<ul>
+<li><strong>Tumbling</strong>: fixed, non-overlapping (every 5 minutes).</li>
+<li><strong>Hopping/sliding</strong>: fixed size, overlapping (10-minute window every minute).</li>
+<li><strong>Session</strong>: closes after a gap of inactivity per key.</li>
+</ul>
+<p>Watermarks decide when a window is considered complete. Late events can update prior results (emitting retractions), go to a side output, or be dropped. Results are written to a serving store (a key-value store, an OLAP database, or an Iceberg table for slower consumers).</p>
+<p><strong>Example (illustrative Flink SQL).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span>window_start,<span style="color: #bbbbbb"> </span>window_end,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">SUM</span>(amount_cents)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AS</span><span style="color: #bbbbbb"> </span>paid_cents,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">COUNT</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AS</span><span style="color: #bbbbbb"> </span>paid_orders
+<span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">TABLE</span>(TUMBLE(<span style="color: #008000; font-weight: bold">TABLE</span><span style="color: #bbbbbb"> </span>orders_src,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">DESCRIPTOR</span>(event_time),<span style="color: #bbbbbb"> </span><span style="color: #008000">INTERVAL</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;5&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">MINUTE</span>))
+<span style="color: #008000; font-weight: bold">WHERE</span><span style="color: #bbbbbb"> </span>status<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;paid&#39;</span>
+<span style="color: #008000; font-weight: bold">GROUP</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">BY</span><span style="color: #bbbbbb"> </span>window_start,<span style="color: #bbbbbb"> </span>window_end;
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Double counting from duplicate events (dedupe on <code>event_id</code> before aggregating); results that disagree with the batch warehouse because of different late-data rules or time zones; a dashboard that shows a partial window as if final.</p>
+<p><strong>Validation.</strong> Reconcile streaming aggregates against a batch recomputation of the same closed windows each day; label partial or provisional values in the serving layer; record the watermark and lateness policy alongside the metric definition.</p>
+<h2 id="micro-batches">Micro-Batches<a class="headerlink" href="#micro-batches" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> A micro-batch is a small, bounded slice of a stream (for example, all records that arrived in the last 30 seconds, or up to the latest offsets available when the trigger fired) processed as a single mini batch job.</p>
+<p><strong>How it works.</strong> At each trigger the engine records the offset range it will read, processes that range, writes the output, and then commits progress to a checkpoint or write-ahead log. Because each micro-batch has a fixed input range, a failed batch can be re-run with the same input, which makes recovery simple to reason about.</p>
+<p><strong>What it means for Iceberg.</strong> Each micro-batch typically produces one table commit. A 30-second trigger means about 2,880 snapshots per day per table, each adding data and metadata files. Plan compaction and snapshot expiry from day one, and avoid triggers faster than readers actually need.</p>
+<h2 id="micro-batching">Micro-Batching<a class="headerlink" href="#micro-batching" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Micro-batching is the processing model that runs a stream as a series of micro-batches. Spark Structured Streaming uses it by default; Kafka Connect sinks behave similarly by buffering records and flushing on a size or time threshold; the Iceberg Kafka Connect sink commits on a configured interval.</p>
+<p><strong>Inspectable example (illustrative PySpark).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>(spark<span style="color: #666666">.</span>readStream<span style="color: #666666">.</span>format(<span style="color: #BA2121">&quot;kafka&quot;</span>)
+    <span style="color: #666666">.</span>option(<span style="color: #BA2121">&quot;kafka.bootstrap.servers&quot;</span>, <span style="color: #BA2121">&quot;kafka:9092&quot;</span>)
+    <span style="color: #666666">.</span>option(<span style="color: #BA2121">&quot;subscribe&quot;</span>, <span style="color: #BA2121">&quot;shop.orders&quot;</span>)
+    <span style="color: #666666">.</span>option(<span style="color: #BA2121">&quot;startingOffsets&quot;</span>, <span style="color: #BA2121">&quot;earliest&quot;</span>)
+    <span style="color: #666666">.</span>load()
+    <span style="color: #666666">.</span>selectExpr(<span style="color: #BA2121">&quot;CAST(key AS STRING) AS order_key&quot;</span>, <span style="color: #BA2121">&quot;value&quot;</span>, <span style="color: #BA2121">&quot;timestamp&quot;</span>)
+    <span style="color: #666666">.</span>writeStream<span style="color: #666666">.</span>format(<span style="color: #BA2121">&quot;iceberg&quot;</span>)
+    <span style="color: #666666">.</span>outputMode(<span style="color: #BA2121">&quot;append&quot;</span>)
+    <span style="color: #666666">.</span>trigger(processingTime<span style="color: #666666">=</span><span style="color: #BA2121">&quot;1 minute&quot;</span>)
+    <span style="color: #666666">.</span>option(<span style="color: #BA2121">&quot;checkpointLocation&quot;</span>, <span style="color: #BA2121">&quot;s3://lake/checkpoints/orders_raw&quot;</span>)
+    <span style="color: #666666">.</span>toTable(<span style="color: #BA2121">&quot;lake.raw.order_events&quot;</span>))
+</code></pre></div>
+
+<p>The <code>checkpointLocation</code> stores which offsets each batch consumed. Deleting it or pointing a new query at an old location changes what gets reprocessed, so treat it as production state. A <code>trigger(availableNow=True)</code> run processes everything available and stops, which lets the same code run as a scheduled incremental batch.</p>
+<p><strong>Trade-offs.</strong> Higher throughput per unit of compute, simple exactly-once bookkeeping, and natural fit with table commits; latency is at least the trigger interval plus processing time. A batch that takes longer than its trigger interval causes the next batch to start late and lag to grow.</p>
+<h2 id="continuous-streaming">Continuous Streaming<a class="headerlink" href="#continuous-streaming" title="Permanent link">&para;</a></h2>
+<p><strong>What it is.</strong> Continuous streaming processes each record as soon as it arrives, without waiting to fill a batch. Flink is the reference example; Spark's experimental continuous processing mode supported only simple map-like operations with at-least-once guarantees, which is why most Spark streaming runs in micro-batches.</p>
+<p><strong>How it works.</strong> Operators run as long-lived tasks connected by network buffers. Fault tolerance comes from asynchronous checkpoints rather than per-batch commits, so processing latency can be milliseconds while durability is still checkpoint-based.</p>
+<p><strong>What it means for Iceberg.</strong> Continuous processing does not make an Iceberg table continuously fresh. Table visibility is still a commit, and commits are tied to checkpoints. If you need sub-second visibility, serve from a low-latency store or the stream itself, and use Iceberg for the durable, queryable history.</p>
+<h2 id="continuous-streaming-vs-micro-batching">Continuous Streaming vs Micro-Batching<a class="headerlink" href="#continuous-streaming-vs-micro-batching" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Micro-batching</th>
+<th>Continuous streaming</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processing latency</td>
+<td>Trigger interval plus batch time (seconds to minutes)</td>
+<td>Milliseconds to seconds</td>
+</tr>
+<tr>
+<td>Throughput efficiency</td>
+<td>High; per-batch overhead amortized</td>
+<td>High, but more sensitive to tuning</td>
+</tr>
+<tr>
+<td>Recovery model</td>
+<td>Re-run the failed batch's offset range</td>
+<td>Restore checkpoint, rewind sources</td>
+</tr>
+<tr>
+<td>Event-time state and timers</td>
+<td>Supported, coarser timing</td>
+<td>Fine-grained, first-class</td>
+</tr>
+<tr>
+<td>Iceberg freshness</td>
+<td>One commit per batch</td>
+<td>One commit per checkpoint</td>
+</tr>
+<tr>
+<td>Operational familiarity</td>
+<td>Batch-like, easy for Spark teams</td>
+<td>Requires state and checkpoint tuning</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Choosing.</strong> Start from the consumer's freshness need. If a dashboard refreshes every 15 minutes, a 5-minute micro-batch or even a scheduled incremental batch is cheaper and simpler. Choose continuous processing when the output feeds an automated decision that loses value within seconds (fraud, alerting) or when complex event-time state is central.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Run the Flink SQL example (or the PySpark one) against a local Kafka and an Iceberg REST catalog. Change the checkpoint or trigger interval from 60 seconds to 10 seconds, run for 30 minutes, and compare snapshot counts and average file sizes in the table metadata.</li>
+<li>Kill the job mid-run and restart it. Prove there are no duplicate <code>event_id</code> values in the table and no gaps compared with the topic.</li>
+<li>Build a 5-minute tumbling revenue aggregate. Inject one event 10 minutes late and document what happens with your watermark setting.</li>
+<li>Run compaction and snapshot expiry on the table and record file counts before and after.</li>
+<li>For three use cases (finance dashboard refreshed hourly, fraud scoring, raw clickstream landing), choose micro-batching or continuous processing and justify the choice with latency, cost, and recovery.</li>
+</ol>
+<h2 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h2>
+<ul>
+<li>You can explain why Iceberg table freshness follows checkpoint or trigger intervals, and you measured it.</li>
+<li>A forced restart produced neither duplicates nor gaps, verified by a reconciliation query.</li>
+<li>Your streaming aggregate has a documented watermark, lateness policy, and daily batch reconciliation.</li>
+<li>Your table has a compaction and snapshot-expiry plan with measured effect.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

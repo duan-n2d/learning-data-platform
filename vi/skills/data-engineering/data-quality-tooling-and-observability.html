@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Công cụ chất lượng dữ liệu và observability | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Profile dữ liệu trước khi tin dùng, viết check bằng Great Expectations và Soda, giám sát bằng nền tảng observability như Monte Carlo, và hiểu về tính nhất quán dữ liệu." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/data-quality-tooling-and-observability.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="cong-cu-chat-luong-du-lieu-va-observability">Công cụ chất lượng dữ liệu và observability<a class="headerlink" href="#cong-cu-chat-luong-du-lieu-va-observability" title="Permanent link">&para;</a></h1>
+<p><a href="data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a> giải thích <em>cần</em> kiểm tra gì và ở đâu. Trang này đề cập <em>cách</em> các team thường triển khai những kiểm tra đó: profiling để khám phá dữ liệu thực sự trông thế nào, framework kiểm thử khai báo (Great Expectations, Soda, dbt test), nền tảng observability theo dõi metadata production (Monte Carlo và tương tự), và các đảm bảo về tính nhất quán quyết định người đọc thấy phiên bản dữ liệu nào.</p>
+<p>Giả định cho các ví dụ: một mart Iceberg hoặc warehouse <code>analytics.fct_orders</code> có grain một dòng mỗi order line, timestamp theo UTC, batch hằng ngày cần hoàn tất trước 06:00 UTC, và một trợ lý Text2SQL trả lời từ mart đó.</p>
+<p>Một cách phân lớp hữu ích:</p>
+<table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Câu hỏi được trả lời</th>
+<th>Công cụ thường dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profiling</td>
+<td>Dữ liệu này thực sự chứa gì?</td>
+<td>SQL, ydata-profiling, profiler của catalog</td>
+</tr>
+<tr>
+<td>Kiểm thử khai báo</td>
+<td>Dữ liệu có đáp ứng các quy tắc đã viết ra không?</td>
+<td>dbt test, Great Expectations, Soda</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Có điều gì bất thường mà chưa ai viết quy tắc không?</td>
+<td>Monte Carlo, anomaly check của Soda, monitor mã nguồn mở</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-profiling">Data Profiling<a class="headerlink" href="#data-profiling" title="Permanent link">&para;</a></h2>
+<p>Data profiling là việc xem xét có hệ thống cấu trúc, nội dung và quan hệ của một dataset trước khi dựa vào nó. Profiling biến giả định ("<code>customer_id</code> là duy nhất") thành sự thật đo được và là bằng chứng để viết contract và test.</p>
+<p><strong>Cách hoạt động.</strong> Profiling thường được làm qua ba lượt:</p>
+<ol>
+<li><strong>Khám phá cấu trúc:</strong> kiểu, định dạng, độ dài, và giá trị có khớp kiểu khai báo hay không (ví dụ ngày được lưu dưới dạng chuỗi).</li>
+<li><strong>Khám phá nội dung:</strong> tỷ lệ null, số giá trị phân biệt, min/max, phân phối, giá trị phổ biến nhất, và mẫu như định dạng email hay số điện thoại; đây cũng là lúc phát hiện PII tiềm năng.</li>
+<li><strong>Khám phá quan hệ:</strong> khóa ứng viên, phụ thuộc hàm, và mức khớp của khóa ngoại với bảng cha.</li>
+</ol>
+<p><strong>Ví dụ (minh họa SQL profiling, kiểu Trino/ANSI):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb">                                          </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">row_count</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #008000; font-weight: bold">distinct</span><span style="color: #bbbbbb"> </span>order_line_id)<span style="color: #bbbbbb">                     </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>distinct_line_ids,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">sum</span>(<span style="color: #008000; font-weight: bold">case</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">when</span><span style="color: #bbbbbb"> </span>customer_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">then</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">else</span><span style="color: #bbbbbb"> </span><span style="color: #666666">0</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">end</span>)<span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span>.<span style="color: #666666">0</span><span style="color: #bbbbbb"> </span><span style="color: #666666">/</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>customer_null_rate,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">min</span>(order_ts)<span style="color: #bbbbbb">                                     </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>min_order_ts,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">max</span>(order_ts)<span style="color: #bbbbbb">                                     </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>max_order_ts,
+<span style="color: #bbbbbb">  </span>approx_percentile(net_amount,<span style="color: #bbbbbb"> </span><span style="color: #666666">0</span>.<span style="color: #666666">5</span>)<span style="color: #bbbbbb">                </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>median_net_amount,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">sum</span>(<span style="color: #008000; font-weight: bold">case</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">when</span><span style="color: #bbbbbb"> </span>net_amount<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">0</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">then</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">else</span><span style="color: #bbbbbb"> </span><span style="color: #666666">0</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">end</span>)<span style="color: #bbbbbb">   </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>negative_amounts
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.fct_orders
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>order_date<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;=</span><span style="color: #bbbbbb"> </span><span style="color: #008000">date</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-10-01&#39;</span>;
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Khám phá quan hệ: tỷ lệ dòng mồ côi so với dimension khách hàng.</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>orphan_lines
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.fct_orders<span style="color: #bbbbbb"> </span>f
+<span style="color: #008000; font-weight: bold">left</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>analytics.dim_customer<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>f.customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.customer_id
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.customer_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span>;
+</code></pre></div>
+
+<p><strong>Lỗi thường gặp.</strong> Chỉ profile một mẫu gần đây và bỏ sót trường hợp biên trong lịch sử; công bố profile kèm giá trị phổ biến thô của cột nhạy cảm; coi profile làm một lần là sự thật vĩnh viễn.</p>
+<p><strong>Kiểm chứng.</strong> Mỗi quy tắc contract phải truy về một quan sát profiling hoặc một quyết định nghiệp vụ. Profile lại sau khi hệ thống nguồn thay đổi và so sánh với profile trước.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Kết quả profiling (khoảng giá trị, tỷ lệ null, giá trị phân biệt của cột ít giá trị) là ngữ cảnh rất tốt cho trợ lý: nó cho mô hình biết <code>status</code> có năm giá trị hợp lệ và <code>net_amount</code> có thể âm với hàng trả lại. Loại cột nhạy cảm khỏi mọi profile được đưa vào prompt.</p>
+<h2 id="great-expectations-gx">Great Expectations (GX)<a class="headerlink" href="#great-expectations-gx" title="Permanent link">&para;</a></h2>
+<p>Great Expectations, nay được đóng gói thành <strong>GX Core</strong> (mã nguồn mở, Python) cùng dịch vụ thương mại GX Cloud, biểu diễn kiểm thử dữ liệu dưới dạng <em>Expectation</em>: các khẳng định có tên và tham số như "giá trị trong cột này không null" hay "giá trị nằm trong khoảng 0 đến 10.000". Expectation được gom thành suite, chạy trên các batch dữ liệu, và tạo ra kết quả validation cùng tài liệu dễ đọc ("Data Docs").</p>
+<p><strong>Cách hoạt động.</strong> Bạn cấu hình nguồn dữ liệu (pandas, Spark, hoặc SQL qua SQLAlchemy), định nghĩa batch (một bảng, một partition, một truy vấn), gắn expectation suite và chạy validation, thường qua checkpoint để kích hoạt thêm hành động như lưu kết quả hoặc gửi thông báo. API thay đổi đáng kể giữa dòng 0.x và 1.x, nên hãy ghim phiên bản và theo tài liệu của đúng phiên bản bạn cài.</p>
+<p><strong>Ví dụ (minh họa, phong cách GX Core 1.x):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">great_expectations</span> <span style="color: #008000; font-weight: bold">as</span> <span style="color: #0000FF; font-weight: bold">gx</span>
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">great_expectations.expectations</span> <span style="color: #008000; font-weight: bold">as</span> <span style="color: #0000FF; font-weight: bold">gxe</span>
+
+context <span style="color: #666666">=</span> gx<span style="color: #666666">.</span>get_context()
+suite <span style="color: #666666">=</span> context<span style="color: #666666">.</span>suites<span style="color: #666666">.</span>add(gx<span style="color: #666666">.</span>ExpectationSuite(name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;fct_orders_contract&quot;</span>))
+suite<span style="color: #666666">.</span>add_expectation(gxe<span style="color: #666666">.</span>ExpectColumnValuesToNotBeNull(column<span style="color: #666666">=</span><span style="color: #BA2121">&quot;order_line_id&quot;</span>))
+suite<span style="color: #666666">.</span>add_expectation(gxe<span style="color: #666666">.</span>ExpectColumnValuesToBeUnique(column<span style="color: #666666">=</span><span style="color: #BA2121">&quot;order_line_id&quot;</span>))
+suite<span style="color: #666666">.</span>add_expectation(gxe<span style="color: #666666">.</span>ExpectColumnValuesToBeInSet(
+    column<span style="color: #666666">=</span><span style="color: #BA2121">&quot;status&quot;</span>, value_set<span style="color: #666666">=</span>[<span style="color: #BA2121">&quot;placed&quot;</span>, <span style="color: #BA2121">&quot;paid&quot;</span>, <span style="color: #BA2121">&quot;shipped&quot;</span>, <span style="color: #BA2121">&quot;delivered&quot;</span>, <span style="color: #BA2121">&quot;returned&quot;</span>]))
+suite<span style="color: #666666">.</span>add_expectation(gxe<span style="color: #666666">.</span>ExpectColumnValuesToBeBetween(
+    column<span style="color: #666666">=</span><span style="color: #BA2121">&quot;net_amount&quot;</span>, min_value<span style="color: #666666">=-10000</span>, max_value<span style="color: #666666">=100000</span>, mostly<span style="color: #666666">=0.999</span>))
+</code></pre></div>
+
+<p><strong>So sánh với Soda và dbt test.</strong> dbt test nằm cạnh model và lý tưởng cho khóa, quan hệ và giá trị được chấp nhận trong phép biến đổi SQL. GX hợp với pipeline thiên về Python, dataframe, và team muốn tài liệu kết quả phong phú. Soda có ngôn ngữ YAML gọn và dễ chạy từ CI hoặc orchestrator. Nhiều team dùng dbt test cho logic model và một trong GX hoặc Soda ở ranh giới ingestion; tránh lặp cùng một quy tắc trong ba công cụ.</p>
+<p><strong>Lỗi thường gặp.</strong> Ngưỡng <code>mostly</code> đặt quá lỏng nên test không bao giờ fail; suite chạy trên toàn bảng mỗi lần nên ngày càng tốn kém; kết quả được lưu nhưng không cảnh báo ai; nâng cấp phiên bản âm thầm thay đổi hành vi.</p>
+<p><strong>Kiểm chứng.</strong> Tạo một batch lỗi đã biết (khóa trùng, status ngoài tập hợp) và xác nhận suite fail với đúng tên expectation mong đợi. Theo dõi thời gian chạy và chi phí.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Chạy GX trên batch trước khi commit vào bảng Iceberg (write-audit-publish), để trợ lý không bao giờ thấy snapshot chưa được kiểm định.</p>
+<h2 id="soda">Soda<a class="headerlink" href="#soda" title="Permanent link">&para;</a></h2>
+<p>Soda là công cụ chất lượng dữ liệu có check được viết bằng <strong>SodaCL</strong>, một ngôn ngữ dựa trên YAML. Soda Core (CLI và thư viện Python mã nguồn mở) thực thi check trên warehouse, lakehouse engine và dataframe; Soda Cloud bổ sung phát hiện bất thường, dashboard, workflow sự cố và tính năng contract.</p>
+<p><strong>Cách hoạt động.</strong> File cấu hình định nghĩa kết nối nguồn dữ liệu; file check liệt kê các check cho từng dataset. <code>soda scan</code> dịch check thành SQL, chạy chúng và trả về pass, warn hoặc fail cho từng check, với exit code khác 0 khi thất bại để job CI hoặc task của orchestrator có thể dừng.</p>
+<p><strong>Ví dụ (minh họa file check SodaCL):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">checks for fct_orders</span>:
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span>row_count &gt; 0
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span>duplicate_count(order_line_id) = 0
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span>missing_count(customer_id) = 0
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">invalid_count(status) = 0</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">valid values</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">placed</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">paid</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">shipped</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">delivered</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">returned</span>]
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span>freshness(order_ts) &lt; 1d
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">failed rows</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>net amount must not exceed gross amount
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">fail query</span>:<span style="color: #bbbbbb"> </span>|
+<span style="color: #bbbbbb">        </span><span style="color: #880000">select order_line_id from fct_orders where net_amount &gt; gross_amount</span>
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">row_count</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">warn</span>:<span style="color: #bbbbbb"> </span>when &lt; 50000
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">fail</span>:<span style="color: #bbbbbb"> </span>when &lt; 10000
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>soda<span style="color: #bbbbbb"> </span>scan<span style="color: #bbbbbb"> </span>-d<span style="color: #bbbbbb"> </span>lakehouse<span style="color: #bbbbbb"> </span>-c<span style="color: #bbbbbb"> </span>configuration.yml<span style="color: #bbbbbb"> </span>checks/fct_orders.yml
+</code></pre></div>
+
+<p><strong>Phát hiện bất thường và contract.</strong> Anomaly check học lịch sử của một chỉ số (ví dụ số dòng hằng ngày) và đánh dấu điểm ngoại lai; chúng cần đủ lịch sử và hiểu tính mùa vụ để tránh nhiễu. Tính năng contract của Soda cho phép producer khai báo schema và check chạy trong CI trước khi thay đổi được merge. Hãy xác nhận tính năng nào thuộc gói mã nguồn mở và tính năng nào thuộc dịch vụ thương mại với phiên bản bạn dùng.</p>
+<p><strong>Lỗi thường gặp.</strong> <code>freshness</code> tính trên cột có múi giờ khác với dự kiến; mẫu "failed rows" gửi dữ liệu nhạy cảm lên dashboard SaaS; ngưỡng warn không ai theo dõi.</p>
+<p><strong>Kiểm chứng.</strong> Chạy scan trên fixture chứa từng loại lỗi và khẳng định exit code cùng tên check bị fail trong CI.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Lưu kết quả scan cùng snapshot ID đã được kiểm định, để câu trả lời của trợ lý có thể truy về một snapshot đã qua check.</p>
+<h2 id="monte-carlo">Monte Carlo<a class="headerlink" href="#monte-carlo" title="Permanent link">&para;</a></h2>
+<p>Monte Carlo là nền tảng <strong>data observability</strong> thương mại. Thay vì chỉ dựa vào quy tắc do kỹ sư viết, nó thu thập metadata và query log từ warehouse, lakehouse engine, orchestrator và công cụ BI, học các mẫu bình thường, và cảnh báo về "data downtime": bảng bị cũ, khối lượng thay đổi bất ngờ, schema thay đổi, phân phối dịch chuyển và đường lineage bị đứt.</p>
+<p><strong>Cách hoạt động.</strong> Nền tảng kết nối với quyền đọc metadata và lịch sử truy vấn (và với một số monitor, quyền đọc mẫu dữ liệu hoặc giá trị tổng hợp). Nó dựng đồ thị lineage từ query log, áp dụng monitor tự động về freshness, volume và schema trên nhiều bảng, và cho phép bạn thêm quy tắc SQL tùy chỉnh cho các trường quan trọng. Sự cố gom các cảnh báo liên quan và chỉ ra nguyên nhân upstream cùng tác động downstream.</p>
+<p><strong>Ví dụ (minh họa định nghĩa monitor, kiểu monitors-as-code):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">monitors</span>:
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>freshness
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">table</span>:<span style="color: #bbbbbb"> </span>analytics.fct_orders
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">expect_update_by</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;06:00</span><span style="color: #19177C"> </span><span style="color: #BA2121">UTC</span><span style="color: #19177C"> </span><span style="color: #BA2121">daily&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">severity</span>:<span style="color: #bbbbbb"> </span>high
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>field_health
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">table</span>:<span style="color: #bbbbbb"> </span>analytics.fct_orders
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">fields</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">net_amount</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">customer_id</span>]
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">metrics</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">null_rate</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">mean</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">negative_rate</span>]
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>custom_sql
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>refunds_never_exceed_sales
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">sql</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;select</span><span style="color: #19177C"> </span><span style="color: #BA2121">count(*)</span><span style="color: #19177C"> </span><span style="color: #BA2121">from</span><span style="color: #19177C"> </span><span style="color: #BA2121">analytics.fct_orders</span><span style="color: #19177C"> </span><span style="color: #BA2121">where</span><span style="color: #19177C"> </span><span style="color: #BA2121">net_amount</span><span style="color: #19177C"> </span><span style="color: #BA2121">&lt;</span><span style="color: #19177C"> </span><span style="color: #BA2121">-gross_amount&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">alert_when</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;&gt;</span><span style="color: #19177C"> </span><span style="color: #BA2121">0&quot;</span>
+<span style="color: #008000; font-weight: bold">notify</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">sales-data-oncall</span>]
+</code></pre></div>
+
+<p><strong>Lỗi thường gặp.</strong> Quá tải cảnh báo do giám sát hàng nghìn bảng ít giá trị; tin quá mức vào ngưỡng học được sau một thay đổi nghiệp vụ hợp lệ; cấp cho nhà cung cấp quyền truy cập dữ liệu rộng hơn cần thiết; không định tuyến tới chủ sở hữu nên sự cố ai cũng thấy mà không ai xử lý.</p>
+<p><strong>Kiểm chứng.</strong> Theo dõi độ chính xác (tỷ lệ cảnh báo là vấn đề thật) và thời gian phát hiện sự cố. Rà soát quyền truy cập mà nền tảng nắm giữ theo nguyên tắc đặc quyền tối thiểu.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Observability bắt được những lỗi không ai dự đoán. Đưa các sự cố đang mở vào trạng thái của trợ lý để nó có thể cảnh báo "dữ liệu đơn hàng hôm nay bị trễ" thay vì tự tin trả lời từ lần nạp dở dang hôm qua. Nếu không có nền tảng thương mại, có thể dựng năng lực tương đương bằng monitor mã nguồn mở cộng với OpenLineage.</p>
+<h2 id="data-consistency">Data Consistency<a class="headerlink" href="#data-consistency" title="Permanent link">&para;</a></h2>
+<p>Tính nhất quán dữ liệu có hai nghĩa liên quan, và cả hai đều quan trọng trong nền tảng dữ liệu:</p>
+<ol>
+<li><strong>Nhất quán ở mức hệ thống:</strong> người đọc thấy phiên bản dữ liệu nào khi dữ liệu được nhân bản hoặc cập nhật đồng thời. Với <em>strong consistency</em>, mọi lần đọc đều thấy lần ghi đã commit mới nhất; với <em>eventual consistency</em>, các bản sao hội tụ theo thời gian và người đọc có thể tạm thấy dữ liệu cũ. Định lý CAP phát biểu rằng khi xảy ra phân vùng mạng, hệ thống phân tán phải chọn giữa tính nhất quán và tính sẵn sàng.</li>
+<li><strong>Nhất quán về ngữ nghĩa:</strong> cùng một sự kiện có cùng giá trị giữa các bảng, hệ thống và báo cáo (ví dụ doanh thu trong mart bằng doanh thu trong sổ cái tài chính cho cùng kỳ).</li>
+</ol>
+<p><strong>Cách hoạt động trong lakehouse.</strong> Iceberg cung cấp <em>snapshot isolation</em> cho từng bảng: một commit đổi con trỏ metadata một cách nguyên tử trong catalog, và người đọc thấy snapshot cũ hoặc mới, không bao giờ lẫn lộn. Các object store lớn hiện cung cấp strong read-after-write consistency cho object (Amazon S3 đã làm vậy từ cuối năm 2020), giúp mọi thứ đơn giản hơn. Tuy nhiên, tính nhất quán giữa <em>nhiều</em> bảng không tự động có: dashboard join <code>fct_orders</code> (đã làm mới) với <code>dim_customer</code> (chưa làm mới) có thể cho kết quả không nhất quán. Bản sao CDC và cache còn thêm độ trễ.</p>
+<p><strong>Ví dụ (minh họa đối soát giữa các hệ thống):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Nhất quán ngữ nghĩa: mart so với sổ cái cho kỳ đã khóa, dung sai 0.01.</span>
+<span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span>m.<span style="color: #008000; font-weight: bold">period</span>,
+<span style="color: #bbbbbb">  </span>m.revenue<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>mart_revenue,
+<span style="color: #bbbbbb">  </span>l.revenue<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>ledger_revenue,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">abs</span>(m.revenue<span style="color: #bbbbbb"> </span><span style="color: #666666">-</span><span style="color: #bbbbbb"> </span>l.revenue)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>diff
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.monthly_revenue<span style="color: #bbbbbb"> </span>m
+<span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>finance.ledger_monthly<span style="color: #bbbbbb"> </span>l<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">using</span><span style="color: #bbbbbb"> </span>(<span style="color: #008000; font-weight: bold">period</span>)
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>m.<span style="color: #008000; font-weight: bold">period</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-10&#39;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">and</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">abs</span>(m.revenue<span style="color: #bbbbbb"> </span><span style="color: #666666">-</span><span style="color: #bbbbbb"> </span>l.revenue)<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">0</span>.<span style="color: #666666">01</span>;
+</code></pre></div>
+
+<p><strong>Lỗi thường gặp.</strong> Người đọc truy vấn bản sao có độ trễ không xác định; bảng dimension và fact được công bố ở các thời điểm khác nhau; cache tiếp tục phục vụ giá trị sau khi đã sửa; báo cáo dựng từ các snapshot khác nhau của cùng một bảng.</p>
+<p><strong>Kiểm chứng.</strong> Công bố các bảng liên quan cùng nhau (ví dụ gắn nhãn một tập snapshot ID nhất quán, hoặc dùng workflow branch-and-merge), ghi lại độ trễ bản sao, và chạy đối soát cho các kỳ đã khóa.</p>
+<p><strong>Vị trí trong lakehouse / Text2SQL.</strong> Cho trợ lý ghi lại snapshot ID hoặc mốc thời gian dữ liệu nó đã truy vấn và hiển thị "dữ liệu tính đến" trong câu trả lời, để có thể giải thích khi hai câu trả lời khác nhau.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Profile <code>fct_orders</code> (hoặc mart của Project 1) qua ba lượt và viết ba quy tắc contract có căn cứ từ profile.</li>
+<li>Cài đặt cùng ba quy tắc đó một lần bằng dbt test và một lần bằng GX hoặc Soda. Quyết định giữ cách nào và ghi lại lý do.</li>
+<li>Tạo một batch lỗi có khóa trùng, status không hợp lệ và timestamp cũ. Xác nhận mỗi công cụ báo cáo từng lỗi riêng biệt và trả về exit code thất bại.</li>
+<li>Viết monitor freshness và volume có định tuyến tới chủ sở hữu; mô phỏng một lần nạp trễ và đo thời gian phát hiện.</li>
+<li>Chạy truy vấn đối soát cho một kỳ đã khóa và ghi lại dung sai cùng người phê duyệt ngoại lệ.</li>
+</ol>
+<h3 id="tieu-chi-hoan-thanh">Tiêu chí hoàn thành<a class="headerlink" href="#tieu-chi-hoan-thanh" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mỗi check được giữ lại truy về một quan sát profiling hoặc quy tắc nghiệp vụ, và không quy tắc nào bị lặp giữa các công cụ mà không có lý do.</li>
+<li>Một check thất bại chặn việc công bố snapshot bị ảnh hưởng, và trợ lý không thể đọc snapshot bị chặn.</li>
+<li>Cảnh báo tới được một chủ sở hữu cụ thể, và bạn báo cáo được thời gian phát hiện trong bài mô phỏng.</li>
+<li>Câu trả lời của trợ lý có mốc "dữ liệu tính đến" hoặc tham chiếu snapshot.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

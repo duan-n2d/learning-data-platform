@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cẩm nang nền tảng Data Engineering | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Nền tảng thực hành về vòng đời dữ liệu, kiến trúc, mô hình hóa, ngữ nghĩa và vai trò kỹ sư." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/field-guide/foundations.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="cam-nang-nen-tang-data-engineering">Cẩm nang nền tảng Data Engineering<a class="headerlink" href="#cam-nang-nen-tang-data-engineering" title="Permanent link">&para;</a></h1>
+<p>Cẩm nang này kết nối các ý tưởng cốt lõi phía sau một nền tảng dữ liệu. Đây là nội dung học nguyên bản của curriculum, không sao chép bản đồ đọc bên ngoài. Dùng các bài liên quan để thực hành chi tiết; dùng trang này để hiểu các khái niệm gắn với nhau thế nào.</p>
+<h2 id="1-data-engineering-lam-gi">1. Data Engineering làm gì?<a class="headerlink" href="#1-data-engineering-lam-gi" title="Permanent link">&para;</a></h2>
+<p>Data Engineering xây dựng và vận hành hệ thống giúp dữ liệu sẵn có, dễ hiểu, đáng tin cậy và được quản trị phù hợp cho người dùng/ứng dụng. Công việc gồm thu nhận dữ liệu, giữ lịch sử, biến đổi thành dạng hữu ích, phục vụ qua giao diện thích hợp và vận hành toàn bộ luồng khi yêu cầu thay đổi.</p>
+<p>Pipeline thành công không chỉ là task trả mã thoát bằng zero. Consumer cần biết mỗi giá trị có nghĩa gì, mới tới đâu, vượt qua kiểm tra chất lượng nào, ai sở hữu và hệ thống phản ứng ra sao khi nguồn trễ hoặc đổi cấu trúc.</p>
+<h2 id="2-vong-oi-du-lieu">2. Vòng đời dữ liệu<a class="headerlink" href="#2-vong-oi-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Vòng đời hữu ích là một chu trình phản hồi:</p>
+<ol>
+<li><strong>Khám phá:</strong> xác định người dùng, quyết định, nguồn, ràng buộc và kết quả mong đợi.</li>
+<li><strong>Thiết kế:</strong> đặt grain, contract, kiến trúc, quyền, mục tiêu freshness và hành vi lỗi.</li>
+<li><strong>Ingestion:</strong> lấy snapshot hoặc thay đổi kèm định danh, event time và checkpoint phát lại.</li>
+<li><strong>Biến đổi:</strong> chuẩn hóa biểu diễn và mã hóa logic nghiệp vụ đã được duyệt.</li>
+<li><strong>Phục vụ:</strong> công bố qua mart, metric model, API, báo cáo hoặc ứng dụng.</li>
+<li><strong>Vận hành:</strong> quan sát chất lượng, freshness, latency, chi phí và quyền; xử lý sự cố.</li>
+<li><strong>Phát triển hoặc ngừng:</strong> chuyển người dùng an toàn, truyền thông thay đổi và xóa dữ liệu cũ theo chính sách lưu giữ.</li>
+</ol>
+<p>Vòng đời mang tính lặp. Sự cố production có thể làm lộ contract thiếu; consumer mới có thể cần mô hình serving khác. Ghi lại tín hiệu phản hồi và dùng chúng để sửa thiết kế thay vì liên tục thêm vá tạm.</p>
+<h2 id="3-kien-truc-theo-dau-du-lieu-khong-theo-logo">3. Kiến trúc: theo dấu dữ liệu, không theo logo<a class="headerlink" href="#3-kien-truc-theo-dau-du-lieu-khong-theo-logo" title="Permanent link">&para;</a></h2>
+<p>Với một sự thật nghiệp vụ, vẽ luồng từ nguồn tới quyết định. Đơn đã thanh toán có thể được ghi trong database vận hành, lấy bằng batch hằng ngày hoặc connector CDC, lưu ở vùng raw bền vững, biến đổi thành model order-line/doanh thu ngày rồi phục vụ BI hoặc ứng dụng.</p>
+<p>Ở mỗi ranh giới, xác định:</p>
+<ul>
+<li>Hệ thống chuẩn và ai sở hữu ý nghĩa.</li>
+<li>Định danh, thời điểm sự kiện, thời điểm ingestion và phiên bản schema.</li>
+<li>Dữ liệu được sao chép, biến đổi, lọc hay join ra sao.</li>
+<li>Ranh giới tin cậy/truy cập, kể cả dịch vụ bên ngoài.</li>
+<li>Freshness, hành vi retry và cách khôi phục kỳ vọng.</li>
+<li>Consumer và contract mà consumer dựa vào.</li>
+</ul>
+<p>Sơ đồ cuối cần chỉ ra lỗi phát hiện ở đâu và ai xử lý. Chọn sản phẩm phổ biến mà chưa định nghĩa ranh giới thì chưa phải thiết kế kiến trúc.</p>
+<h2 id="4-mo-hinh-hoa-o-nhieu-cap-o">4. Mô hình hóa ở nhiều cấp độ<a class="headerlink" href="#4-mo-hinh-hoa-o-nhieu-cap-o" title="Permanent link">&para;</a></h2>
+<p><strong>Mô hình khái niệm</strong> gọi tên khái niệm nghiệp vụ và quan hệ. <strong>Mô hình logic</strong> định nghĩa entity, thuộc tính, định danh và cardinality mà chưa gắn database. <strong>Mô hình vật lý</strong> ánh xạ thành bảng, cột, kiểu dữ liệu, khóa, partition và ràng buộc theo engine.</p>
+<p>ERD là công cụ truyền đạt cấu trúc logic. Nó cần thể hiện quan hệ một-một, một-nhiều, tùy chọn hay nhiều-nhiều. Xác minh sơ đồ với dữ liệu quan sát và quy tắc nghiệp vụ; sơ đồ đẹp không biến giả định sai về nguồn thành sự thật.</p>
+<h3 id="chuan-hoa">Chuẩn hóa<a class="headerlink" href="#chuan-hoa" title="Permanent link">&para;</a></h3>
+<p>Chuẩn hóa tách dữ kiện theo phụ thuộc. Trong hệ thống vận hành, nó giảm bất thường như phải cập nhật địa chỉ khách hàng ở nhiều dòng hoặc xóa mất bản ghi sản phẩm duy nhất khi xóa đơn. Dạng chuẩn một, hai, ba là công cụ suy luận về nhóm lặp và phụ thuộc, không phải đích cần tối đa hóa ở mọi schema phân tích.</p>
+<h3 id="dimensional-modeling">Dimensional modeling<a class="headerlink" href="#dimensional-modeling" title="Permanent link">&para;</a></h3>
+<p>Mô hình dimensional tổ chức phép đo quanh quy trình nghiệp vụ. Fact có grain rõ và measure; dimension cung cấp ngữ cảnh mô tả. Dimension conform giúp nhiều quy trình dùng khái niệm chung nhất quán như khách hàng, ngày hay sản phẩm. Bus matrix ánh xạ quy trình vào dimension dùng chung để lập kế hoạch tập mart nhất quán.</p>
+<h3 id="inmon-va-kimball-la-cac-truyen-thong-thiet-ke">Inmon và Kimball là các truyền thống thiết kế<a class="headerlink" href="#inmon-va-kimball-la-cac-truyen-thong-thiet-ke" title="Permanent link">&para;</a></h3>
+<p>Cách tiếp cận kiểu Inmon thường bắt đầu bằng warehouse doanh nghiệp tích hợp, chuẩn hóa rồi tạo mart downstream. Nó nhấn mạnh tích hợp chung nhưng có thể cần nhiều phối hợp ban đầu. Cách kiểu Kimball xây quanh quy trình, fact và dimension conform, thường bàn giao mart hữu ích từng bước. Cách này làm rõ câu hỏi phân tích nhưng cần kỷ luật giữ dimension conform.</p>
+<p>Đây là truyền thống thiết kế hữu ích, không phải luật loại trừ nhau. Platform có thể dùng tầng tích hợp chuẩn hóa rồi công bố mart dimensional. Chọn theo độ phức tạp nguồn, yêu cầu lịch sử, ràng buộc bàn giao và nhu cầu consumer.</p>
+<h3 id="entity-centric-va-cac-mo-hinh-khac">Entity-centric và các mô hình khác<a class="headerlink" href="#entity-centric-va-cac-mo-hinh-khac" title="Permanent link">&para;</a></h3>
+<p>Mô hình entity-centric tổ chức thông tin quanh entity nghiệp vụ bền vững và quan hệ thay vì bắt đầu từ báo cáo. Cách này hữu ích khi nhiều trường hợp dùng cần góc nhìn khách hàng, sản phẩm hoặc tài khoản nhất quán. Thành công phụ thuộc giải quyết định danh và quyền sở hữu quan hệ rõ.</p>
+<p>Data Vault, Anchor Modeling, activity schema và mô hình quan hệ xử lý các bài toán thay đổi/lịch sử khác nhau. Data Vault tách khóa/quan hệ nghiệp vụ khỏi ngữ cảnh mô tả có lịch sử. Anchor Modeling tách định danh ổn định khỏi thuộc tính thay đổi. Activity schema biểu diễn sự kiện theo thời gian, actor và entity liên quan. Mỗi cách thêm cấu trúc hoặc yêu cầu diễn giải; chỉ dùng khi bài toán tích hợp/lịch sử biện minh cho chi phí đó.</p>
+<h2 id="5-xem-data-asset-la-giao-dien-uoc-ho-tro">5. Xem data asset là giao diện được hỗ trợ<a class="headerlink" href="#5-xem-data-asset-la-giao-dien-uoc-ho-tro" title="Permanent link">&para;</a></h2>
+<p>Data asset là đầu ra được duy trì mà người khác phụ thuộc: bảng, stream, metric model, API hoặc bộ tài liệu curated. Asset hữu ích có mục đích, chủ sở hữu, schema, grain, kỳ vọng chất lượng, freshness, quyền, lineage và chính sách thay đổi.</p>
+<p>Data product là asset được xem như giao diện được hỗ trợ cho consumer xác định. Cần đường hỗ trợ và kế hoạch vòng đời, không chỉ có tên gọi. Nếu không có consumer, owner hay kỳ vọng, trước tiên hãy xác định có nên duy trì asset đó không.</p>
+<h2 id="6-y-nghia-ngu-nghia-va-lineage">6. Ý nghĩa, ngữ nghĩa và lineage<a class="headerlink" href="#6-y-nghia-ngu-nghia-va-lineage" title="Permanent link">&para;</a></h2>
+<p>Semantic layer biểu diễn entity, dimension, metric và quan hệ hợp lệ dưới dạng dùng lại. Định nghĩa metric cần grain, biểu thức, bộ lọc, cơ sở thời gian, đơn vị, cách xử lý tiền tệ, owner và ví dụ. Thuật ngữ glossary không có logic thực thi có thể lệch query thật; query không có định nghĩa nghiệp vụ có thể đúng kỹ thuật nhưng trả lời sai câu hỏi.</p>
+<p>Lineage ghi cách dữ liệu đi từ nguồn qua phép biến đổi đến consumer. Lineage kỹ thuật giúp tìm model bị ảnh hưởng khi schema đổi; lineage nghiệp vụ giải thích vì sao biến đổi tồn tại và quyết định nào được hỗ trợ. Dùng cả hai khi có thể để chẩn đoán sự cố, kiểm toán và ngừng asset an toàn.</p>
+<h2 id="7-vai-tro-data-engineer">7. Vai trò Data Engineer<a class="headerlink" href="#7-vai-tro-data-engineer" title="Permanent link">&para;</a></h2>
+<p>Data Engineer kết hợp phát triển phần mềm, mô hình hóa, tư duy hệ thống phân tán, bảo mật và vận hành. Họ chuyển đổi giữa người dùng domain và hệ thống kỹ thuật, làm rõ giả định ngầm và giúp consumer dùng dữ liệu mà không cần đoán cách tạo ra nó.</p>
+<p>Vai trò này giao với Software Engineering ở test, review mã, thiết kế module, CI/CD, độ tin cậy và ứng phó sự cố. Điểm nhấn riêng là ý nghĩa dữ liệu, grain, hành vi thời gian, chất lượng, lineage và workload phân tích. Không vai trò nào chỉ là quản trị công cụ; thực hành tốt cần hiểu người dùng, ghi quyết định, xử lý sự cố và cải thiện hệ thống dựa trên bằng chứng.</p>
+<h2 id="checklist-ra-soat-thuc-te">Checklist rà soát thực tế<a class="headerlink" href="#checklist-ra-soat-thuc-te" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Thành viên mới có thể truy ngược một giá trị từ nguồn tới consumer không?</li>
+<li>Grain của từng bảng có được nêu trước khi chọn measure và join không?</li>
+<li>Ownership, freshness, quality, quyền và retention đã rõ chưa?</li>
+<li>Kiểu modeling có phù hợp yêu cầu thay đổi và lịch sử không?</li>
+<li>Consumer có tìm được định nghĩa, lineage và owner hỗ trợ không?</li>
+<li>Có cách đã kiểm thử để replay, sửa hoặc ngừng asset không?</li>
+</ul>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Chọn metric như doanh thu đã trả theo tháng. Vẽ luồng nguồn tới consumer, tạo ERD khái niệm, nêu grain fact, xác định dimension dùng chung, viết contract metric và đánh dấu lineage kỹ thuật/nghiệp vụ. Thêm một lần sửa muộn, mô tả kết quả công bố đổi thế nào và thông báo consumer ra sao.</p>
+<h2 id="hoc-tiep">Học tiếp<a class="headerlink" href="#hoc-tiep" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc platform và vòng đời</a></li>
+<li><a href="../data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a></li>
+<li><a href="../data-engineering/governance-and-data-products.html">Governance và data product</a></li>
+<li><a href="../ai/semantic-layer.html">Lớp ngữ nghĩa</a></li>
+<li><a href="../../projects/project-1-analytics-warehouse.html">Dự án 1: Kho dữ liệu phân tích cốt lõi</a></li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

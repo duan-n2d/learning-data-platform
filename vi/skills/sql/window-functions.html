@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Window Function trong SQL | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Học xếp hạng, tổng lũy kế, lag/lead và các mẫu SQL phân tích." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/sql/window-functions.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="window-function-trong-sql">Window Function trong SQL<a class="headerlink" href="#window-function-trong-sql" title="Permanent link">&para;</a></h1>
+<p>Window function tính giá trị trên một tập dòng có liên quan mà vẫn giữ chi tiết từng dòng. Khác <code>GROUP BY</code>, nó không gộp các dòng thành một dòng mỗi nhóm.</p>
+<h2 id="mo-hinh-tu-duy">Mô hình tư duy<a class="headerlink" href="#mo-hinh-tu-duy" title="Permanent link">&para;</a></h2>
+<p>Window function tính trên tập dòng liên quan với dòng hiện tại. <code>PARTITION BY</code> xác định nhóm, <code>ORDER BY</code> xác định thứ tự, còn frame xác định những dòng nào trong thứ tự đó được dùng.</p>
+<h2 id="tong-luy-ke">Tổng lũy kế<a class="headerlink" href="#tong-luy-ke" title="Permanent link">&para;</a></h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span>customer_id,
+<span style="color: #bbbbbb">  </span>order_date,
+<span style="color: #bbbbbb">  </span>revenue,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">sum</span>(revenue)<span style="color: #bbbbbb"> </span>over<span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">    </span>partition<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>customer_id
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">order</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>order_date
+<span style="color: #bbbbbb">  </span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>running_revenue
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>fact_orders;
+</code></pre></div>
+
+<h2 id="xep-hang-va-chon-dong-moi-nhat-co-tinh-tat-inh">Xếp hạng và chọn dòng mới nhất có tính tất định<a class="headerlink" href="#xep-hang-va-chon-dong-moi-nhat-co-tinh-tat-inh" title="Permanent link">&para;</a></h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">with</span><span style="color: #bbbbbb"> </span>ranked_events<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">    </span>customer_id,
+<span style="color: #bbbbbb">    </span>event_id,
+<span style="color: #bbbbbb">    </span>event_time,
+<span style="color: #bbbbbb">    </span>row_number()<span style="color: #bbbbbb"> </span>over<span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">      </span>partition<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>customer_id
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">order</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>event_time<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">desc</span>,<span style="color: #bbbbbb"> </span>event_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">desc</span>
+<span style="color: #bbbbbb">    </span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>row_num
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>customer_events
+)
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>customer_id,<span style="color: #bbbbbb"> </span>event_id,<span style="color: #bbbbbb"> </span>event_time
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>ranked_events
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>row_num<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span>;
+</code></pre></div>
+
+<p>Khóa sắp xếp thứ hai giúp kết quả tất định khi trùng thời điểm. Dùng <code>row_number</code> khi chỉ chọn đúng một dòng; <code>rank</code> khi dòng đồng hạng cùng thứ hạng và bỏ số tiếp theo; <code>dense_rank</code> khi đồng hạng nhưng không bỏ số.</p>
+<h2 id="ranh-gioi-frame-rat-quan-trong">Ranh giới frame rất quan trọng<a class="headerlink" href="#ranh-gioi-frame-rat-quan-trong" title="Permanent link">&para;</a></h2>
+<p>Với tổng lũy kế, hãy ghi rõ frame nếu dialect SQL hỗ trợ:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">sum</span>(revenue)<span style="color: #bbbbbb"> </span>over<span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span>partition<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>customer_id
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">order</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>order_date,<span style="color: #bbbbbb"> </span>order_id
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">rows</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">between</span><span style="color: #bbbbbb"> </span>unbounded<span style="color: #bbbbbb"> </span>preceding<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">and</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">current</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">row</span>
+)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>running_revenue
+</code></pre></div>
+
+<p>Phép tổng hợp có <code>ORDER BY</code> có thể dùng frame mặc định bao gồm các dòng đồng hạng. <code>ROWS</code> đếm dòng vật lý; <code>RANGE</code> gom các dòng có cùng giá trị sắp xếp. Khóa phân xử duy nhất và frame tường minh giúp tránh bước nhảy ngoài dự kiến.</p>
+<h2 id="phat-hien-thay-oi-voi-lag-va-lead">Phát hiện thay đổi với lag và lead<a class="headerlink" href="#phat-hien-thay-oi-voi-lag-va-lead" title="Permanent link">&para;</a></h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span>account_id,
+<span style="color: #bbbbbb">  </span>snapshot_date,
+<span style="color: #bbbbbb">  </span>balance,
+<span style="color: #bbbbbb">  </span>lag(balance)<span style="color: #bbbbbb"> </span>over<span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">    </span>partition<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>account_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">order</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>snapshot_date
+<span style="color: #bbbbbb">  </span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>prior_balance,
+<span style="color: #bbbbbb">  </span>balance<span style="color: #bbbbbb"> </span><span style="color: #666666">-</span><span style="color: #bbbbbb"> </span>lag(balance)<span style="color: #bbbbbb"> </span>over<span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">    </span>partition<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>account_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">order</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>snapshot_date
+<span style="color: #bbbbbb">  </span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>balance_change
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>daily_account_balances;
+</code></pre></div>
+
+<p>Quyết định ý nghĩa dòng đầu tiên khi chưa có giá trị trước đó. Mặc định <code>lag</code> trả <code>NULL</code>; thay bằng zero chỉ đúng nếu zero thực sự là mốc nghiệp vụ.</p>
+<h2 id="vi-sao-can-hieu-window-function">Vì sao cần hiểu window function?<a class="headerlink" href="#vi-sao-can-hieu-window-function" title="Permanent link">&para;</a></h2>
+<p>Phần lớn công việc analytics engineering phụ thuộc vào grain, partition, thứ tự và logic metric nghiệp vụ.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Với bảng có một dòng trên mỗi dòng hàng của đơn, viết truy vấn trả đơn đầu tiên, đơn mới nhất và doanh thu thuần lũy kế của từng khách hàng. Kiểm thử khách có một đơn, hai đơn cùng timestamp, một khoản hoàn tiền và doanh thu NULL. Xác định kết quả kỳ vọng trước khi chạy truy vấn.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

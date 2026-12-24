@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Quality Tooling and Observability | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Profile data before trusting it, express checks in Great Expectations and Soda, monitor with observability platforms such as Monte Carlo, and reason about data consistency." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/data-quality-tooling-and-observability.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="data-quality-tooling-and-observability">Data Quality Tooling and Observability<a class="headerlink" href="#data-quality-tooling-and-observability" title="Permanent link">&para;</a></h1>
+<p><a href="data-quality-contracts.html">Data Quality and Contracts</a> explains <em>what</em> to check and where. This page covers <em>how</em> teams commonly implement those checks: profiling to discover what the data looks like, declarative test frameworks (Great Expectations, Soda, dbt tests), observability platforms that watch production metadata (Monte Carlo and similar), and the consistency guarantees that decide which version of data a reader sees.</p>
+<p>Assumptions for the examples: an Iceberg or warehouse mart <code>analytics.fct_orders</code> at grain one row per order line, timestamps in UTC, a daily batch that should complete by 06:00 UTC, and a Text2SQL assistant that answers from that mart.</p>
+<p>A useful split:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Question it answers</th>
+<th>Typical tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profiling</td>
+<td>What does this data actually contain?</td>
+<td>SQL, ydata-profiling, catalog profilers</td>
+</tr>
+<tr>
+<td>Declared tests</td>
+<td>Does it meet the rules we wrote down?</td>
+<td>dbt tests, Great Expectations, Soda</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Is anything unusual happening that nobody wrote a rule for?</td>
+<td>Monte Carlo, Soda anomaly checks, open-source monitors</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-profiling">Data Profiling<a class="headerlink" href="#data-profiling" title="Permanent link">&para;</a></h2>
+<p>Data profiling is the systematic examination of a dataset's structure, content, and relationships before relying on it. It turns assumptions ("<code>customer_id</code> is unique") into measured facts and is the evidence from which contracts and tests are written.</p>
+<p><strong>How it works.</strong> Profiling is commonly done in three passes:</p>
+<ol>
+<li><strong>Structure discovery:</strong> types, formats, lengths, and whether values match the declared type (for example dates stored as strings).</li>
+<li><strong>Content discovery:</strong> null rates, distinct counts, min/max, distributions, top values, and patterns such as email or phone formats; this is also where likely PII is spotted.</li>
+<li><strong>Relationship discovery:</strong> candidate keys, functional dependencies, and how well foreign keys match their parents.</li>
+</ol>
+<p><strong>Example (illustrative profiling SQL, Trino/ANSI style):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb">                                          </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">row_count</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #008000; font-weight: bold">distinct</span><span style="color: #bbbbbb"> </span>order_line_id)<span style="color: #bbbbbb">                     </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>distinct_line_ids,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">sum</span>(<span style="color: #008000; font-weight: bold">case</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">when</span><span style="color: #bbbbbb"> </span>customer_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">then</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">else</span><span style="color: #bbbbbb"> </span><span style="color: #666666">0</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">end</span>)<span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span>.<span style="color: #666666">0</span><span style="color: #bbbbbb"> </span><span style="color: #666666">/</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>customer_null_rate,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">min</span>(order_ts)<span style="color: #bbbbbb">                                     </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>min_order_ts,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">max</span>(order_ts)<span style="color: #bbbbbb">                                     </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>max_order_ts,
+<span style="color: #bbbbbb">  </span>approx_percentile(net_amount,<span style="color: #bbbbbb"> </span><span style="color: #666666">0</span>.<span style="color: #666666">5</span>)<span style="color: #bbbbbb">                </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>median_net_amount,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">sum</span>(<span style="color: #008000; font-weight: bold">case</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">when</span><span style="color: #bbbbbb"> </span>net_amount<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">0</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">then</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">else</span><span style="color: #bbbbbb"> </span><span style="color: #666666">0</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">end</span>)<span style="color: #bbbbbb">   </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>negative_amounts
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.fct_orders
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>order_date<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;=</span><span style="color: #bbbbbb"> </span><span style="color: #008000">date</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-10-01&#39;</span>;
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Relationship discovery: orphan rate against the customer dimension.</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">count</span>(<span style="color: #666666">*</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>orphan_lines
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.fct_orders<span style="color: #bbbbbb"> </span>f
+<span style="color: #008000; font-weight: bold">left</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>analytics.dim_customer<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>f.customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.customer_id
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">c</span>.customer_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">is</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">null</span>;
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Profiling only a recent sample and missing historical edge cases; publishing profiles with raw top values of sensitive columns; treating a one-time profile as permanent truth.</p>
+<p><strong>Validation.</strong> Every contract rule should trace to either a profile observation or a business decision. Re-profile after source system changes and compare with the previous profile.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Profile results (ranges, null rates, distinct values for low-cardinality columns) make excellent assistant context: they let the model know <code>status</code> has five valid values and that <code>net_amount</code> can be negative for returns. Exclude sensitive columns from any profile that reaches a prompt.</p>
+<h2 id="great-expectations-gx">Great Expectations (GX)<a class="headerlink" href="#great-expectations-gx" title="Permanent link">&para;</a></h2>
+<p>Great Expectations, now packaged as <strong>GX Core</strong> (open source, Python) with a commercial GX Cloud, expresses data tests as <em>Expectations</em>: named, parameterised assertions such as "values in this column are not null" or "values are between 0 and 10,000". Expectations are grouped into suites, run against batches of data, and produce validation results and human-readable documentation ("Data Docs").</p>
+<p><strong>How it works.</strong> You configure a data source (pandas, Spark, or SQL via SQLAlchemy), define a batch (a table, a partition, a query), attach an expectation suite, and run a validation, often through a checkpoint that also triggers actions such as storing results or notifying a channel. API details changed significantly between the 0.x line and 1.x, so pin versions and follow the documentation for the version you install.</p>
+<p><strong>Example (illustrative, GX Core 1.x style):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">great_expectations</span> <span style="color: #008000; font-weight: bold">as</span> <span style="color: #0000FF; font-weight: bold">gx</span>
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">great_expectations.expectations</span> <span style="color: #008000; font-weight: bold">as</span> <span style="color: #0000FF; font-weight: bold">gxe</span>
+
+context <span style="color: #666666">=</span> gx<span style="color: #666666">.</span>get_context()
+suite <span style="color: #666666">=</span> context<span style="color: #666666">.</span>suites<span style="color: #666666">.</span>add(gx<span style="color: #666666">.</span>ExpectationSuite(name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;fct_orders_contract&quot;</span>))
+suite<span style="color: #666666">.</span>add_expectation(gxe<span style="color: #666666">.</span>ExpectColumnValuesToNotBeNull(column<span style="color: #666666">=</span><span style="color: #BA2121">&quot;order_line_id&quot;</span>))
+suite<span style="color: #666666">.</span>add_expectation(gxe<span style="color: #666666">.</span>ExpectColumnValuesToBeUnique(column<span style="color: #666666">=</span><span style="color: #BA2121">&quot;order_line_id&quot;</span>))
+suite<span style="color: #666666">.</span>add_expectation(gxe<span style="color: #666666">.</span>ExpectColumnValuesToBeInSet(
+    column<span style="color: #666666">=</span><span style="color: #BA2121">&quot;status&quot;</span>, value_set<span style="color: #666666">=</span>[<span style="color: #BA2121">&quot;placed&quot;</span>, <span style="color: #BA2121">&quot;paid&quot;</span>, <span style="color: #BA2121">&quot;shipped&quot;</span>, <span style="color: #BA2121">&quot;delivered&quot;</span>, <span style="color: #BA2121">&quot;returned&quot;</span>]))
+suite<span style="color: #666666">.</span>add_expectation(gxe<span style="color: #666666">.</span>ExpectColumnValuesToBeBetween(
+    column<span style="color: #666666">=</span><span style="color: #BA2121">&quot;net_amount&quot;</span>, min_value<span style="color: #666666">=-10000</span>, max_value<span style="color: #666666">=100000</span>, mostly<span style="color: #666666">=0.999</span>))
+</code></pre></div>
+
+<p><strong>Compared with Soda and dbt tests.</strong> dbt tests live next to the models and are ideal for keys, relationships, and accepted values in SQL transformations. GX suits Python-centric pipelines, dataframes, and teams that want rich result documents. Soda offers a compact YAML language and is easy to run from CI and orchestrators. Many teams use dbt tests for model logic and one of GX or Soda at ingestion boundaries; avoid duplicating the same rule in three tools.</p>
+<p><strong>Failure modes.</strong> <code>mostly</code> thresholds set loosely so tests never fail; suites validated against the whole table every run, which becomes expensive; results stored but never alerting anyone; version upgrades silently changing behaviour.</p>
+<p><strong>Validation.</strong> Seed a known-bad batch (duplicate key, out-of-set status) and confirm the suite fails with the expected expectation names. Track run duration and cost.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Run GX on the batch before it is committed to the Iceberg table (write-audit-publish), so the assistant never sees an unvalidated snapshot.</p>
+<h2 id="soda">Soda<a class="headerlink" href="#soda" title="Permanent link">&para;</a></h2>
+<p>Soda is a data quality tool whose checks are written in <strong>SodaCL</strong>, a YAML-based language. Soda Core (open-source CLI and Python library) executes checks against warehouses, lakehouse engines, and dataframes; Soda Cloud adds anomaly detection, dashboards, incident workflows, and contract features.</p>
+<p><strong>How it works.</strong> A configuration file defines the data source connection; a checks file lists checks per dataset. <code>soda scan</code> translates checks into SQL, runs them, and returns pass, warn, or fail per check, with a non-zero exit code on failure so a CI job or orchestrator task can stop.</p>
+<p><strong>Example (illustrative SodaCL checks file):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">checks for fct_orders</span>:
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span>row_count &gt; 0
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span>duplicate_count(order_line_id) = 0
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span>missing_count(customer_id) = 0
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">invalid_count(status) = 0</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">valid values</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">placed</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">paid</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">shipped</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">delivered</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">returned</span>]
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span>freshness(order_ts) &lt; 1d
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">failed rows</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>net amount must not exceed gross amount
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">fail query</span>:<span style="color: #bbbbbb"> </span>|
+<span style="color: #bbbbbb">        </span><span style="color: #880000">select order_line_id from fct_orders where net_amount &gt; gross_amount</span>
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">row_count</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">warn</span>:<span style="color: #bbbbbb"> </span>when &lt; 50000
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">fail</span>:<span style="color: #bbbbbb"> </span>when &lt; 10000
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>soda<span style="color: #bbbbbb"> </span>scan<span style="color: #bbbbbb"> </span>-d<span style="color: #bbbbbb"> </span>lakehouse<span style="color: #bbbbbb"> </span>-c<span style="color: #bbbbbb"> </span>configuration.yml<span style="color: #bbbbbb"> </span>checks/fct_orders.yml
+</code></pre></div>
+
+<p><strong>Anomaly detection and contracts.</strong> Anomaly checks learn a metric's history (for example daily row count) and flag outliers; they need enough history and seasonal awareness to avoid noise. Soda's contract features let producers declare schema and checks that run in CI before a change is merged. Confirm which features are in the open-source package versus the commercial service for your version.</p>
+<p><strong>Failure modes.</strong> <code>freshness</code> computed on a column with a different timezone than expected; "failed rows" samples sending sensitive data to a SaaS dashboard; warn thresholds that nobody watches.</p>
+<p><strong>Validation.</strong> Run the scan on fixtures with each kind of failure and assert the exit code and failing check names in CI.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Store scan results with the snapshot ID they validated, so an assistant answer can be traced to a snapshot that passed its checks.</p>
+<h2 id="monte-carlo">Monte Carlo<a class="headerlink" href="#monte-carlo" title="Permanent link">&para;</a></h2>
+<p>Monte Carlo is a commercial <strong>data observability</strong> platform. Rather than relying only on rules that engineers write, it collects metadata and query logs from warehouses, lakehouse engines, orchestrators, and BI tools, learns normal patterns, and alerts on "data downtime": stale tables, unexpected volume changes, schema changes, distribution shifts, and broken lineage paths.</p>
+<p><strong>How it works.</strong> The platform connects with read access to metadata and query history (and, for some monitors, to data samples or aggregates). It builds a lineage graph from query logs, applies automated monitors for freshness, volume, and schema across many tables, and lets you add custom SQL rules for critical fields. Incidents group related alerts and show upstream causes and downstream impact.</p>
+<p><strong>Example (illustrative monitor definition, monitors-as-code style):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">monitors</span>:
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>freshness
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">table</span>:<span style="color: #bbbbbb"> </span>analytics.fct_orders
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">expect_update_by</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;06:00</span><span style="color: #19177C"> </span><span style="color: #BA2121">UTC</span><span style="color: #19177C"> </span><span style="color: #BA2121">daily&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">severity</span>:<span style="color: #bbbbbb"> </span>high
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>field_health
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">table</span>:<span style="color: #bbbbbb"> </span>analytics.fct_orders
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">fields</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">net_amount</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">customer_id</span>]
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">metrics</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">null_rate</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">mean</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">negative_rate</span>]
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>custom_sql
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>refunds_never_exceed_sales
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">sql</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;select</span><span style="color: #19177C"> </span><span style="color: #BA2121">count(*)</span><span style="color: #19177C"> </span><span style="color: #BA2121">from</span><span style="color: #19177C"> </span><span style="color: #BA2121">analytics.fct_orders</span><span style="color: #19177C"> </span><span style="color: #BA2121">where</span><span style="color: #19177C"> </span><span style="color: #BA2121">net_amount</span><span style="color: #19177C"> </span><span style="color: #BA2121">&lt;</span><span style="color: #19177C"> </span><span style="color: #BA2121">-gross_amount&quot;</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">alert_when</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;&gt;</span><span style="color: #19177C"> </span><span style="color: #BA2121">0&quot;</span>
+<span style="color: #008000; font-weight: bold">notify</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">sales-data-oncall</span>]
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Alert fatigue from monitoring thousands of low-value tables; over-trusting learned thresholds after a legitimate business change; granting broader data access than needed to the vendor; no owner routing, so incidents are seen by everyone and acted on by no one.</p>
+<p><strong>Validation.</strong> Track precision (share of alerts that were real problems) and time to detection for incidents. Review the access the platform holds against the principle of least privilege.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Observability catches the failures nobody predicted. Feed open incidents into the assistant's status so it can warn that "orders data is delayed today" instead of answering confidently from yesterday's partial load. Equivalent capabilities can be built with open-source monitors plus OpenLineage if a commercial platform is not available.</p>
+<h2 id="data-consistency">Data Consistency<a class="headerlink" href="#data-consistency" title="Permanent link">&para;</a></h2>
+<p>Data consistency has two related meanings, and both matter in data platforms:</p>
+<ol>
+<li><strong>System consistency:</strong> which version of data a reader sees when data is replicated or updated concurrently. Under <em>strong consistency</em> every read sees the latest committed write; under <em>eventual consistency</em> replicas converge over time, and a reader may briefly see stale data. The CAP theorem states that during a network partition a distributed system must choose between consistency and availability.</li>
+<li><strong>Semantic consistency:</strong> the same fact has the same value across tables, systems, and reports (for example revenue in the mart equals revenue in the finance ledger for the same period).</li>
+</ol>
+<p><strong>How it works in a lakehouse.</strong> Iceberg gives <em>snapshot isolation</em> per table: a commit swaps the metadata pointer atomically in the catalog, and readers see either the old or new snapshot, never a mix. Major object stores now provide strong read-after-write consistency for objects (Amazon S3 has done so since late 2020), which simplifies this. However, consistency across <em>multiple</em> tables is not automatic: a dashboard joining <code>fct_orders</code> (refreshed) to <code>dim_customer</code> (not yet refreshed) can show inconsistent results. CDC replicas and caches add lag.</p>
+<p><strong>Example (illustrative cross-system reconciliation):</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Semantic consistency: mart vs ledger for a closed period, tolerance 0.01.</span>
+<span style="color: #008000; font-weight: bold">select</span>
+<span style="color: #bbbbbb">  </span>m.<span style="color: #008000; font-weight: bold">period</span>,
+<span style="color: #bbbbbb">  </span>m.revenue<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>mart_revenue,
+<span style="color: #bbbbbb">  </span>l.revenue<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>ledger_revenue,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">abs</span>(m.revenue<span style="color: #bbbbbb"> </span><span style="color: #666666">-</span><span style="color: #bbbbbb"> </span>l.revenue)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>diff
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>analytics.monthly_revenue<span style="color: #bbbbbb"> </span>m
+<span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>finance.ledger_monthly<span style="color: #bbbbbb"> </span>l<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">using</span><span style="color: #bbbbbb"> </span>(<span style="color: #008000; font-weight: bold">period</span>)
+<span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>m.<span style="color: #008000; font-weight: bold">period</span><span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-10&#39;</span>
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">and</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">abs</span>(m.revenue<span style="color: #bbbbbb"> </span><span style="color: #666666">-</span><span style="color: #bbbbbb"> </span>l.revenue)<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #666666">0</span>.<span style="color: #666666">01</span>;
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Readers querying a replica with unknown lag; dimension and fact tables published at different times; caches that serve values after a correction; reports built from different snapshots of the same table.</p>
+<p><strong>Validation.</strong> Publish related tables together (for example tag a consistent set of snapshot IDs, or use a branch-and-merge workflow), record replica lag, and run reconciliations for closed periods.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Have the assistant record the snapshot IDs or data timestamps it queried and show "data as of" in the answer, so two answers that differ can be explained.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Profile <code>fct_orders</code> (or your Project 1 mart) with the three passes and write three contract rules justified by the profile.</li>
+<li>Implement the same three rules once in dbt tests and once in either GX or Soda. Decide which one you keep and record why.</li>
+<li>Create a bad batch with a duplicate key, an invalid status, and a stale timestamp. Confirm each tool reports each failure distinctly and returns a failing exit code.</li>
+<li>Write a freshness and volume monitor with an owner route; simulate a late load and measure detection time.</li>
+<li>Run the reconciliation query for a closed period and document the tolerance and who approves exceptions.</li>
+</ol>
+<h3 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Each check you keep traces to a profile observation or business rule, and no rule is duplicated across tools without reason.</li>
+<li>A failing check blocks publication of the affected snapshot, and the assistant cannot read the blocked snapshot.</li>
+<li>Alerts reach a named owner, and you can report how long detection took in your simulation.</li>
+<li>Answers from the assistant include a "data as of" timestamp or snapshot reference.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

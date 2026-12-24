@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Governance and Data Products | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Make data ownership, meaning, quality, access, and change policies operational." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/governance-and-data-products.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="data-governance-and-data-products">Data Governance and Data Products<a class="headerlink" href="#data-governance-and-data-products" title="Permanent link">&para;</a></h1>
+<p>Data governance is the set of decision rights, responsibilities, and controls that keep data understandable and appropriate to use. It works when policies reach the systems and workflows that produce and consume data, not only when they are written in a document.</p>
+<h2 id="governance-responsibilities">Governance responsibilities<a class="headerlink" href="#governance-responsibilities" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Ownership:</strong> a named business or technical owner is accountable for definition, quality expectations, and change decisions.</li>
+<li><strong>Stewardship:</strong> a steward maintains terms, classifications, and issue context with domain experts.</li>
+<li><strong>Access:</strong> approved identities receive the minimum permissions required for a defined purpose.</li>
+<li><strong>Privacy and retention:</strong> sensitive fields have handling rules, retention periods, and deletion behavior.</li>
+<li><strong>Quality and contracts:</strong> producers and consumers agree on schema, meaning, freshness, and breaking-change behavior.</li>
+<li><strong>Lifecycle:</strong> datasets have an intended use, support status, recovery expectations, and deprecation path.</li>
+</ul>
+<p>Governance decisions should be traceable: record who approved a definition, when a policy changed, and which systems enforce it.</p>
+<h2 id="catalog-and-lineage">Catalog and lineage<a class="headerlink" href="#catalog-and-lineage" title="Permanent link">&para;</a></h2>
+<p>A data catalog should help users find and assess datasets. Useful metadata includes business definition, owner, domain, classification, source, update cadence, quality status, lineage, and known limitations. Automate metadata collection where possible, then provide an ownership path to correct stale or ambiguous entries.</p>
+<p>Lineage connects sources, transformations, and consumers. It supports impact analysis before a schema change and helps diagnose a metric discrepancy. Distinguish technical lineage inferred from code from business lineage that explains why a transformation exists.</p>
+<h2 id="data-product-contract">Data product contract<a class="headerlink" href="#data-product-contract" title="Permanent link">&para;</a></h2>
+<p>A data product is a supported interface for a defined consumer need, with an owner and expectations. A useful contract includes:</p>
+<table>
+<thead>
+<tr>
+<th>Contract field</th>
+<th>What to specify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose and users</td>
+<td>Which decision or workflow does it support?</td>
+</tr>
+<tr>
+<td>Schema and semantics</td>
+<td>What does each field mean, and at what grain?</td>
+</tr>
+<tr>
+<td>Quality and freshness</td>
+<td>Which checks and delivery targets are promised?</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Table, file, event stream, API, or semantic model</td>
+</tr>
+<tr>
+<td>Access and privacy</td>
+<td>Which identities and data classifications apply?</td>
+</tr>
+<tr>
+<td>Change policy</td>
+<td>How are additions, breaking changes, and deprecation handled?</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Owner, incident route, and recovery expectations</td>
+</tr>
+</tbody>
+</table>
+<p>A table is not automatically a data product. Avoid product labels without a consumer, maintained contract, and support path.</p>
+<h2 id="data-contracts-vs-data-product-vs-data-mesh-vs-governance">Data Contracts vs. Data Product vs. Data Mesh vs. Governance<a class="headerlink" href="#data-contracts-vs-data-product-vs-data-mesh-vs-governance" title="Permanent link">&para;</a></h2>
+<p>These four terms describe related layers at different altitudes, and are often used loosely as synonyms. They are not:</p>
+<ul>
+<li><strong>Data contract</strong> - the "what": a specific, technical agreement on schema, semantics, and SLA (freshness, quality, change policy) between one producer and its consumers. See <a href="data-quality-contracts.html">Data Quality and Contracts</a>.</li>
+<li><strong>Data product</strong> - the "why/for whom": a dataset treated as a product, with a named owner, documentation, and a quality bar, usually implemented through one or more data contracts (the "Data product contract" table above).</li>
+<li><strong>Data mesh</strong> - an organizational and architectural pattern: domain teams own their data products end to end, under federated governance standards set centrally. Data products and the contracts behind them are building blocks a mesh is assembled from, not a prerequisite for using either term on its own.</li>
+<li><strong>Data governance</strong> - the overarching policy and compliance layer (ownership, classification, access, retention) that contracts and products operate within, mesh or no mesh.</li>
+</ul>
+<p><strong>A genuine debate, not a settled fact.</strong> Some practitioners argue "data contract" mostly repackages ideas that schema evolution (see <a href="event-streaming-platforms.html">Event Streaming Platforms</a>) and data quality tooling already covered, under a newer, more marketable name, and that what is actually new is organizational - naming a consumer-facing owner and an SLA, not the enforcement mechanism itself. Treat the term with that skepticism when evaluating a vendor claim or a new internal process: ask what capability is actually new versus relabeled.</p>
+<h2 id="master-and-reference-data">Master and reference data<a class="headerlink" href="#master-and-reference-data" title="Permanent link">&para;</a></h2>
+<p>Master data represents core entities such as customer, product, or supplier shared across systems. Reference data provides controlled lists such as country codes, lifecycle states, or currencies. Define authoritative sources, identifiers, match/merge rules, and conflict resolution. Preserve source identifiers and history so harmonization does not erase provenance.</p>
+<p>A centralized master-data process can improve consistency but may add latency and governance overhead. Start with the cross-system problem and required ownership rather than introducing a master data management tool by default.</p>
+<h2 id="data-stewardship">Data Stewardship<a class="headerlink" href="#data-stewardship" title="Permanent link">&para;</a></h2>
+<p>Data stewardship assigns named people day-to-day accountability for the meaning, quality, and appropriate use of data in a domain. The <strong>owner</strong> decides (what a field means, who may access it, when a breaking change is acceptable); the <strong>steward</strong> keeps those decisions accurate and visible: maintaining glossary terms and descriptions, reviewing classifications, triaging quality issues with producers, and answering consumer questions. Technical custodians (platform or data engineers) operate the systems that enforce the decisions.</p>
+<p><strong>How it works.</strong> Stewards are assigned per domain or data product, not per tool. In a data mesh, each domain team has its own stewards, while a central governance group sets shared standards (classification levels, naming, required metadata) and audits them. Stewardship work flows through queues: new datasets to describe and classify, quality incidents to triage, access requests to review, and definitions to reconcile.</p>
+<p><strong>Example (illustrative stewardship RACI for a customer domain):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Owner</th>
+<th>Steward</th>
+<th>Platform engineer</th>
+<th>Consumers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approve definition of "active customer"</td>
+<td>A</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Classify new columns</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Triage failed quality check</td>
+<td>I</td>
+<td>A</td>
+<td>R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Approve access to PII columns</td>
+<td>A</td>
+<td>R</td>
+<td>I (implements)</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Deprecate a table</td>
+<td>A</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p>R = responsible, A = accountable, C = consulted, I = informed.</p>
+<p><strong>Failure modes.</strong> Stewardship as an unfunded side task, so queues grow; one central steward for every domain; stewards without authority to block a bad definition; catalog entries edited by anyone with no review.</p>
+<p><strong>Validation.</strong> Every certified asset has a named steward who is still employed in that domain; track queue age and the share of assets with current descriptions and classifications.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Stewards approve the descriptions, synonyms, and examples the assistant uses. Treat changes to that context like code changes, reviewed by the steward. See <a href="metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a> for the tooling.</p>
+<h2 id="data-classification">Data Classification<a class="headerlink" href="#data-classification" title="Permanent link">&para;</a></h2>
+<p>Data classification is the process of identifying data and labelling it by sensitivity and handling requirements so the right controls apply automatically. Labels are only useful when each level maps to concrete rules.</p>
+<p><strong>Example (illustrative classification scheme):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Examples</th>
+<th>Default handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public</td>
+<td>Published product catalogue</td>
+<td>No restriction</td>
+</tr>
+<tr>
+<td>Internal</td>
+<td>Order counts, non-personal operational metrics</td>
+<td>Employees with a business need</td>
+</tr>
+<tr>
+<td>Confidential</td>
+<td>Customer identifiers, revenue by customer, contracts</td>
+<td>Role-based access, masking outside approved roles, encrypted at rest</td>
+</tr>
+<tr>
+<td>Restricted</td>
+<td>National IDs, payment data, health data, credentials</td>
+<td>Tokenised or encrypted columns, named approvers, access logged and reviewed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How it works.</strong> Producers declare classifications in contracts; automated scanners propose tags for new columns from names and value patterns; stewards confirm or correct them. Tags are stored in the catalog and, where supported, propagated through lineage to derived columns. Tag-based policies (masking, row filters, retention) then attach to the tag rather than to each table.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic"># Illustrative column tags in a model contract</span>
+<span style="color: #008000; font-weight: bold">columns</span>:
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>email
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">tags</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">classification.confidential</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">pii.email</span>]
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>national_id
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">tags</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">classification.restricted</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">pii.government_id</span>]
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>country
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">tags</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">classification.internal</span>]
+</code></pre></div>
+
+<p><strong>Failure modes.</strong> Unclassified columns treated as public by default (make "unclassified" behave like confidential); classification of a table but not of a free-text column inside it; tags not propagated to derived tables, extracts, or vector indexes; scanners trusted without review.</p>
+<p><strong>Validation.</strong> Report the share of columns classified per layer; fail CI when a new mart column lacks a classification; sample derived tables to confirm tags were inherited.</p>
+<p><strong>Lakehouse / Text2SQL fit.</strong> Use classification to filter the schema context and allow-list for the assistant: only <code>public</code> and <code>internal</code> columns by default, others only when the end user's role permits. Privacy techniques for the higher levels are covered in <a href="privacy-and-pii-protection.html">Privacy and PII Protection</a>, and enforcement in <a href="access-control-rbac-rls-cls.html">Access Control</a>.</p>
+<h2 id="make-policy-executable">Make policy executable<a class="headerlink" href="#make-policy-executable" title="Permanent link">&para;</a></h2>
+<p>Translate policy into catalog classifications, warehouse permissions, masking, retention jobs, schema checks, and CI review rules. Test both allowed and denied access. For sensitive data, verify where copies travel, which logs include values, which AI providers receive prompts, and how deletion propagates to derived tables and indexes.</p>
+<h2 id="related-lessons">Related lessons<a class="headerlink" href="#related-lessons" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a></li>
+<li><a href="data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a></li>
+<li><a href="access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a></li>
+<li><a href="privacy-and-pii-protection.html">Privacy and PII Protection</a></li>
+<li><a href="encryption-and-key-management.html">Encryption and Key Management</a></li>
+<li><a href="security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a></li>
+</ul>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Choose a customer dataset used by a dashboard and a Text2SQL service. Define its product owner, steward, grain, quality/freshness contract, classification, access roles, lineage, breaking-change policy, and deprecation route. Add one example of a policy enforced automatically and one that still requires human approval.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

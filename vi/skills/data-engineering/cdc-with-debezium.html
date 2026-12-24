@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CDC với Debezium và Kafka Connect | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Capture thay đổi database từ log, đưa qua Kafka Connect vào Iceberg, và so sánh CDC với replication và tích hợp zero-ETL." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/cdc-with-debezium.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="cdc-voi-debezium-va-kafka-connect">CDC với Debezium và Kafka Connect<a class="headerlink" href="#cdc-voi-debezium-va-kafka-connect" title="Permanent link">&para;</a></h1>
+<p>Change data capture (CDC) biến các thay đổi đã commit trong database thành một stream event. Bài <a href="ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a> giải thích khi nào CDC đáng với độ phức tạp của nó; bài này cho thấy một hiện thực mã nguồn mở phổ biến hoạt động ra sao và hỏng ở đâu.</p>
+<p>Giả định: database PostgreSQL <code>shop</code> có bảng <code>public.orders</code> và <code>public.customers</code>, mỗi bảng có primary key; một cụm Kafka có Schema Registry; một Iceberg REST catalog. Mọi cấu hình chỉ mang tính <strong>minh họa</strong>: tên thuộc tính thay đổi giữa các phiên bản Debezium và connector, nên hãy kiểm tra tài liệu của phiên bản bạn dùng.</p>
+<h2 id="kafka-connect">Kafka Connect<a class="headerlink" href="#kafka-connect" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Kafka Connect là framework của Apache Kafka để di chuyển dữ liệu giữa Kafka và hệ thống khác bằng các <em>connector</em> dùng lại được, nhờ đó đội ngũ cấu hình pipeline thay vì viết mã producer và consumer.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li><strong>Worker</strong> là các tiến trình JVM chạy thành cụm (chế độ distributed) và chia việc với nhau. Cấu hình, offset và trạng thái được lưu trong các topic Kafka nội bộ, nên một worker có chết thì task của nó chuyển sang nơi khác.</li>
+<li><strong>Source connector</strong> (Debezium, JDBC, file) ghi vào Kafka; <strong>sink connector</strong> (Iceberg, S3, Elasticsearch) đọc từ Kafka.</li>
+<li>Một connector được chia thành các <strong>task</strong>, là đơn vị song song.</li>
+<li><strong>Converter</strong> tuần tự hóa record (Avro, Protobuf, JSON Schema cùng Schema Registry); <strong>single message transform (SMT)</strong> thực hiện thay đổi nhẹ trên từng record như đổi tên trường hoặc bóc envelope CDC.</li>
+<li>Connector được tạo và kiểm tra qua REST API.</li>
+</ul>
+<p><strong>Iceberg sink (minh họa).</strong> Dự án Apache Iceberg cung cấp một sink Kafka Connect ghi record của topic vào bảng Iceberg và điều phối commit giữa các task qua một control topic, commit theo chu kỳ.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;orders-iceberg-sink&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;config&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;connector.class&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;org.apache.iceberg.connect.IcebergSinkConnector&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;tasks.max&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;3&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;topics&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop.public.orders&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.tables&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;raw.orders_cdc&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.tables.auto-create-enabled&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;true&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.tables.evolve-schema-enabled&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;true&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.control.commit.interval-ms&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;300000&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.catalog.type&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;rest&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.catalog.uri&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;http://iceberg-rest:8181&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;iceberg.catalog.warehouse&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;s3://lake/warehouse&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;errors.tolerance&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;all&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;errors.deadletterqueue.topic.name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;dlq.orders-iceberg-sink&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;errors.deadletterqueue.context.headers.enable&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;true&quot;</span>
+<span style="color: #bbbbbb">  </span>}
+}
+</code></pre></div>
+
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>curl<span style="color: #bbbbbb"> </span>-s<span style="color: #bbbbbb"> </span>-X<span style="color: #bbbbbb"> </span>POST<span style="color: #bbbbbb"> </span>-H<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;Content-Type: application/json&quot;</span><span style="color: #bbbbbb"> </span>--data<span style="color: #bbbbbb"> </span>@orders-iceberg-sink.json<span style="color: #bbbbbb"> </span>http://connect:8083/connectors
+curl<span style="color: #bbbbbb"> </span>-s<span style="color: #bbbbbb"> </span>http://connect:8083/connectors/orders-iceberg-sink/status<span style="color: #bbbbbb">   </span><span style="color: #3D7B7B; font-style: italic"># kiểm tra mọi task đều RUNNING</span>
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Một task có thể <code>FAILED</code> trong khi connector báo <code>RUNNING</code>, nên hãy kiểm tra trạng thái task, không chỉ trạng thái connector. <code>errors.tolerance=all</code> mà không có DLQ sẽ âm thầm bỏ record lỗi. DLQ tích hợp áp dụng cho sink connector và cho lỗi chuyển đổi/transform; lỗi trong quá trình ghi ra hệ thống ngoài vẫn có thể làm task thất bại. Quá nhiều task so với số partition khiến task ngồi không.</p>
+<h2 id="debezium">Debezium<a class="headerlink" href="#debezium" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Debezium là nền tảng CDC mã nguồn mở đọc transaction log của database (logical decoding của PostgreSQL, binlog của MySQL, bảng CDC của SQL Server, LogMiner của Oracle, change stream của MongoDB và nhiều loại khác) và phát một event cho mỗi thay đổi dòng. Debezium thường chạy dưới dạng source connector của Kafka Connect; Debezium Server và engine nhúng có thể gửi tới đích khác.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ol>
+<li><strong>Snapshot ban đầu.</strong> Lần đầu chạy, connector đọc các dòng hiện có (event với <code>op = "r"</code>), rồi chuyển sang streaming từ vị trí log ghi nhận lúc snapshot. Incremental snapshot cho phép đọc lại bảng sau này mà không dừng streaming.</li>
+<li><strong>Streaming.</strong> Mỗi insert, update hoặc delete đã commit trở thành một event với <code>op</code> = <code>c</code>, <code>u</code> hoặc <code>d</code>.</li>
+<li><strong>Offset.</strong> Connector lưu vị trí log (LSN với PostgreSQL, file và vị trí binlog hoặc GTID với MySQL) trong offset của Kafka Connect, nên khởi động lại sẽ tiếp tục từ chỗ đã dừng.</li>
+<li><strong>Topic.</strong> Mặc định mỗi bảng đi vào <code>&lt;topic.prefix&gt;.&lt;schema&gt;.&lt;table&gt;</code>, có khóa là primary key của bảng để thay đổi của một dòng giữ thứ tự.</li>
+</ol>
+<p><strong>Ví dụ kiểm tra được: source connector (minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop-postgres-cdc&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;config&quot;</span>:<span style="color: #bbbbbb"> </span>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;connector.class&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;io.debezium.connector.postgresql.PostgresConnector&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.hostname&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;pg-primary&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.port&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;5432&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.user&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;debezium&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.password&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;${file:/opt/secrets/pg.properties:password}&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;database.dbname&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;topic.prefix&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;plugin.name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;pgoutput&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;slot.name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;debezium_shop&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;publication.name&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;dbz_shop&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;table.include.list&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;public.orders,public.customers&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;snapshot.mode&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;initial&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;key.converter&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;io.confluent.connect.avro.AvroConverter&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;key.converter.schema.registry.url&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;http://schema-registry:8081&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;value.converter&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;io.confluent.connect.avro.AvroConverter&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;value.converter.schema.registry.url&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;http://schema-registry:8081&quot;</span>
+<span style="color: #bbbbbb">  </span>}
+}
+</code></pre></div>
+
+<p><strong>Envelope của event (minh họa, đã rút gọn).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;before&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;order_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">42</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;pending&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;amount_cents&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1999</span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;after&quot;</span>:<span style="color: #bbbbbb">  </span>{<span style="color: #008000; font-weight: bold">&quot;order_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">42</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;paid&quot;</span>,<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;amount_cents&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1999</span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;source&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;connector&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;postgresql&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;db&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;shop&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;table&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;orders&quot;</span>,
+<span style="color: #bbbbbb">             </span><span style="color: #008000; font-weight: bold">&quot;lsn&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">24023128</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;txId&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">5521</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;ts_ms&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1763370192000</span>},
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;op&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;u&quot;</span>,
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">&quot;ts_ms&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">1763370192450</span>
+}
+</code></pre></div>
+
+<p><code>source.ts_ms</code> là lúc thay đổi được commit trong database; <code>ts_ms</code> bên ngoài là lúc Debezium xử lý. Dùng vị trí log (<code>lsn</code>) hoặc version nguồn, không dùng processing time, để sắp thứ tự thay đổi của một khóa.</p>
+<p><strong>Đưa vào Iceberg.</strong> Hai thiết kế thường gặp:</p>
+<ul>
+<li><strong>Bảng change log (append).</strong> Lưu mọi event cùng <code>op</code>, <code>lsn</code> và <code>source.ts_ms</code>. Cách này giữ đầy đủ lịch sử, giúp replay và audit; dựng trạng thái hiện tại phía sau bằng <code>MERGE</code> giữ <code>lsn</code> mới nhất cho mỗi khóa.</li>
+<li><strong>Bảng mirror (upsert).</strong> Dùng SMT unwrap (<code>io.debezium.transforms.ExtractNewRecordState</code>) để làm phẳng envelope và một sink hỗ trợ upsert (Flink với primary key, hoặc sink được cấu hình upsert) để bảng phản chiếu nguồn. Cấu hình cách biểu diễn delete (tombstone, cờ <code>__deleted</code> hoặc xóa thật).</li>
+</ul>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Minh họa: dựng lại trạng thái hiện tại từ change log append-only.</span>
+MERGE<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">INTO</span><span style="color: #bbbbbb"> </span>lake.silver.orders<span style="color: #bbbbbb"> </span>t
+<span style="color: #008000; font-weight: bold">USING</span><span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">  </span><span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">SELECT</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span>,<span style="color: #bbbbbb"> </span>ROW_NUMBER()<span style="color: #bbbbbb"> </span>OVER<span style="color: #bbbbbb"> </span>(PARTITION<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">BY</span><span style="color: #bbbbbb"> </span>order_id<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">ORDER</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">BY</span><span style="color: #bbbbbb"> </span>lsn<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">DESC</span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AS</span><span style="color: #bbbbbb"> </span>rn
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">FROM</span><span style="color: #bbbbbb"> </span>lake.raw.orders_cdc
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">WHERE</span><span style="color: #bbbbbb"> </span>ingest_date<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #008000">DATE</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-11-17&#39;</span>
+<span style="color: #bbbbbb">  </span>)<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">WHERE</span><span style="color: #bbbbbb"> </span>rn<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span>
+)<span style="color: #bbbbbb"> </span>s
+<span style="color: #008000; font-weight: bold">ON</span><span style="color: #bbbbbb"> </span>t.order_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>s.order_id
+<span style="color: #008000; font-weight: bold">WHEN</span><span style="color: #bbbbbb"> </span>MATCHED<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AND</span><span style="color: #bbbbbb"> </span>s.op<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;d&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">THEN</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">DELETE</span>
+<span style="color: #008000; font-weight: bold">WHEN</span><span style="color: #bbbbbb"> </span>MATCHED<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AND</span><span style="color: #bbbbbb"> </span>s.lsn<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;</span><span style="color: #bbbbbb"> </span>t.lsn<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">THEN</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">UPDATE</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">SET</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span>
+<span style="color: #008000; font-weight: bold">WHEN</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">NOT</span><span style="color: #bbbbbb"> </span>MATCHED<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">AND</span><span style="color: #bbbbbb"> </span>s.op<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;&gt;</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;d&#39;</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">THEN</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">INSERT</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span>;
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong></p>
+<ul>
+<li><em>Replication slot phình to.</em> Khi connector dừng, PostgreSQL giữ WAL cho slot; sự cố kéo dài có thể làm đầy đĩa database. Cảnh báo theo lag của slot (<code>pg_replication_slots</code>) và chủ động xóa slot bị bỏ rơi.</li>
+<li><em>Trùng lặp sau khởi động lại.</em> Offset được commit định kỳ, nên crash sẽ replay các thay đổi gần đây. Sink phải idempotent theo khóa và vị trí log.</li>
+<li><em>Thứ tự.</em> Thứ tự được bảo đảm theo khóa (partition), không phải giữa các bảng. Join thay đổi của <code>orders</code> và <code>customers</code> có thể thấy chúng theo thứ tự khác với transaction nguồn.</li>
+<li><em>Schema drift.</em> Cột thêm ở nguồn làm đổi schema event; cột bị xóa hoặc đổi tên có thể làm hỏng consumer hoặc sink Iceberg. Đưa DDL qua review và kiểm tra bằng tương thích của Schema Registry.</li>
+<li><em>Update thiếu phần.</em> Với replica identity mặc định của PostgreSQL, <code>before</code> có thể rỗng và giá trị lớn (TOAST) không đổi có thể xuất hiện dưới dạng placeholder; đặt <code>REPLICA IDENTITY FULL</code> cho bảng cần before-image đầy đủ, chấp nhận WAL tăng thêm.</li>
+<li><em>Chi phí snapshot.</em> Snapshot ban đầu của bảng lớn tạo tải lên nguồn; lên lịch và cân nhắc incremental snapshot.</li>
+</ul>
+<p><strong>Kiểm định và khôi phục.</strong> Đối soát số dòng và checksum theo dải khóa giữa nguồn và bảng mirror Iceberg hằng ngày; so sánh <code>lsn</code> cao nhất đã capture với vị trí hiện tại của database để đo lag; khi đích bị mất hoặc hỏng, snapshot lại (incremental snapshot hoặc connector mới với slot mới) vào bảng mới và chuyển đổi sau khi đối soát.</p>
+<h2 id="data-replication">Data Replication<a class="headerlink" href="#data-replication" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Data replication sao chép dữ liệu liên tục từ một hệ thống sang hệ thống khác để có tính sẵn sàng, khôi phục thảm họa, mở rộng đọc hoặc gần người dùng hơn. CDC là một cách hiện thực replication giữa các hệ thống khác nhau; database cũng tự replicate giữa các node của chính nó.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li>Replication <strong>đồng bộ</strong> chỉ xác nhận ghi sau khi replica xác nhận: không mất dữ liệu khi failover, độ trễ ghi cao hơn.</li>
+<li>Replication <strong>bất đồng bộ</strong> xác nhận trước rồi gửi thay đổi sau: ghi nhanh hơn, nhưng failover có thể mất các thay đổi gần nhất (khoảng replication lag).</li>
+<li>Replication <strong>vật lý</strong> sao chép thay đổi ở mức lưu trữ (streaming replication của PostgreSQL); replication <strong>logic</strong> sao chép thay đổi dòng và có thể nhắm tới phiên bản, tập con hoặc hệ thống khác.</li>
+<li>Topology gồm single-leader (một nơi ghi, nhiều nơi đọc), multi-leader và hệ thống quorum không leader.</li>
+</ul>
+<p>Kafka replicate partition theo cách tương tự: <code>replication.factor=3</code>, <code>min.insync.replicas=2</code> và producer <code>acks=all</code> cho độ bền miễn là hai replica còn khỏe.</p>
+<p><strong>Kiểu lỗi.</strong> Reader trên replica bất đồng bộ thấy dữ liệu cũ (vi phạm read-your-writes); multi-leader cần giải quyết xung đột; replica sao chép trung thành cả lần xóa nhầm, nên <strong>replication không phải backup</strong>. Truy vấn phân tích trỏ vào replica vẫn có thể làm chậm primary qua xung đột replication hoặc tài nguyên bị giữ.</p>
+<p><strong>Kiểm định.</strong> Giám sát replication lag theo thời gian và byte, diễn tập failover định kỳ, và giữ backup point-in-time độc lập với replica.</p>
+<h2 id="zero-etl">Zero-ETL<a class="headerlink" href="#zero-etl" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Zero-ETL là cách tiếp cận của nhà cung cấp, kết nối database vận hành với hệ thống phân tích mà khách hàng không phải xây hay vận hành mã pipeline. Ví dụ gồm các tích hợp managed từ database vận hành vào cloud warehouse và tính năng "mirroring" trong nền tảng phân tích.</p>
+<p><strong>Cách hoạt động.</strong> Bên dưới, nhà cung cấp chạy CDC hoặc replication, quản lý offset và ánh xạ schema, và đưa bảng gần thời gian thực, giữ hình dạng nguồn vào đích. "Zero" chỉ phần pipeline bạn phải bảo trì, không có nghĩa extract, load hay transform biến mất.</p>
+<p><strong>Quan hệ với ELT và reverse ETL.</strong> Zero-ETL thực chất là EL managed với ngữ nghĩa replication: bạn vẫn phải mô hình hóa, kiểm thử và quản trị dữ liệu sau khi nạp (chữ T trong ELT). Reverse ETL đi chiều ngược lại, từ phân tích về công cụ vận hành, và không bị ảnh hưởng.</p>
+<p><strong>Đánh đổi và kiểu lỗi.</strong> Ít thành phần hơn và thiết lập nhanh, nhưng nguồn, đích, loại bảng và thay đổi DDL được hỗ trợ bị giới hạn theo những gì nhà cung cấp hiện thực; có thể không lọc hay che dữ liệu trước khi nạp, điều quan trọng với cột nhạy cảm; chi phí và lag khó thấy hơn; và muốn rời đi sau này thì vẫn phải xây pipeline.</p>
+<p><strong>Kiểm định.</strong> Đối xử với đích zero-ETL như mọi nguồn khác: kiểm tra độ tươi, đối soát số lượng với nguồn, thử xem delete và thay đổi schema hiện ra thế nào, và ghi lại điều xảy ra khi nguồn bảo trì hoặc failover.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Chạy PostgreSQL, Kafka, Kafka Connect và Schema Registry cục bộ (ví dụ bằng Docker Compose). Triển khai source connector Debezium cho một bảng và xem event snapshot (<code>op = r</code>) và streaming (<code>c/u/d</code>).</li>
+<li>Cập nhật một dòng ba lần rồi xóa nó. Trình bày các event theo thứ tự cùng giá trị <code>lsn</code>.</li>
+<li>Đưa change log vào bảng Iceberg bằng sink connector và dựng bảng trạng thái hiện tại bằng <code>MERGE</code>. Chứng minh dòng đã xóa biến mất và replay một batch không làm đổi kết quả.</li>
+<li>Dừng connector 15 phút trong khi ghi vào nguồn, rồi đo lag của replication slot trước và sau khi khởi động lại.</li>
+<li>Thêm một cột nullable rồi đổi tên một cột ở nguồn. Ghi lại điều xảy ra ở Schema Registry, topic và bảng Iceberg.</li>
+<li>Viết ghi chú quyết định nửa trang so sánh Debezium + Kafka Connect, replication gốc của database và tích hợp zero-ETL của nhà cung cấp cho nguồn của bạn.</li>
+</ol>
+<h2 id="tieu-chi-hoan-thanh">Tiêu chí hoàn thành<a class="headerlink" href="#tieu-chi-hoan-thanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Bạn giải thích được giai đoạn snapshot và streaming, offset, và vì sao thứ tự chỉ được giữ theo khóa.</li>
+<li>Bảng trạng thái hiện tại idempotent khi replay và xử lý delete đúng, được kiểm chứng bằng truy vấn đối soát.</li>
+<li>Bạn giám sát lag của replication slot hoặc connector và có quy trình khôi phục bằng văn bản (snapshot lại vào bảng mới, kiểm định, chuyển đổi).</li>
+<li>Ghi chú quyết định phân biệt replication cho tính sẵn sàng với CDC cho phân tích và nêu giới hạn zero-ETL với nguồn của bạn.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

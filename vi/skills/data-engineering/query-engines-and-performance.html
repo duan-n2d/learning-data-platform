@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Query Engine và nội bộ hiệu năng | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Hiểu scan, pushdown, materialization và các đánh đổi truy vấn phân tán." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/query-engines-and-performance.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="query-engine-va-noi-bo-hieu-nang">Query Engine và nội bộ hiệu năng<a class="headerlink" href="#query-engine-va-noi-bo-hieu-nang" title="Permanent link">&para;</a></h1>
+<p>Hiệu năng truy vấn phụ thuộc cách bố trí dữ liệu, hình dạng SQL, kế hoạch của engine, concurrency và giới hạn tài nguyên. Học cách đọc bằng chứng từ plan và metric workload thay vì tối ưu chỉ dựa cú pháp.</p>
+<h2 id="vong-oi-truy-van-on-gian-hoa">Vòng đời truy vấn đơn giản hóa<a class="headerlink" href="#vong-oi-truy-van-on-gian-hoa" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Parse và validate:</strong> kiểm tra cú pháp, tên, kiểu, quyền và quy tắc dialect.</li>
+<li><strong>Lập kế hoạch:</strong> phân giải relation, chọn thứ tự join, cách scan, aggregate và trao đổi dữ liệu.</li>
+<li><strong>Tối ưu:</strong> ước tính số dòng/chi phí, giản lược biểu thức và đẩy công việc phù hợp xuống storage hoặc nguồn.</li>
+<li><strong>Thực thi:</strong> scan dữ liệu, chuyển kết quả trung gian, join, aggregate, sort và trả đầu ra.</li>
+<li><strong>Quan sát:</strong> kiểm tra số dòng thực tế, byte đọc, spill, thời gian chờ, memory và thời lượng.</li>
+</ol>
+<p>Pipeline chính xác tùy engine. So estimate với actual để tìm vấn đề cardinality hoặc thống kê.</p>
+<h2 id="pushdown-va-di-chuyen-du-lieu">Pushdown và di chuyển dữ liệu<a class="headerlink" href="#pushdown-va-di-chuyen-du-lieu" title="Permanent link">&para;</a></h2>
+<p>Predicate pushdown áp dụng filter gần nguồn; projection pushdown chỉ đọc cột cần thiết. Partition pruning bỏ qua partition không liên quan, còn định dạng cột có thể bỏ cột/row group dựa trên thống kê. Các tối ưu này có điều kiện: cast, function, predicate không hỗ trợ hoặc connector nguồn có thể chặn pushdown.</p>
+<p>Join phân tán có thể shuffle dòng giữa worker. Khóa cardinality cao, lệch dữ liệu, kết quả trung gian lớn và thứ tự join kém làm tăng áp lực mạng/memory. Xem plan và skew thay vì nghĩ engine phân tán khiến mọi truy vấn đều rẻ.</p>
+<h2 id="materialized-view-va-cache">Materialized view và cache<a class="headerlink" href="#materialized-view-va-cache" title="Permanent link">&para;</a></h2>
+<p>Materialized view lưu kết quả tính trước để dùng lại. Nó giảm công việc lặp nhưng thêm độ trễ refresh, chi phí lưu trữ, độ phức tạp invalidation và nguy cơ không khớp freshness. Xác định chủ sở hữu, cách refresh, query nào dùng và đối soát với bảng gốc ra sao.</p>
+<p>Cache hiệu quả với lượt đọc lặp nhưng có thể trả dữ liệu cũ hoặc gây tranh chấp. Làm rõ freshness và không trình bày kết quả cache như mới nhất nếu contract không đảm bảo.</p>
+<h2 id="co-lap-workload-va-computestorage">Cô lập workload và compute/storage<a class="headerlink" href="#co-lap-workload-va-computestorage" title="Permanent link">&para;</a></h2>
+<p>Tách compute khỏi storage có thể scale workload độc lập và cô lập BI tương tác khỏi biến đổi batch. Điều đó không tự loại tranh chấp: quota chung, metadata service, hệ thống nguồn và giới hạn concurrency vẫn có thể nghẽn. Dùng lớp workload và ngân sách tài nguyên gắn với tác động người dùng.</p>
+<h2 id="oc-plan-bang-du-lieu-thuc">Đọc plan bằng dữ liệu thực<a class="headerlink" href="#oc-plan-bang-du-lieu-thuc" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Tìm full scan và byte đọc; xác minh partition filter và cột được chọn.</li>
+<li>Kiểm tra kích thước đầu vào, thứ tự, phân phối và số dòng thực tế ở join.</li>
+<li>Tìm exchange, skew, spill và kết quả trung gian lớn.</li>
+<li>So thời gian chờ với thời gian chạy để phân biệt thiếu năng lực với query kém hiệu quả.</li>
+<li>Thay từng yếu tố, so kết quả/tài nguyên và giữ baseline có thể tái tạo.</li>
+</ul>
+<p>Full scan không mặc định sai với bảng nhỏ hoặc phép tính toàn bảng. Tối ưu theo chi phí/latency workload đã đo, không phải xóa operator khỏi plan bằng mọi giá.</p>
+<h2 id="anh-oi-he-thong-phan-tan">Đánh đổi hệ thống phân tán<a class="headerlink" href="#anh-oi-he-thong-phan-tan" title="Permanent link">&para;</a></h2>
+<p>Hệ thống phân tán đánh đổi consistency, availability, latency và khả năng chịu lỗi tùy thao tác/ranh giới hệ thống. CAP là mô hình hẹp về consistency và availability khi có network partition, không phải checklist chọn warehouse. Với nền tảng dữ liệu, hãy hiểu cam kết thật về transaction, replication lag, metadata commit và đọc sau ghi.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Kiểm tra query nối fact lớn với hai dimension. Ghi byte scan, số dòng estimate/actual, exchange, spill và thời gian chờ. Thử partition filter và pre-aggregation riêng, đối soát đầu ra và giải thích đánh đổi.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

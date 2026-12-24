@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Analytics Approaches Field Guide | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Design governed metrics, BI, data products, reverse ETL, and domain-oriented analytics." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/field-guide/analytics-approaches.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="modern-analytics-approaches-field-guide">Modern Analytics Approaches Field Guide<a class="headerlink" href="#modern-analytics-approaches-field-guide" title="Permanent link">&para;</a></h1>
+<p>Modern analytics is not just a dashboard layer. It is the system of definitions, access, interfaces, and feedback that lets different users make decisions from consistent data.</p>
+<h2 id="metrics-and-semantic-models">Metrics and semantic models<a class="headerlink" href="#metrics-and-semantic-models" title="Permanent link">&para;</a></h2>
+<p>A metric should name a business outcome and define its grain, expression, time basis, filters, unit, additive behavior, owner, and examples. “Revenue” is not a complete definition: it might mean booked, invoiced, recognized, paid, gross, or net revenue. State currency conversion and refund treatment as well.</p>
+<p>A semantic model connects metrics to entities, dimensions, and valid relationships. It can power BI, APIs, and natural-language analytics from the same contracts. Keep examples with known results and test the generated SQL or output. A semantic layer provides reusable meaning; it does not resolve business disagreements on its own.</p>
+<h3 id="example-metric-contract">Example metric contract<a class="headerlink" href="#example-metric-contract" title="Permanent link">&para;</a></h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">metric</span>:<span style="color: #bbbbbb"> </span>paid_revenue
+<span style="color: #008000; font-weight: bold">owner</span>:<span style="color: #bbbbbb"> </span>finance-analytics
+<span style="color: #008000; font-weight: bold">grain</span>:<span style="color: #bbbbbb"> </span>order-paid date by reporting currency
+<span style="color: #008000; font-weight: bold">expression</span>:<span style="color: #bbbbbb"> </span>sum(net_amount_reporting_currency)
+<span style="color: #008000; font-weight: bold">filters</span>:
+<span style="color: #008000; font-weight: bold">filters</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #BA2121">&quot;payment_status</span><span style="color: #19177C"> </span><span style="color: #BA2121">=</span><span style="color: #19177C"> </span><span style="color: #BA2121">paid&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;is_test_order</span><span style="color: #19177C"> </span><span style="color: #BA2121">=</span><span style="color: #19177C"> </span><span style="color: #BA2121">false&quot;</span>]
+<span style="color: #008000; font-weight: bold">time_dimension</span>:<span style="color: #bbbbbb"> </span>paid_at_utc
+<span style="color: #008000; font-weight: bold">unit</span>:<span style="color: #bbbbbb"> </span>reporting_currency
+<span style="color: #008000; font-weight: bold">currency_policy</span>:<span style="color: #bbbbbb"> </span>convert using the approved daily rate at payment time
+<span style="color: #008000; font-weight: bold">additivity</span>:<span style="color: #bbbbbb"> </span>additive across date and region after currency conversion
+</code></pre></div>
+
+<p>The contract separates business choices from query syntax. Confirm whether refunds reduce the original period or appear when refunded, and test that choice with a small fixture. A distinct-customer metric would not be additive across days, so it needs a different aggregation rule.</p>
+<h2 id="bi-pivots-and-olap">BI, pivots, and OLAP<a class="headerlink" href="#bi-pivots-and-olap" title="Permanent link">&para;</a></h2>
+<p>BI interfaces let users filter, compare, drill down, and share results. A pivot table rotates dimensions and aggregates measures, which is useful for exploration but can hide grain and double counting if the source relationships are unclear. Give users a well-defined dataset and label the filters and units.</p>
+<p>For example, place <code>paid_month</code> on rows, <code>sales_channel</code> on columns, and <code>paid_revenue</code> in values. A pivot of <code>distinct_customers</code> must recalculate the distinct count at the selected total; summing the daily or channel-level counts would double-count customers present in multiple groups.</p>
+<p>OLAP organizes analysis around measures and dimensions such as revenue by month, product, or region. A traditional cube may precompute intersections to make repeated queries fast. Modern columnar databases and semantic models can answer many of the same questions without a cube-specific engine. Decide whether pre-aggregation improves the measured workload enough to justify refresh, storage, and freshness complexity.</p>
+<h2 id="governance-catalogs-and-ownership">Governance, catalogs, and ownership<a class="headerlink" href="#governance-catalogs-and-ownership" title="Permanent link">&para;</a></h2>
+<p>Data governance assigns decision rights for definitions, access, quality, privacy, retention, and lifecycle. A catalog helps users discover data and assess its owner, meaning, quality, lineage, sensitivity, and freshness. A catalog is valuable only if metadata stays current and users have a route to correct it.</p>
+<p>Master data management coordinates shared entities such as customer, product, or supplier across systems. Reference data provides controlled lists such as currency codes or statuses. Define the authoritative source, identity matching, conflict resolution, history, and ownership before centralizing records.</p>
+<p>Data mesh organizes responsibilities around domains and treats data products as supported interfaces. It can improve domain context but requires interoperable standards, platform capabilities, discoverability, and clear cross-domain ownership. It is an organizational model, not a feature obtained by renaming teams or tables.</p>
+<h2 id="medallion-layers-and-warehouse-automation">Medallion layers and warehouse automation<a class="headerlink" href="#medallion-layers-and-warehouse-automation" title="Permanent link">&para;</a></h2>
+<p>Bronze/silver/gold is a common way to name progressively refined stages: landed source data, validated/conformed data, and consumer-ready products. The labels are useful only when each layer has a written contract and a clear owner. Do not copy every table through all layers without a quality or reuse reason.</p>
+<p>Data warehouse automation generates or coordinates some repetitive modeling, documentation, testing, or deployment work. It can reduce boilerplate, but generated SQL and metadata still require review. Automation cannot decide business grain, resolve conflicting definitions, or own a data incident.</p>
+<h2 id="serving-analytics-apis-and-reverse-etl">Serving: analytics APIs and reverse ETL<a class="headerlink" href="#serving-analytics-apis-and-reverse-etl" title="Permanent link">&para;</a></h2>
+<p>An analytics API serves governed metrics to applications with a stable interface. Define authentication, authorization, input validation, pagination, caching, response versioning, rate limits, freshness, and error behavior. A personalized API may apply user or account context, but permissions must be enforced server-side and query scope must remain bounded.</p>
+<p>A response should make its semantics inspectable, for example:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;metric&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;paid_revenue&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;value&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #666666">48210.75</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;unit&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;USD&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;period&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;start&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-03-01&quot;</span>,<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">&quot;end_exclusive&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-04-01&quot;</span>},
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;filters&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;region&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;north&quot;</span>},
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;definition_version&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;3&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;data_freshness_at&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-04-01T06:42:00Z&quot;</span>
+}
+</code></pre></div>
+
+<p>Validate the requested period and dimensions against the metric contract. Keep user identity in the server-side authorization context, not as a trusted client-supplied filter. Cache keys must include the effective permissions and all result-defining parameters.</p>
+<p>Reverse ETL sends selected warehouse attributes into operational tools. It is a write path, so assign an owner, restrict fields and targets, define conflict behavior, make updates idempotent, and reconcile what was sent. Include a stop switch; analytics data should not overwrite operational truth without an explicit business contract.</p>
+<p>Before a reverse-ETL run, produce a dry-run count and sample of intended changes. Use a stable target key and an update version or source timestamp to prevent an older run overwriting newer state. After delivery, reconcile attempted, accepted, rejected, and unchanged records; keep a replayable run ID and a way to disable writes. For personalized outputs, verify that account membership and consent are current before sending attributes.</p>
+<h2 id="open-source-project-evaluation">Open-source project evaluation<a class="headerlink" href="#open-source-project-evaluation" title="Permanent link">&para;</a></h2>
+<p>When evaluating a project, inspect license, maintenance activity, release practices, security process, ecosystem compatibility, documentation, operating requirements, and migration paths. Prototype the required workload and estimate total cost, including engineering time. Star counts or a compelling demo are not substitutes for fit and supportability.</p>
+<h2 id="decision-checklist">Decision checklist<a class="headerlink" href="#decision-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Is there one approved definition for the metric across surfaces?</li>
+<li>Can users discover owner, lineage, quality, sensitivity, and freshness?</li>
+<li>Does self-service operate only over curated, authorized data?</li>
+<li>Does a cube or materialization improve actual performance enough to pay for refresh complexity?</li>
+<li>Are API and reverse-ETL writes bounded, versioned, and auditable?</li>
+<li>Does the organizational model match the team's ownership maturity?</li>
+</ul>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Define paid revenue by month and channel. Publish the same metric in a dashboard and an API, then create a pivot analysis. Design a catalog entry and domain owner. Propose a reverse-ETL use case and specify its write permissions, reconciliation, and rollback. Compare a pre-aggregated cube with direct query performance on representative data.</p>
+<h2 id="continue-learning">Continue learning<a class="headerlink" href="#continue-learning" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../data-engineering/governance-and-data-products.html">Governance and data products</a></li>
+<li><a href="../data-engineering/analytics-serving-and-bi.html">Analytics serving and BI</a></li>
+<li><a href="../ai/semantic-layer.html">Semantic layer</a></li>
+<li><a href="../../projects/project-2-text2sql-chatbot.html">Project 2: Text2SQL Chatbot</a></li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

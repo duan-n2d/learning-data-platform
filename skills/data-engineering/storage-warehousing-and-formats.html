@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Storage, Warehousing, and Table Formats | AI-Augmented Data Engineering Roadmap</title>
+  <meta name="description" content="Choose transactional and analytical storage based on workload, durability, and access needs." />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">DE</span>
+        <span>AI-Augmented Data Engineering Roadmap</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Search lessons..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Start</div>
+<a class="nav-link" style="" href="../../index.html">AI-Augmented Data Engineering Roadmap</a>
+<div class="nav-section">Roadmap</div>
+<a class="nav-link" style="" href="../../roadmap/phase-1-core-foundation.html">Phase 1 - Core Foundation</a>
+<a class="nav-link" style="" href="../../roadmap/phase-2-modern-analytics-ai.html">Phase 2 - Modern Analytics + AI Bridge</a>
+<a class="nav-link" style="" href="../../roadmap/phase-3-ai-native-workflows.html">Phase 3 - AI-Native Workflows</a>
+<div class="nav-section">Skills</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/semantic-layer.html">Semantic Layer</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-modeling.html">Analytics Data Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/foundations.html">Data Engineering Foundations Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/python/data-pipelines.html">Python for Data Pipelines</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/references/data-engineering-reading-map.html">External Data Engineering Reading Map</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/window-functions.html">SQL Window Functions</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/text-to-sql.html">Text2SQL Patterns</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-contracts.html">Data Quality and Contracts</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/infrastructure.html">Modern Data Infrastructure Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/sql/query-optimization.html">SQL Query Optimization</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/rag-pipeline.html">RAG Pipeline for Internal Data</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestration.html">Pipeline Orchestration</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/transformation-and-processing.html">Data Transformation and Processing Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/evaluation-and-observability.html">AI Evaluation and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cloud-storage-and-access.html">Cloud Storage and Access Basics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/analytics-approaches.html">Modern Analytics Approaches Field Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/ai/ai-agents-for-data-work.html">AI Agents for Data Work</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/platform-architecture-and-lifecycle.html">Data Platform Architecture and Lifecycle</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/specialized-technologies.html">Specialized Data Technologies Field Guide</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../skills/data-engineering/storage-warehousing-and-formats.html">Storage, Warehousing, and Table Formats</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/field-guide/professional-development.html">Data Engineering Professional Development Guide</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC, and Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/governance-and-data-products.html">Data Governance and Data Products</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/analytics-serving-and-bi.html">Analytics Serving and BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/query-engines-and-performance.html">Query Engines and Performance Internals</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/lifecycle-and-practice.html">Data Engineering Lifecycle and Practice</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalogs, Discovery, and Lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/data-quality-tooling-and-observability.html">Data Quality Tooling and Observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/access-control-rbac-rls-cls.html">Access Control: RBAC, Row- and Column-Level Security</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/privacy-and-pii-protection.html">Privacy and PII Protection</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/encryption-and-key-management.html">Encryption and Key Management</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/security-posture-and-threat-modeling.html">Security Posture and Threat Modeling</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/event-streaming-platforms.html">Event Streaming Platforms</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/stream-processing-flink.html">Stream Processing with Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/cdc-with-debezium.html">CDC with Debezium and Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/managed-and-open-ingestion-tools.html">Managed and Open Ingestion Tools</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/api-and-event-ingestion.html">API and Event Ingestion</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/streaming-architectures-and-recovery.html">Streaming Architectures and Recovery</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI and Universal Semantic Layers</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/bi-tools-and-self-service.html">BI Tools, Visualization, and Self-Service Analytics</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, Operational Analytics, and CDPs</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/orchestrators-compared.html">Cron and Orchestrators Compared</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD, and Infrastructure as Code</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../skills/data-engineering/containers-and-kubernetes-for-data.html">Containers and Kubernetes for Data</a>
+<div class="nav-section">Projects</div>
+<a class="nav-link" style="" href="../../projects/project-1-analytics-warehouse.html">Project 1 - Core Analytics Warehouse</a>
+<a class="nav-link" style="" href="../../projects/project-2-text2sql-chatbot.html">Project 2 - Text2SQL Chatbot</a>
+<a class="nav-link" style="" href="../../projects/project-3-rag-internal-docs.html">Project 3 - RAG for Internal Data Docs</a>
+<a class="nav-link" style="" href="../../projects/project-4-llm-extraction-pipeline.html">Project 4 - LLM Extraction Pipeline</a>
+<a class="nav-link" style="" href="../../projects/project-5-ai-data-platform.html">Project 5 - AI Data Platform</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Toggle theme</button>
+        <span class="meta-pill">Markdown-first · Static HTML · Python build</span>
+        <a class="language-switch" href="../../vi/skills/data-engineering/storage-warehousing-and-formats.html" lang="vi">Tiếng Việt</a>
+      </div>
+      <article class="article">
+        <h1 id="storage-warehousing-and-table-formats">Storage, Warehousing, and Table Formats<a class="headerlink" href="#storage-warehousing-and-table-formats" title="Permanent link">&para;</a></h1>
+<p>Storage design starts with workload and recovery requirements. A file format, database, or table format is a means to meet those requirements, not an architecture by itself.</p>
+<h2 id="oltp-and-olap-serve-different-workloads">OLTP and OLAP serve different workloads<a class="headerlink" href="#oltp-and-olap-serve-different-workloads" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>OLTP system</th>
+<th>OLAP system</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main purpose</td>
+<td>Record current operational state</td>
+<td>Analyze large volumes of historical data</td>
+</tr>
+<tr>
+<td>Typical operation</td>
+<td>Many short reads and writes by key</td>
+<td>Fewer scans, joins, and aggregations over many rows</td>
+</tr>
+<tr>
+<td>Modeling tendency</td>
+<td>Normalize to protect transaction consistency</td>
+<td>Denormalize or organize for analytical access</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Update one order's payment status</td>
+<td>Compare paid revenue by month and channel</td>
+</tr>
+</tbody>
+</table>
+<p>Operational applications remain the source of truth for their transactions. Analytical systems replicate and reshape that data; they should not silently become a competing write path for operational state.</p>
+<h2 id="warehouse-lake-and-lakehouse">Warehouse, lake, and lakehouse<a class="headerlink" href="#warehouse-lake-and-lakehouse" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A <strong>data warehouse</strong> provides managed, query-oriented structures and governance for analytical workloads.</li>
+<li>A <strong>data lake</strong> stores large volumes of files, often including raw data and formats with different schemas.</li>
+<li>A <strong>lakehouse</strong> combines file/object storage with table metadata and transaction features intended to improve reliable analytical access.</li>
+</ul>
+<p>These labels describe broad design approaches, not interchangeable product guarantees. Compare transaction behavior, concurrency, catalog integration, schema evolution, retention, recovery, workload isolation, and total operating cost for the selected implementation.</p>
+<h2 id="file-formats">File formats<a class="headerlink" href="#file-formats" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Useful characteristics</th>
+<th>Tradeoffs to consider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td>Simple, inspectable, widely supported</td>
+<td>Weak typing, large scans, escaping and delimiter ambiguity</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Flexible nested records and broad API support</td>
+<td>Repeated field names, schema inconsistency, expensive analytical scans</td>
+</tr>
+<tr>
+<td>Avro</td>
+<td>Compact row-oriented encoding with schema support</td>
+<td>Less efficient than columnar formats for many analytical projections</td>
+</tr>
+<tr>
+<td>Parquet</td>
+<td>Columnar encoding, compression, and column pruning</td>
+<td>Small files and poor partitioning can still create expensive workloads</td>
+</tr>
+</tbody>
+</table>
+<p>Choose based on how data is written and read, schema needs, ecosystem support, and debugging requirements. A format alone does not provide table-level atomic commits or safe concurrent updates.</p>
+<h2 id="file-format-vs-table-format">File format vs table format<a class="headerlink" href="#file-format-vs-table-format" title="Permanent link">&para;</a></h2>
+<p>A file format defines how records are encoded. A table format adds metadata about files and table state, and may provide capabilities such as snapshots, atomic metadata changes, schema evolution, partition evolution, and time travel. Apache Iceberg, Delta Lake, and Apache Hudi are examples with different feature sets and operational models; verify behavior in the chosen engine and catalog.</p>
+<h2 id="transactions-snapshots-and-recovery">Transactions, snapshots, and recovery<a class="headerlink" href="#transactions-snapshots-and-recovery" title="Permanent link">&para;</a></h2>
+<p>ACID describes atomicity, consistency, isolation, and durability for transactions within a defined system boundary. Do not assume one transaction spans every source, object store, catalog, and consumer. Understand commit protocols, concurrent-writer behavior, snapshot expiration, and recovery semantics for the actual platform.</p>
+<p>Snapshots can support reproducible reads and rollback, but they consume storage and need retention policies. Test restore and time-travel behavior before depending on it during an incident.</p>
+<h2 id="physical-design">Physical design<a class="headerlink" href="#physical-design" title="Permanent link">&para;</a></h2>
+<p>Partition by commonly filtered fields only when partition pruning is useful. Too many tiny partitions or files increase metadata and scheduling overhead. Columnar compression and column pruning can reduce scans, but query shape, file size, clustering, and engine behavior all matter. Separate compute from storage where the platform supports it and where workload isolation or independent scaling is valuable.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>For an order analytics workload, choose where OLTP records live, where immutable raw copies land, and how curated tables are stored. Compare CSV, JSON, and Parquet for one source. Document table format capabilities, transaction boundaries, partition choice, retention, concurrent writes, and how a corrupted daily load can be restored.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../"; window.__LANGUAGE__ = "en";</script>
+  <script src="../../assets/search.js"></script>
+</body>
+</html>

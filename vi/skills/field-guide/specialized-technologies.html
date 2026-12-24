@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cẩm nang công nghệ dữ liệu chuyên biệt | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Hiểu contract, change capture, lịch sử, tiến hóa schema, asset và engine phân tích." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/field-guide/specialized-technologies.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="cam-nang-cong-nghe-du-lieu-chuyen-biet">Cẩm nang công nghệ dữ liệu chuyên biệt<a class="headerlink" href="#cam-nang-cong-nghe-du-lieu-chuyen-biet" title="Permanent link">&para;</a></h1>
+<p>Công nghệ chuyên biệt giải quyết vấn đề ở một ranh giới cụ thể. Trước khi thêm công cụ vào stack, hãy hiểu bất biến mà nó bảo đảm và phần trách nhiệm nào vẫn thuộc về nhóm.</p>
+<h2 id="contract-product-va-asset">Contract, product và asset<a class="headerlink" href="#contract-product-va-asset" title="Permanent link">&para;</a></h2>
+<p>Data contract là thỏa thuận về schema, ý nghĩa, chất lượng, freshness, tương thích, ownership và thay đổi. Nó cần được kiểm tra ở nơi dữ liệu được tạo/tiêu thụ. Record đúng schema vẫn có thể vi phạm nghiệp vụ, vì vậy thêm kỳ vọng ngữ nghĩa ở nơi biểu đạt và kiểm thử được.</p>
+<p>Data product là giao diện dữ liệu được hỗ trợ cho consumer xác định. Cần owner, tài liệu, chính sách quyền, kỳ vọng chất lượng và đường hỗ trợ. Software-defined asset biểu diễn đầu ra dữ liệu bền vững trong mã, thường kèm dependency, metadata, check và hành vi thực thi. Nó giúp quan sát lineage/freshness nhưng không tự làm đầu ra đáng tin; vẫn cần test và owner.</p>
+<h2 id="snapshot-cdc-va-idempotency">Snapshot, CDC và idempotency<a class="headerlink" href="#snapshot-cdc-va-idempotency" title="Permanent link">&para;</a></h2>
+<p>Snapshot ghi trạng thái nguồn tại một thời điểm. Nó hữu ích để tái tạo và phát hiện thay đổi nhưng chuỗi snapshot có thể không cho biết mọi sự kiện trung gian. CDC bắt insert/update/delete từ change log; cần hiểu offset, thứ tự, ranh giới transaction, thao tác xóa và tiến hóa schema.</p>
+<p>Idempotency nghĩa là lặp thao tác với cùng đầu vào logic không tạo thêm side effect ngoài ý muốn. Dùng khóa ổn định, partition xác định, quy tắc merge hoặc record khử trùng. Xác định phạm vi: task có thể idempotent nhưng workflow vẫn gửi thông báo ngoài trùng lặp.</p>
+<h2 id="slowly-changing-dimension-va-time-travel">Slowly changing dimension và time travel<a class="headerlink" href="#slowly-changing-dimension-va-time-travel" title="Permanent link">&para;</a></h2>
+<p>Dimension biến đổi chậm giữ lịch sử thuộc tính mô tả. Type 1 ghi đè khi không cần lịch sử. Type 2 thêm phiên bản với ranh giới hiệu lực để fact dùng mô tả đúng tại event time. Định nghĩa timezone và khoảng hợp lệ, không để khoảng chồng lấn, kiểm thử fact đến muộn và correction.</p>
+<p>Time travel đọc hoặc khôi phục snapshot bảng cũ nếu storage hỗ trợ. Nó hữu ích cho audit, tái tạo và khôi phục nhưng bị giới hạn bởi retention, ghi đồng thời, catalog và hết hạn snapshot. Xem đây là tính năng recovery đã kiểm thử, không thay backup hay retention nguồn.</p>
+<h3 id="cu-phap-time-travel-theo-engine">Cú pháp time travel theo engine<a class="headerlink" href="#cu-phap-time-travel-theo-engine" title="Permanent link">&para;</a></h3>
+<p>Cú pháp phụ thuộc engine; luôn kiểm tra hành vi hiện tại theo tài liệu engine đang dùng vì default thay đổi theo phiên bản. Ví dụ minh họa:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #3D7B7B; font-style: italic">-- Delta Lake / Spark SQL: đọc theo timestamp hoặc version</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">timestamp</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">of</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-01-01&#39;</span>;
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">version</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">of</span><span style="color: #bbbbbb"> </span><span style="color: #666666">42</span>;
+
+<span style="color: #3D7B7B; font-style: italic">-- Liệt kê các version có sẵn và timestamp tương ứng (Delta)</span>
+<span style="color: #008000; font-weight: bold">describe</span><span style="color: #bbbbbb"> </span>history<span style="color: #bbbbbb"> </span>orders;
+
+<span style="color: #3D7B7B; font-style: italic">-- Iceberg (extension Spark SQL) và một số engine theo chuẩn SQL: system time</span>
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>orders<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">for</span><span style="color: #bbbbbb"> </span>system_time<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">of</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">timestamp</span><span style="color: #bbbbbb"> </span><span style="color: #BA2121">&#39;2026-01-01 00:00:00&#39;</span>;
+</code></pre></div>
+
+<p>Retention không vô hạn: cửa sổ mặc định thường gặp là khoảng bảy ngày trước khi version cũ bị vacuum hoặc hết hạn, nhưng con số mặc định chính xác và cách cấu hình khác nhau theo engine và đổi theo phiên bản, nên kiểm tra tài liệu hiện hành thay vì giả định một con số cố định. Với bảng rất lớn, giữ nhiều version cũ có chi phí lưu trữ thật — mỗi version được giữ lại có thể ghim data file lẽ ra đã xóa được — nên đặt retention có chủ đích thay vì để mọi version tồn tại mãi.</p>
+<h2 id="acid-va-thay-oi-schema">ACID và thay đổi schema<a class="headerlink" href="#acid-va-thay-oi-schema" title="Permanent link">&para;</a></h2>
+<p>Transaction ACID bảo đảm atomicity, consistency, isolation và durability trong ranh giới transaction xác định. Trên platform dữ liệu, ranh giới có thể không trải qua database nguồn, object storage, catalog, job biến đổi và consumer. Tài liệu hóa commit nào làm dữ liệu hiển thị và lượt chạy nhiều bước thất bại để lại gì.</p>
+<p>Schema evolution là thay đổi contract có kiểm soát theo thời gian. Schema drift là khác biệt quan sát được giữa hình dạng/ý nghĩa dự kiến và dữ liệu vào, có thể có kế hoạch hoặc ngoài ý muốn. Thêm cột vẫn có thể làm consumer nghiêm ngặt lỗi; đổi kiểu, tên hay tái sử dụng ý nghĩa có thể làm sai âm thầm. Phân loại tương thích, version contract, cảnh báo drift và phối hợp rollout producer/consumer.</p>
+<h3 id="vi-du-contract-on-hang">Ví dụ contract đơn hàng<a class="headerlink" href="#vi-du-contract-on-hang" title="Permanent link">&para;</a></h3>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">contract_version</span>:<span style="color: #bbbbbb"> </span>1
+<span style="color: #008000; font-weight: bold">owner</span>:<span style="color: #bbbbbb"> </span>commerce-data
+<span style="color: #008000; font-weight: bold">grain</span>:<span style="color: #bbbbbb"> </span>one record per source order
+<span style="color: #008000; font-weight: bold">key</span>:<span style="color: #bbbbbb"> </span>order_id
+<span style="color: #008000; font-weight: bold">fields</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">order_id</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">string</span>,<span style="color: #008000; font-weight: bold"> required</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">true</span>}
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">status</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">string</span>,<span style="color: #008000; font-weight: bold"> required</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">true</span>,<span style="color: #008000; font-weight: bold"> allowed</span>:<span style="color: #bbbbbb"> </span>[<span style="color: #19177C">pending</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">paid</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">cancelled</span>,<span style="color: #bbbbbb"> </span><span style="color: #19177C">refunded</span>]}
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">updated_at</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">timestamp</span>,<span style="color: #008000; font-weight: bold"> required</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">true</span>,<span style="color: #008000; font-weight: bold"> timezone</span>:<span style="color: #bbbbbb"> </span><span style="color: #19177C">UTC</span>}
+<span style="color: #008000; font-weight: bold">delivery</span>:
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">cadence</span>:<span style="color: #bbbbbb"> </span>daily
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">expected_by</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;07:00</span><span style="color: #19177C"> </span><span style="color: #BA2121">UTC&quot;</span>
+<span style="color: #008000; font-weight: bold">change_policy</span>:<span style="color: #bbbbbb"> </span>announce breaking changes before rollout
+</code></pre></div>
+
+<p>Contract này có thể được kiểm tra lúc ingestion và tham chiếu bởi model downstream. Chủ nghiệp vụ vẫn phải quyết định trạng thái mới có hợp lệ không và báo cáo xử lý thế nào.</p>
+<table>
+<thead>
+<tr>
+<th>Thay đổi</th>
+<th>Tương thích thường gặp</th>
+<th>Cách triển khai an toàn hơn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thêm trường tùy chọn</td>
+<td>Thường tương thích ngược nhưng consumer strict có thể lỗi</td>
+<td>Triển khai consumer chịu được trước rồi mới công bố trường</td>
+</tr>
+<tr>
+<td>Thêm trường bắt buộc</td>
+<td>Phá vỡ producer hiện tại</td>
+<td>Có default hoặc triển khai producer/consumer theo giai đoạn</td>
+</tr>
+<tr>
+<td>Đổi tên trường</td>
+<td>Phá vỡ tương thích</td>
+<td>Thêm trường mới, dual-read/write tạm thời, chuyển consumer rồi ngừng trường cũ</td>
+</tr>
+<tr>
+<td>Đổi kiểu hoặc đơn vị</td>
+<td>Thường phá vỡ dù giá trị vẫn parse</td>
+<td>Tạo trường có phiên bản và đối soát trước khi chuyển</td>
+</tr>
+<tr>
+<td>Dùng lại trường với nghĩa mới</td>
+<td>Phá vỡ ngữ nghĩa</td>
+<td>Tạo trường/metric mới và ghi lộ trình ngừng</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vi-du-snapshot-va-cdc">Ví dụ snapshot và CDC<a class="headerlink" href="#vi-du-snapshot-va-cdc" title="Permanent link">&para;</a></h3>
+<p>Snapshot chỉ thể hiện trạng thái đầy đủ nếu trích xuất hoàn tất và có ranh giới rõ. Lưu timestamp <code>snapshot_at</code> và khóa ổn định. Không suy ra xóa từ dòng vắng mặt trong lượt trích một phần. Với snapshot đầy đủ, định nghĩa vắng mặt nghĩa là xóa, soft-delete hay ngoài phạm vi.</p>
+<p>CDC update có thể như sau:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>{
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;operation&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;update&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;source_position&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;log-offset-or-sequence&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;transaction_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;source-transaction-id&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;event_time&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;2026-04-02T10:15:00Z&quot;</span>,
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;key&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;order_id&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;O-1042&quot;</span>},
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;before&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;pending&quot;</span>},
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">&quot;after&quot;</span>:<span style="color: #bbbbbb"> </span>{<span style="color: #008000; font-weight: bold">&quot;status&quot;</span>:<span style="color: #bbbbbb"> </span><span style="color: #BA2121">&quot;paid&quot;</span>}
+}
+</code></pre></div>
+
+<p>Consumer nên lưu source position cùng output đã commit, áp dụng thay đổi theo phạm vi thứ tự của nguồn và xử lý replay idempotent. Event xóa cần tombstone hoặc record xóa xác định để history và model trạng thái hiện tại downstream phản ứng nhất quán.</p>
+<h3 id="lich-su-type-2-va-ap-dung-idempotent">Lịch sử Type 2 và áp dụng idempotent<a class="headerlink" href="#lich-su-type-2-va-ap-dung-idempotent" title="Permanent link">&para;</a></h3>
+<p>Khi vùng của khách hàng đổi, dimension Type 2 đóng phiên bản cũ rồi tạo phiên bản mới. Dùng khoảng hiệu lực nửa mở để đúng một version khớp event time:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>f.order_id,<span style="color: #bbbbbb"> </span>d.region
+<span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>fct_orders<span style="color: #bbbbbb"> </span>f
+<span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>dim_customer_history<span style="color: #bbbbbb"> </span>d
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>f.customer_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>d.customer_id
+<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">and</span><span style="color: #bbbbbb"> </span>f.order_time<span style="color: #bbbbbb"> </span><span style="color: #666666">&gt;=</span><span style="color: #bbbbbb"> </span>d.valid_from
+<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">and</span><span style="color: #bbbbbb"> </span>f.order_time<span style="color: #bbbbbb"> </span><span style="color: #666666">&lt;</span><span style="color: #bbbbbb"> </span>d.valid_to;
+</code></pre></div>
+
+<p>Với lượt nạp có thể lặp lại, merge bằng business key ổn định cùng source version/event position. Xử lý lại event giống hệt không được thêm phiên bản history. Nếu correction cũ tới muộn, định nghĩa có dựng lại khoảng lịch sử bị ảnh hưởng không và kiểm thử các khoảng không chồng lấn.</p>
+<h2 id="cli-tich-hop-du-lieu">CLI tích hợp dữ liệu<a class="headerlink" href="#cli-tich-hop-du-lieu" title="Permanent link">&para;</a></h2>
+<p>CLI tích hợp dữ liệu hỗ trợ trích xuất, chuẩn hóa, kiểm định và nạp trong workflow local/tự động. Đánh giá xác thực, quản lý bí mật, incremental state, retry, nguồn/đích hỗ trợ, ngữ nghĩa destination, log, license và nâng cấp. Một lệnh CLI chưa phải contract pipeline đầy đủ nếu state, lỗi, idempotency và vận hành chưa được xác định.</p>
+<h2 id="engine-phan-tich-va-cong-nghe-serving">Engine phân tích và công nghệ serving<a class="headerlink" href="#engine-phan-tich-va-cong-nghe-serving" title="Permanent link">&para;</a></h2>
+<p>Cube là ví dụ lớp semantic/serving có thể aggregate trước measure và cung cấp truy vấn có quản trị cho ứng dụng. VertiPaq là engine lưu trữ cột nén trong bộ nhớ của hệ sinh thái BI Microsoft. Cả hai cho thấy semantic model, nén và aggregate trước ảnh hưởng hiệu năng ra sao; không công nghệ nào thay thế được mọi warehouse. Đo kích thước model, refresh, concurrency và query pattern trên môi trường mục tiêu.</p>
+<p>Data Engineering toolkit nên là bản đồ năng lực, không phải danh sách mua bắt buộc. Phân loại công cụ theo ingestion, storage, transformation, orchestration, quality, catalog, serving và observability; chỉ chọn thứ workload và nhóm có thể vận hành.</p>
+<h2 id="cau-hoi-ra-soat-cong-nghe">Câu hỏi rà soát công nghệ<a class="headerlink" href="#cau-hoi-ra-soat-cong-nghe" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Công nghệ bảo đảm điều gì và ở ranh giới nào?</li>
+<li>Kiểu lỗi, state và trách nhiệm vận hành nào vẫn còn?</li>
+<li>Thay đổi schema và rollback hoạt động ra sao qua producer/consumer?</li>
+<li>Tích hợp có được hỗ trợ với storage, engine, catalog và identity thực tế không?</li>
+<li>Thử nghiệm nhỏ nhất nào có thể bác bỏ lựa chọn dự kiến?</li>
+</ul>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Thiết kế dimension khách hàng từ database nguồn cho báo cáo tháng. Chọn snapshot hay CDC, định nghĩa khoảng hiệu lực Type 2, làm lượt nạp idempotent, kiểm thử schema drift và mô tả khôi phục sau publish lỗi bằng snapshot cùng dữ liệu nguồn lưu giữ.</p>
+<h2 id="hoc-tiep">Học tiếp<a class="headerlink" href="#hoc-tiep" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và contract</a></li>
+<li><a href="../data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và streaming</a></li>
+<li><a href="../data-engineering/storage-warehousing-and-formats.html">Lưu trữ, warehouse và table format</a></li>
+<li><a href="../data-engineering/query-engines-and-performance.html">Query engine và hiệu năng</a></li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

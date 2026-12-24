@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Công cụ ingestion managed và mã nguồn mở | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="So sánh Airbyte, Fivetran và dlt khi nạp dữ liệu SaaS và database vào warehouse và Iceberg, và kiểm chứng điều mỗi công cụ thực sự bảo đảm." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/managed-and-open-ingestion-tools.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="cong-cu-ingestion-managed-va-ma-nguon-mo">Công cụ ingestion managed và mã nguồn mở<a class="headerlink" href="#cong-cu-ingestion-managed-va-ma-nguon-mo" title="Permanent link">&para;</a></h1>
+<p>Phần lớn đội ngũ không nên tự viết connector cho từng API SaaS và database. Công cụ connector xử lý xác thực, phân trang, trạng thái incremental, ánh xạ schema và retry. Chúng không loại bỏ nhu cầu định nghĩa khóa, delete, độ tươi và đối soát; chúng chỉ chuyển các quyết định đó vào cấu hình.</p>
+<p>Giả định: nguồn là một API CRM và một database PostgreSQL; đích là warehouse hoặc bảng Iceberg trên object storage. Tên tính năng, đích hỗ trợ và mô hình giá thay đổi thường xuyên. Cấu hình bên dưới chỉ mang tính <strong>minh họa</strong>: hãy đối chiếu tài liệu hiện hành và thử với dữ liệu của chính bạn trước khi cam kết.</p>
+<h2 id="airbyte">Airbyte<a class="headerlink" href="#airbyte" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Airbyte là nền tảng tích hợp dữ liệu mã nguồn mở với danh mục lớn source và destination connector. Có thể tự host hoặc dùng dịch vụ cloud managed.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li>Một <strong>connection</strong> nối source với destination kèm lịch chạy và tập stream được chọn (bảng hoặc tài nguyên API).</li>
+<li>Mỗi stream dùng một <strong>sync mode</strong>: full refresh (overwrite hoặc append) hoặc incremental (append, hoặc append + deduped dựa trên primary key và cursor field).</li>
+<li>Connector chạy dưới dạng container tuân theo một giao thức chung, nên connector được cô lập và thay thế được. Connector API mới có thể xây bằng connector builder low-code hoặc Python CDK.</li>
+<li>Airbyte thêm các cột metadata như raw record ID, timestamp trích xuất và metadata theo record về lỗi hoặc cắt bớt, giúp khử trùng và audit.</li>
+<li>Với lakehouse, Airbyte có các destination ghi bảng Apache Iceberg lên object storage kèm catalog (kiểm tra catalog nào được hỗ trợ và destination bạn chọn có dedup/upsert hay không).</li>
+</ul>
+<p><strong>Ví dụ lựa chọn cấu hình (minh họa).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Stream</th>
+<th>Sync mode</th>
+<th>Cursor</th>
+<th>Primary key</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crm.contacts</code></td>
+<td>Incremental, append + deduped</td>
+<td><code>updated_at</code></td>
+<td><code>id</code></td>
+<td>Trạng thái hiện tại, theo kịp chỉnh sửa</td>
+</tr>
+<tr>
+<td><code>crm.email_events</code></td>
+<td>Incremental, append</td>
+<td><code>occurred_at</code></td>
+<td><code>event_id</code></td>
+<td>Event bất biến</td>
+</tr>
+<tr>
+<td><code>crm.pipelines</code></td>
+<td>Full refresh, overwrite</td>
+<td>không</td>
+<td><code>id</code></td>
+<td>Bảng tham chiếu nhỏ, thấy được bản ghi bị xóa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kiểu lỗi.</strong> Sync incremental dựa trên cursor bỏ sót hard delete nếu nguồn không lộ ra; record được cập nhật mà không đổi <code>updated_at</code> bị bỏ sót; nâng cấp phiên bản connector có thể thay đổi ánh xạ schema; bản tự host là trách nhiệm của bạn về vá lỗi, mở rộng và giám sát.</p>
+<h2 id="fivetran">Fivetran<a class="headerlink" href="#fivetran" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Fivetran là dịch vụ ELT managed: vận hành connector cho ứng dụng SaaS, database, file và event, và nạp dữ liệu vào warehouse và data lake với rất ít cấu hình.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li>Bạn cấp quyền cho nguồn và chọn đích; Fivetran xử lý trích xuất, sync incremental (thường là CDC dựa trên log với database), tạo schema và thay đổi schema theo chính sách bạn đặt (cho phép tất cả, chỉ cho phép cột, hoặc chặn schema mới).</li>
+<li>Fivetran thêm các cột hệ thống như timestamp sync và cờ xóa mềm (<code>_fivetran_synced</code>, <code>_fivetran_deleted</code>) và có chế độ history tùy chọn giữ các phiên bản trước của dòng.</li>
+<li>Tùy chọn managed data lake ghi bảng Iceberg (và Delta) vào object storage của bạn và đăng ký vào catalog để nhiều engine truy vấn.</li>
+<li>Giá thường dựa trên monthly active rows (số dòng được insert, update hoặc delete mỗi tháng), nên một nguồn "ồn ào" có thể rất tốn.</li>
+</ul>
+<p><strong>Kiểu lỗi.</strong> Xóa mềm (<code>_fivetran_deleted = true</code>) không được lọc sẵn; model phải loại chúng. Re-sync bảng lớn có thể tốn kém và chậm. Hành vi phụ thuộc vào logic connector của nhà cung cấp mà bạn không thể xem hay vá, nên hãy xác nhận delete, history và xử lý schema cho từng connector.</p>
+<h2 id="airbyte-vs-fivetran">Airbyte vs Fivetran<a class="headerlink" href="#airbyte-vs-fivetran" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Vấn đề</th>
+<th>Airbyte</th>
+<th>Fivetran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triển khai</td>
+<td>Mã nguồn mở tự host, hoặc cloud managed</td>
+<td>Dịch vụ managed (có lựa chọn hybrid)</td>
+</tr>
+<tr>
+<td>Connector tùy biến</td>
+<td>Connector builder, CDK, có thể fork connector</td>
+<td>Hạn chế; yêu cầu hoặc dùng function connector</td>
+</tr>
+<tr>
+<td>Vận hành</td>
+<td>Bạn vận hành (bản tự host)</td>
+<td>Nhà cung cấp vận hành</td>
+</tr>
+<tr>
+<td>Yếu tố chi phí</td>
+<td>Hạ tầng + thời gian kỹ sư, hoặc credit cloud</td>
+<td>Theo mức dùng (active rows)</td>
+</tr>
+<tr>
+<td>Khả năng xem xét</td>
+<td>Mã connector công khai</td>
+<td>Hành vi có tài liệu, mã đóng</td>
+</tr>
+<tr>
+<td>Đầu ra Iceberg</td>
+<td>Destination hỗ trợ Iceberg</td>
+<td>Dịch vụ managed data lake</td>
+</tr>
+</tbody>
+</table>
+<p>Hãy chọn theo các nguồn bạn cần (chất lượng connector khác nhau theo từng connector chứ không theo nhà cung cấp), năng lực vận hành hạ tầng của đội, chi phí ở khối lượng dữ liệu của bạn và yêu cầu về vị trí lưu trữ dữ liệu.</p>
+<h2 id="dlt">dlt<a class="headerlink" href="#dlt" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> dlt (data load tool) là thư viện Python mã nguồn mở để nạp dữ liệu từ API, database và file vào warehouse, DuckDB và lake. Bạn viết generator Python bình thường; dlt lo suy luận schema, chuẩn hóa JSON lồng nhau thành bảng, trạng thái incremental và việc nạp.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ul>
+<li>Một <strong>resource</strong> là hàm Python yield record. Tùy chọn của decorator đặt tên bảng, primary key và <strong>write disposition</strong>: <code>append</code>, <code>replace</code> hoặc <code>merge</code> (upsert theo khóa).</li>
+<li><code>dlt.sources.incremental</code> theo dõi cursor (ví dụ <code>updated_at</code>) và lưu giá trị cuối trong pipeline state, được dlt lưu ở đích cùng các bảng metadata về lần nạp.</li>
+<li><strong>Schema contract</strong> quyết định điều gì xảy ra khi xuất hiện bảng, cột hoặc kiểu mới (<code>evolve</code>, <code>freeze</code>, <code>discard_row</code>, <code>discard_value</code>).</li>
+<li>Destination <code>filesystem</code> có thể ghi bảng Iceberg hoặc Delta lên object storage; DuckDB và MotherDuck, Postgres, Snowflake, BigQuery và nhiều đích khác cũng được hỗ trợ.</li>
+</ul>
+<p><strong>Ví dụ kiểm tra được (minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">dlt</span>
+<span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">dlt.sources.helpers</span> <span style="color: #008000; font-weight: bold">import</span> requests  <span style="color: #3D7B7B; font-style: italic"># wrapper requests có retry với lỗi tạm thời</span>
+
+
+<span style="color: #AA22FF">@dlt</span><span style="color: #666666">.</span>resource(name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;orders&quot;</span>, primary_key<span style="color: #666666">=</span><span style="color: #BA2121">&quot;id&quot;</span>, write_disposition<span style="color: #666666">=</span><span style="color: #BA2121">&quot;merge&quot;</span>)
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">orders</span>(
+    updated_at<span style="color: #666666">=</span>dlt<span style="color: #666666">.</span>sources<span style="color: #666666">.</span>incremental(<span style="color: #BA2121">&quot;updated_at&quot;</span>, initial_value<span style="color: #666666">=</span><span style="color: #BA2121">&quot;2026-01-01T00:00:00Z&quot;</span>),
+):
+    url <span style="color: #666666">=</span> <span style="color: #BA2121">&quot;https://api.example.com/v1/orders&quot;</span>
+    params <span style="color: #666666">=</span> {<span style="color: #BA2121">&quot;updated_since&quot;</span>: updated_at<span style="color: #666666">.</span>last_value, <span style="color: #BA2121">&quot;limit&quot;</span>: <span style="color: #666666">100</span>}
+    <span style="color: #008000; font-weight: bold">while</span> url:
+        resp <span style="color: #666666">=</span> requests<span style="color: #666666">.</span>get(url, params<span style="color: #666666">=</span>params, timeout<span style="color: #666666">=30</span>)
+        resp<span style="color: #666666">.</span>raise_for_status()
+        body <span style="color: #666666">=</span> resp<span style="color: #666666">.</span>json()
+        <span style="color: #008000; font-weight: bold">yield</span> body[<span style="color: #BA2121">&quot;data&quot;</span>]
+        url <span style="color: #666666">=</span> body<span style="color: #666666">.</span>get(<span style="color: #BA2121">&quot;next&quot;</span>)  <span style="color: #3D7B7B; font-style: italic"># phân trang cursor: URL kế tiếp đã mang sẵn cursor</span>
+        params <span style="color: #666666">=</span> <span style="color: #008000; font-weight: bold">None</span>
+
+
+pipeline <span style="color: #666666">=</span> dlt<span style="color: #666666">.</span>pipeline(
+    pipeline_name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;shop_api&quot;</span>,
+    destination<span style="color: #666666">=</span><span style="color: #BA2121">&quot;duckdb&quot;</span>,          <span style="color: #3D7B7B; font-style: italic"># hoặc &quot;filesystem&quot; với table_format=&quot;iceberg&quot;</span>
+    dataset_name<span style="color: #666666">=</span><span style="color: #BA2121">&quot;raw_shop&quot;</span>,
+)
+load_info <span style="color: #666666">=</span> pipeline<span style="color: #666666">.</span>run(orders(), schema_contract<span style="color: #666666">=</span>{<span style="color: #BA2121">&quot;columns&quot;</span>: <span style="color: #BA2121">&quot;freeze&quot;</span>})
+<span style="color: #008000">print</span>(load_info)
+</code></pre></div>
+
+<p>Kiểm tra kết quả: truy vấn <code>raw_shop.orders</code> và bảng <code>_dlt_loads</code> để xem load ID và trạng thái. Chạy script hai lần và xác nhận số dòng không đổi khi API trả về cùng record (merge theo <code>id</code>).</p>
+<p><strong>Kiểu lỗi.</strong> Suy luận schema tự động có thể tạo bảng bất ngờ từ mảng lồng nhau hoặc cột mới do lỗi chính tả; dùng contract cho production. Cursor incremental có timestamp bằng nhau ở ranh giới trang có thể bỏ sót record, nên ưu tiên <code>&gt;=</code> kèm khử trùng. Chạy song song hai bản của cùng pipeline có thể xung đột state.</p>
+<h2 id="dlt-vs-airbyte-vs-fivetran">dlt vs Airbyte vs Fivetran<a class="headerlink" href="#dlt-vs-airbyte-vs-fivetran" title="Permanent link">&para;</a></h2>
+<p>dlt là thư viện bạn nhúng vào mã mà bạn vốn đã điều phối và kiểm thử; Airbyte là nền tảng có UI, scheduler và danh mục connector; Fivetran là dịch vụ managed. Một mẫu phổ biến là dùng công cụ managed cho nguồn SaaS tiêu chuẩn và dlt cho API nội bộ hoặc ngách, cả ba cùng nạp dữ liệu giữ hình dạng nguồn để model phía sau làm sạch.</p>
+<h2 id="kiem-inh-cho-moi-cong-cu-connector">Kiểm định cho mọi công cụ connector<a class="headerlink" href="#kiem-inh-cho-moi-cong-cu-connector" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Số lượng và tổng:</strong> so sánh số dòng và tổng các chỉ số chính cho một kỳ đã đóng với báo cáo hoặc API của chính nguồn.</li>
+<li><strong>Delete:</strong> xóa một record thử ở nguồn và xác nhận đích phản ánh thế nào (hoặc có phản ánh không).</li>
+<li><strong>Thay đổi schema:</strong> thêm một trường ở môi trường thử và xác nhận chính sách của công cụ làm đúng như bạn kỳ vọng.</li>
+<li><strong>Độ tươi:</strong> cảnh báo theo tuổi của record mới nhất mỗi bảng, không chỉ theo trạng thái sync thành công, vì một lần sync "thành công" có thể nạp 0 dòng.</li>
+<li><strong>Khôi phục:</strong> ghi lại cách re-sync một bảng hoặc một khoảng ngày và chi phí của việc đó.</li>
+</ul>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Viết pipeline dlt ở trên với một API phân trang công khai (hoặc mock cục bộ). Nạp vào DuckDB, chạy hai lần và chứng minh tính idempotent bằng một truy vấn đếm và một truy vấn tìm khóa trùng.</li>
+<li>Đổi đích sang <code>filesystem</code> với định dạng bảng Iceberg trên thư mục cục bộ hoặc MinIO. Xem các file metadata và data được tạo ra.</li>
+<li>Freeze schema contract, rồi thêm một trường vào phản hồi của mock API. Ghi lại lỗi và quyết định tiến hóa hay từ chối.</li>
+<li>Cấu hình cùng nguồn trong Airbyte (mã nguồn mở, cục bộ) với incremental append + deduped. So sánh các cột và metadata tạo ra với dlt.</li>
+<li>Viết decision record chọn giữa Airbyte, Fivetran và dlt cho ba nguồn: một CRM SaaS, một REST API nội bộ và một database PostgreSQL. Nêu yếu tố chi phí, delete, thay đổi schema và chiến lược rời bỏ.</li>
+</ol>
+<h2 id="tieu-chi-hoan-thanh">Tiêu chí hoàn thành<a class="headerlink" href="#tieu-chi-hoan-thanh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Pipeline dlt của bạn idempotent, incremental và có schema contract, được kiểm chứng bằng nhiều lần chạy.</li>
+<li>Bạn đã thử xử lý delete và thay đổi schema với ít nhất một công cụ và ghi lại kết quả.</li>
+<li>Kiểm tra độ tươi và đối soát chạy độc lập với trạng thái "thành công" của chính công cụ.</li>
+<li>Decision record gắn mỗi nguồn với một công cụ cùng đánh đổi rõ ràng.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

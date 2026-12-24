@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Headless BI và semantic layer phổ quát | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Định nghĩa metric một lần, bên ngoài mọi dashboard riêng lẻ, rồi phục vụ cùng một logic cho công cụ BI, API và trợ lý AI." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/data-engineering/headless-bi-and-semantic-layers.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="headless-bi-va-semantic-layer-pho-quat">Headless BI và semantic layer phổ quát<a class="headerlink" href="#headless-bi-va-semantic-layer-pho-quat" title="Permanent link">&para;</a></h1>
+<p>Phần lớn bất đồng về metric không phải lỗi SQL. Chúng xảy ra vì "doanh thu" được định nghĩa ba lần: một lần trong calculated field của Tableau, một lần trong measure của Power BI và một lần trong notebook. Bài này trình bày lời giải về kiến trúc — đưa định nghĩa ra khỏi công cụ hiển thị, vào một lớp dùng chung có phiên bản — cùng công cụ đã đưa ý tưởng này trở nên phổ biến.</p>
+<p>Hãy đọc <a href="../ai/semantic-layer.html">Semantic layer</a> trước để nắm từ vựng cốt lõi (entity, dimension, measure, grain). Trang này tập trung vào việc lớp đó nằm ở đâu và ai truy vấn nó.</p>
+<h2 id="headless-bi">Headless BI<a class="headerlink" href="#headless-bi" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Headless BI tách "phần đầu" (biểu đồ, dashboard, giao diện chat) khỏi "phần thân" (định nghĩa metric, đường join, quy tắc truy cập, cache). Phần thân chạy như một dịch vụ. Bất kỳ "đầu" nào — công cụ BI, bảng tính, ứng dụng nội bộ, trợ lý dùng LLM — đều hỏi dịch vụ đó <code>paid_revenue theo region cho tháng trước</code> thay vì tự viết SQL.</p>
+<p><strong>Cách hoạt động.</strong></p>
+<ol>
+<li>Kỹ sư khai báo entity, dimension, measure và metric bằng mã (YAML, LookML hoặc DSL tương tự) lưu trong Git.</li>
+<li>Dịch vụ semantic biên dịch yêu cầu metric thành SQL cho warehouse hoặc engine lakehouse bên dưới, tự chọn đường join và time grain dựa trên khai báo.</li>
+<li>Bên tiêu thụ truy cập qua một hoặc nhiều giao diện: SQL qua JDBC/ODBC hoặc Arrow Flight SQL, API REST hoặc GraphQL, hay connector gốc cho từng công cụ BI.</li>
+<li>Quy tắc truy cập (lọc dòng, che cột) và cache hoặc pre-aggregation được áp dụng trong dịch vụ, nên mọi "đầu" đều thừa hưởng.</li>
+</ol>
+<p>Thuật ngữ <strong>metric store</strong> thường dùng cho cùng ý tưởng, nhưng nhấn mạnh vào danh mục định nghĩa metric và API của nó hơn là mô hình hóa toàn bộ dataset. Trên thực tế, "headless BI", "metric store" và "semantic layer" chồng lấn nhiều; hãy hỏi mỗi sản phẩm thực sự biên dịch, cache và thực thi những gì.</p>
+<p><strong>Ví dụ cụ thể (minh họa, kiểu dbt MetricFlow; kiểm tra spec theo phiên bản bạn dùng).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">semantic_models</span>:
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>orders
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">model</span>:<span style="color: #bbbbbb"> </span>ref(&#39;fct_orders&#39;)<span style="color: #bbbbbb">          </span><span style="color: #3D7B7B; font-style: italic"># grain: mỗi dòng một đơn hàng</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">defaults</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">agg_time_dimension</span>:<span style="color: #bbbbbb"> </span>paid_at
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">entities</span>:
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>order_id
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>primary
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>customer
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>foreign
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">expr</span>:<span style="color: #bbbbbb"> </span>customer_id
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">dimensions</span>:
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>paid_at
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>time
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">type_params</span>:
+<span style="color: #bbbbbb">          </span><span style="color: #008000; font-weight: bold">time_granularity</span>:<span style="color: #bbbbbb"> </span>day<span style="color: #bbbbbb">       </span><span style="color: #3D7B7B; font-style: italic"># ngày nghiệp vụ theo UTC</span>
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>region
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>categorical
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">measures</span>:
+<span style="color: #bbbbbb">      </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>paid_revenue_usd
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">agg</span>:<span style="color: #bbbbbb"> </span>sum
+<span style="color: #bbbbbb">        </span><span style="color: #008000; font-weight: bold">expr</span>:<span style="color: #bbbbbb"> </span>case when payment_status = &#39;paid&#39; then amount_usd else 0 end
+
+<span style="color: #008000; font-weight: bold">metrics</span>:
+<span style="color: #bbbbbb">  </span>-<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">name</span>:<span style="color: #bbbbbb"> </span>paid_revenue
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">label</span>:<span style="color: #bbbbbb"> </span>Paid revenue (USD)
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">description</span>:<span style="color: #bbbbbb"> </span>Tổng giá trị đơn đã thanh toán tính bằng USD, không gồm hoàn tiền, theo ngày thanh toán (UTC).
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">type</span>:<span style="color: #bbbbbb"> </span>simple
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">type_params</span>:
+<span style="color: #bbbbbb">      </span><span style="color: #008000; font-weight: bold">measure</span>:<span style="color: #bbbbbb"> </span>paid_revenue_usd
+</code></pre></div>
+
+<p>Một yêu cầu headless cho metric này trông giống nhau bất kể ai gửi, ví dụ <code>metrics=[paid_revenue], group_by=[region, metric_time__month], where=metric_time &gt;= '2026-10-01'</code>. Dịch vụ, chứ không phải bên gọi, quyết định cách join và tổng hợp.</p>
+<p><strong>Kiểu lỗi.</strong></p>
+<ul>
+<li><em>Đi vòng</em>: analyst vẫn nối công cụ BI thẳng vào mart và dựng lại measure tại chỗ, nên "định nghĩa duy nhất" chỉ là một trong nhiều định nghĩa.</li>
+<li><em>Mẫu số chung nhỏ nhất</em>: connector của công cụ BI không biểu diễn được một bộ lọc hoặc time grain mà lớp semantic hỗ trợ, nên công cụ âm thầm xấp xỉ.</li>
+<li><em>Độ trễ bất ngờ</em>: thêm một bước mạng và bước biên dịch SQL làm mỗi ô dashboard chậm thêm vài giây nếu cache chưa được tinh chỉnh.</li>
+<li><em>Join mơ hồ</em>: hai đường join hợp lệ giữa các entity cho ra tổng khác nhau (fan-out), và lớp semantic lặng lẽ chọn một.</li>
+<li><em>Khoảng trống sở hữu</em>: metric là "của chung", nên không ai duyệt thay đổi.</li>
+</ul>
+<p><strong>Kiểm định.</strong></p>
+<ul>
+<li>Chạy mỗi metric cốt lõi qua mọi bên tiêu thụ (dashboard, API, trợ lý) cho một kỳ cố định và so với fixture tính tay.</li>
+<li>Làm CI thất bại khi định nghĩa metric thay đổi mà không có người duyệt từ domain sở hữu.</li>
+<li>Xem SQL được sinh cho một mẫu yêu cầu; kiểm tra khóa join và grain.</li>
+<li>Theo dõi tỷ lệ truy vấn BI đi qua lớp semantic so với truy cập bảng trực tiếp.</li>
+</ul>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Trong <a href="../../projects/project-2-text2sql-chatbot.html">Dự án 2</a>, thiết kế an toàn nhất là để trợ lý chọn metric, dimension và bộ lọc, rồi nhờ semantic layer biên dịch SQL. Mô hình không bao giờ tự nghĩ ra công thức doanh thu; nó chỉ chọn từ các định nghĩa đã được duyệt. Headless BI là thứ khiến câu trả lời của trợ lý khớp với dashboard.</p>
+<h2 id="universal-semantic-layer">Universal Semantic Layer<a class="headerlink" href="#universal-semantic-layer" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Universal semantic layer (semantic layer phổ quát) là một semantic layer headless nhắm tới việc phục vụ <em>mọi</em> bên tiêu thụ trong tổ chức — nhiều công cụ BI, bảng tính, notebook, ứng dụng và AI agent — trên một hoặc nhiều engine vật lý. "Phổ quát" là mục tiêu thiết kế, không phải bảo đảm: nó có nghĩa là lớp này độc lập với bất kỳ nhà cung cấp BI nào.</p>
+<p><strong>Cách hoạt động.</strong> Nó kết hợp bốn năng lực:</p>
+<table>
+<thead>
+<tr>
+<th>Năng lực</th>
+<th>Mang lại gì</th>
+<th>Câu hỏi cần đặt cho sản phẩm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mô hình hóa</td>
+<td>Entity, join, measure, metric, hierarchy bằng mã</td>
+<td>Có biểu diễn đúng tỷ lệ, measure bán cộng dồn (semi-additive) và metric lũy kế theo thời gian không?</td>
+</tr>
+<tr>
+<td>Giao diện truy vấn</td>
+<td>SQL, REST/GraphQL, endpoint tương thích MDX hoặc DAX, connector riêng cho BI</td>
+<td>Công cụ BI <em>của chúng ta</em> nào dùng được nguyên bản, công cụ nào mất tính năng?</td>
+</tr>
+<tr>
+<td>Hiệu năng</td>
+<td>Cache, bảng aggregate, viết lại truy vấn</td>
+<td>Aggregate được làm mới và vô hiệu hóa thế nào khi dữ liệu đổi?</td>
+</tr>
+<tr>
+<td>Quản trị</td>
+<td>Bảo mật dòng/cột, lineage, trạng thái chứng nhận</td>
+<td>Có truyền danh tính người dùng xuống engine không, hay dùng chung một service account?</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ các sản phẩm định vị trong mảng này gồm dbt Semantic Layer (MetricFlow), Cube, AtScale và các tính năng semantic trong engine lakehouse như virtual dataset của Dremio. Năng lực thay đổi nhanh; hãy đánh giá dựa trên danh sách bên tiêu thụ của chính bạn.</p>
+<p><strong>Ví dụ cụ thể (ma trận bên tiêu thụ, minh họa).</strong> Trước khi áp dụng, hãy liệt kê mọi bên tiêu thụ và giao diện mà nó sẽ dùng:</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>consumer                interface            identity passed?  features lost
+Tableau dashboards      JDBC/SQL connector   yes (OAuth)       custom period-over-period calc
+Power BI reports        vendor connector     service account!  RLS must be re-implemented
+Finance Excel models    ODBC                 yes               none
+Analytics assistant     REST metric API      yes (end user)    none
+Product app widget      GraphQL              app token         per-customer filter enforced in app
+</code></pre></div>
+
+<p>Dòng "service account!" là rủi ro cần sửa: nếu lớp semantic không thấy người dùng cuối, quy tắc theo dòng không thể áp dụng ở đó.</p>
+<p><strong>Kiểu lỗi.</strong> Hứa hẹn tính phổ quát mà không thử từng connector; một credential dùng chung xóa bỏ bảo mật theo người dùng; bảng aggregate trả số cũ sau khi backfill; lớp semantic thành nút thắt do một nhóm quá tải sở hữu.</p>
+<p><strong>Kiểm định.</strong> Duy trì bộ kiểm tra nhất quán: với mỗi metric được chứng nhận, cùng một yêu cầu qua mọi giao diện phải trả về cùng giá trị (trong một sai số đã ghi rõ cho làm tròn tiền tệ). Chạy lại sau mỗi lần phát hành semantic model và sau mỗi backfill upstream.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Hãy coi trợ lý là một bên tiêu thụ nữa trong ma trận, với yêu cầu khắt khe nhất: danh tính theo từng người dùng, provenance đầy đủ (tên metric, phiên bản, SQL được sinh) và từ chối khi câu hỏi cần một metric chưa được định nghĩa.</p>
+<h2 id="looker">Looker<a class="headerlink" href="#looker" title="Permanent link">&para;</a></h2>
+<p><strong>Là gì.</strong> Looker là nền tảng BI, thuộc Google Cloud từ năm 2020, xây quanh <strong>LookML</strong>, một ngôn ngữ mô hình hóa dạng mã. Analyst viết view (bảng và các trường của nó), explore (điểm xuất phát có thể join để đặt câu hỏi) và model (tập hợp explore và kết nối). Looker sinh SQL lúc truy vấn và chạy trong cơ sở dữ liệu của khách hàng; nó không bắt buộc trích dữ liệu vào engine riêng. Đây là ví dụ sớm và phổ biến của mô hình "định nghĩa một lần bằng mã, tái sử dụng khắp nơi" — mô hình mà headless BI tổng quát hóa. (Looker Studio, trước đây là Data Studio, là một sản phẩm khác, nhẹ hơn.)</p>
+<p><strong>Cách hoạt động.</strong> File LookML nằm trong một repository Git nối với instance Looker. Lập trình viên làm việc ở development mode trên một nhánh, kiểm định model rồi triển khai lên production. Người dùng khám phá qua bộ chọn trường; Looker ghép SQL từ các join đã khai báo. Persistent derived table (PDT) có thể vật chất hóa kết quả trung gian tốn kém. Google cũng đã mở semantic model của Looker cho công cụ khác (ví dụ qua connector và giao diện SQL), đưa Looker tiến một phần tới vai trò headless — hãy kiểm tra khả năng hiện có với phiên bản của bạn.</p>
+<p><strong>Ví dụ cụ thể (LookML minh họa).</strong></p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>view: fct_orders {
+  sql_table_name: analytics.fct_orders ;;
+
+  dimension: order_id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.order_id ;;
+  }
+  dimension_group: paid {
+    type: time
+    timeframes: [date, week, month]
+    sql: ${TABLE}.paid_at ;;          # lưu theo UTC
+  }
+  dimension: region {
+    type: string
+    sql: ${TABLE}.region ;;
+  }
+  measure: paid_revenue {
+    type: sum
+    sql: ${TABLE}.amount_usd ;;
+    filters: [payment_status: &quot;paid&quot;]
+    value_format_name: usd
+    description: &quot;Giá trị đơn đã thanh toán (USD), không gồm hoàn tiền.&quot;
+  }
+}
+
+explore: fct_orders {
+  access_filter: {
+    field: fct_orders.region
+    user_attribute: allowed_region
+  }
+}
+</code></pre></div>
+
+<p><strong>Kiểu lỗi.</strong> Join khai báo sai <code>relationship</code> gây fan-out (symmetric aggregate của Looker giảm thiểu nhiều nhưng không phải mọi trường hợp); explore phình to phơi ra hàng trăm trường khó hiểu; PDT âm thầm không build lại; sửa trực tiếp trên production không qua code review; lại nhân đôi logic metric trong công cụ BI khác vì chúng không đọc được LookML.</p>
+<p><strong>Kiểm định.</strong> Chạy LookML validator và content validator trong CI trước khi triển khai; viết LookML data test khẳng định giá trị đã biết cho kỳ cố định; xem tab SQL của explore mới; theo dõi log build PDT.</p>
+<p><strong>Liên hệ với trợ lý phân tích có quản trị.</strong> Nếu tổ chức đã duy trì LookML, đó là danh sách measure, dimension và join hợp lệ đã được duyệt sẵn. Trợ lý có thể dùng metadata đó làm catalog — nhưng chỉ khi user attribute và access filter được áp dụng cho truy vấn của trợ lý y như trong Looker.</p>
+<h2 id="chon-noi-at-inh-nghia">Chọn nơi đặt định nghĩa<a class="headerlink" href="#chon-noi-at-inh-nghia" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Mặc định hợp lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một công cụ BI, nhóm nhỏ</td>
+<td>Mô hình hóa trong semantic model của công cụ đó; ghi rõ giới hạn</td>
+</tr>
+<tr>
+<td>Nhiều công cụ BI hoặc có trợ lý AI</td>
+<td>Semantic layer headless hoặc phổ quát trong Git</td>
+</tr>
+<tr>
+<td>Đã chuẩn hóa trên Looker</td>
+<td>Giữ LookML làm nguồn; kiểm tra bên tiêu thụ khác đọc được gì từ nó</td>
+</tr>
+<tr>
+<td>Cần metric trong ứng dụng vận hành</td>
+<td>API semantic layer cộng reverse ETL (xem <a href="reverse-etl-and-activation.html">Reverse ETL và kích hoạt dữ liệu</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Viết <code>paid_revenue</code>, <code>active_customers</code> (số khách hàng phân biệt có đơn đã thanh toán trong kỳ) và <code>average_order_value</code> (một tỷ lệ, không phải trung bình của các trung bình) trong file YAML kiểu MetricFlow.</li>
+<li>Lập ma trận bên tiêu thụ cho ba bên bạn có thể chạy cục bộ (ví dụ Metabase, một client API Python và trợ lý của bạn).</li>
+<li>Viết kiểm tra nhất quán yêu cầu <code>paid_revenue theo region</code> cho tháng 10/2026 qua hai bên tiêu thụ và so kết quả với fixture.</li>
+<li>Cố ý làm hỏng: thêm join từ orders sang order items và quan sát doanh thu có bị fan-out không.</li>
+</ol>
+<p><strong>Tiêu chí hoàn thành.</strong></p>
+<ul>
+<li>Ba định nghĩa metric đã duyệt, có grain, mốc thời gian, đơn vị và chủ sở hữu.</li>
+<li>Ma trận bên tiêu thụ đánh dấu việc truyền danh tính và tính năng bị mất cho từng bên.</li>
+<li>Kiểm tra nhất quán đạt trên dữ liệu đúng và thất bại khi có thay đổi gây fan-out.</li>
+<li>Ghi chú ngắn giải thích trợ lý chọn metric thay vì tự viết công thức như thế nào.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

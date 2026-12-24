@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Python cho pipeline dữ liệu | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Dùng Python cho extraction, kiểm định, tiện ích điều phối và tự động hóa." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/python/data-pipelines.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="python-cho-pipeline-du-lieu">Python cho pipeline dữ liệu<a class="headerlink" href="#python-cho-pipeline-du-lieu" title="Permanent link">&para;</a></h1>
+<p>Python thường kết nối các hệ thống: API, file, kiểm định, batch job và orchestration.</p>
+<h2 id="cau-truc-pipeline">Cấu trúc pipeline<a class="headerlink" href="#cau-truc-pipeline" title="Permanent link">&para;</a></h2>
+<p>Tách rõ các giai đoạn: lấy đầu vào, kiểm định, biến đổi, ghi đầu ra và báo cáo tổng kết lượt chạy. Tách hàm biến đổi thuần khỏi mã gọi mạng/file để kiểm thử logic nghiệp vụ mà không cần dịch vụ ngoài.</p>
+<h2 id="mau-khoi-au">Mẫu khởi đầu<a class="headerlink" href="#mau-khoi-au" title="Permanent link">&para;</a></h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">from</span> <span style="color: #0000FF; font-weight: bold">pathlib</span> <span style="color: #008000; font-weight: bold">import</span> Path
+<span style="color: #008000; font-weight: bold">import</span> <span style="color: #0000FF; font-weight: bold">json</span>
+
+<span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">read_json_files</span>(folder: <span style="color: #008000">str</span>):
+    <span style="color: #008000; font-weight: bold">for</span> path <span style="color: #AA22FF; font-weight: bold">in</span> Path(folder)<span style="color: #666666">.</span>glob(<span style="color: #BA2121">&quot;*.json&quot;</span>):
+        <span style="color: #008000; font-weight: bold">with</span> path<span style="color: #666666">.</span>open(<span style="color: #BA2121">&quot;r&quot;</span>, encoding<span style="color: #666666">=</span><span style="color: #BA2121">&quot;utf-8&quot;</span>) <span style="color: #008000; font-weight: bold">as</span> f:
+            <span style="color: #008000; font-weight: bold">yield</span> json<span style="color: #666666">.</span>load(f)
+</code></pre></div>
+
+<p>Với API phân trang, chỉ lưu cursor hoặc watermark sau khi dữ liệu tương ứng đã được ghi bền vững. Tôn trọng rate limit, đặt timeout kết nối/đọc, retry lỗi tạm thời bằng exponential backoff có giới hạn và dừng retry lỗi client cố định.</p>
+<h2 id="checklist-o-tin-cay">Checklist độ tin cậy<a class="headerlink" href="#checklist-o-tin-cay" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Idempotency:</strong> dùng khóa nguồn ổn định hoặc content hash để retry không tạo bản sao.</li>
+<li><strong>Checkpoint:</strong> chỉ ghi tiến độ sau khi batch đã commit.</li>
+<li><strong>Kiểm định:</strong> kiểm tra trường bắt buộc, kiểu, tính duy nhất của khóa và quy tắc miền ở biên dữ liệu.</li>
+<li><strong>Logging:</strong> có run ID, nguồn, batch, số dòng, thời lượng và nhóm lỗi; tránh log bí mật hoặc payload nhạy cảm đầy đủ.</li>
+<li><strong>Xử lý lỗi:</strong> phân biệt lỗi mạng có thể retry với dữ liệu sai và lỗi lập trình.</li>
+<li><strong>Giới hạn tài nguyên:</strong> stream dữ liệu lớn, giới hạn concurrency, đóng file/response đúng cách.</li>
+<li><strong>Kiểm thử:</strong> bao phủ đầu vào rỗng, record lỗi, input trùng, lỗi một phần và chạy lại.</li>
+</ul>
+<h2 id="vi-du-kiem-inh-nho">Ví dụ kiểm định nhỏ<a class="headerlink" href="#vi-du-kiem-inh-nho" title="Permanent link">&para;</a></h2>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">def</span> <span style="color: #0000FF">validate_order</span>(record: <span style="color: #008000">dict</span>) <span style="color: #666666">-&gt;</span> <span style="color: #008000; font-weight: bold">None</span>:
+    required <span style="color: #666666">=</span> {<span style="color: #BA2121">&quot;order_id&quot;</span>, <span style="color: #BA2121">&quot;created_at&quot;</span>, <span style="color: #BA2121">&quot;currency&quot;</span>, <span style="color: #BA2121">&quot;amount&quot;</span>}
+    missing <span style="color: #666666">=</span> required <span style="color: #666666">-</span> record<span style="color: #666666">.</span>keys()
+    <span style="color: #008000; font-weight: bold">if</span> missing:
+        <span style="color: #008000; font-weight: bold">raise</span> <span style="color: #CB3F38; font-weight: bold">ValueError</span>(<span style="color: #BA2121">f&quot;missing required fields: </span><span style="color: #A45A77; font-weight: bold">{</span><span style="color: #008000">sorted</span>(missing)<span style="color: #A45A77; font-weight: bold">}</span><span style="color: #BA2121">&quot;</span>)
+    <span style="color: #008000; font-weight: bold">if</span> record[<span style="color: #BA2121">&quot;amount&quot;</span>] <span style="color: #666666">&lt;</span> <span style="color: #666666">0</span>:
+        <span style="color: #008000; font-weight: bold">raise</span> <span style="color: #CB3F38; font-weight: bold">ValueError</span>(<span style="color: #BA2121">&quot;amount must be non-negative&quot;</span>)
+</code></pre></div>
+
+<p>Trong production, dùng model có kiểu hoặc thư viện schema khi hợp đồng lớn hơn. Giữ lỗi dễ hành động và tránh ép kiểu âm thầm làm đổi ý nghĩa.</p>
+<h2 id="tu-duy-production">Tư duy production<a class="headerlink" href="#tu-duy-production" title="Permanent link">&para;</a></h2>
+<p>Mã pipeline Python tốt cần logging, kiểm định, retry có giới hạn, test và thông báo lỗi rõ. Đồng thời cần tổng kết lượt chạy hữu ích: số dòng vào, được nhận, bị từ chối, vị trí đầu ra và watermark nguồn.</p>
+<h2 id="notebook-tu-kham-pha-en-mot-buoc-pipeline">Notebook: từ khám phá đến một bước pipeline<a class="headerlink" href="#notebook-tu-kham-pha-en-mot-buoc-pipeline" title="Permanent link">&para;</a></h2>
+<p>Notebook là nơi hợp lý để khám phá dữ liệu, nhưng nếu không quản lý sẽ sinh ra <strong>notebook sprawl</strong>: mỗi analyst hay engineer giữ một bản sao logic khám phá tương tự trong notebook riêng, trùng lặp và dần trôi lệch khỏi nhau, không có một nguồn sự thật chung cho phiên bản "đúng" của một phép biến đổi. Triệu chứng thường thấy là nhiều notebook gần giống nhau cùng giải một bài toán theo cách hơi khác nhau, không ai sở hữu hay test, và không thể biết notebook nào đã tạo ra một kết quả cụ thể.</p>
+<p><strong>Papermill</strong> là cơ chế cụ thể để biến một notebook thành một bước pipeline production có thể tái sử dụng, thay vì để nó là một artifact thủ công dùng một lần. Nó tham số hóa notebook bằng cách tiêm giá trị vào một cell được gắn tag <code>parameters</code>, thực thi notebook theo chương trình từ dòng lệnh hoặc từ mã, rồi lưu một notebook đầu ra mới chứa kết quả của lượt chạy cùng với các cell gốc. Notebook đầu ra đó chính là bản ghi của lượt chạy: đầu vào, mã và kết quả hiển thị cùng nhau, có thể kiểm tra lại sau.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code>papermill<span style="color: #bbbbbb"> </span>analysis.ipynb<span style="color: #bbbbbb"> </span>runs/analysis_2026-11-17.ipynb<span style="color: #bbbbbb"> </span>-p<span style="color: #bbbbbb"> </span>run_date<span style="color: #bbbbbb"> </span><span style="color: #666666">2026</span>-11-17<span style="color: #bbbbbb"> </span>-p<span style="color: #bbbbbb"> </span>min_amount<span style="color: #bbbbbb"> </span><span style="color: #666666">0</span>
+</code></pre></div>
+
+<p>Vì một notebook đã tham số hóa và thực thi theo chương trình chỉ là một lệnh khác có đầu vào/đầu ra, một orchestrator như Dagster hay Airflow có thể chạy nó như một bước trong pipeline theo lịch — với cùng cơ chế retry, logging và theo dõi phụ thuộc như bất kỳ task nào khác — thay vì trông chờ ai đó mở và chạy lại nó bằng tay.</p>
+<p><strong>Kiểu lỗi.</strong> Coi notebook phát triển tương tác là sẵn sàng production mà không dọn trạng thái ẩn (biến còn sót từ lúc khám phá thủ công, không tồn tại khi chạy mới); bỏ qua kiểm định bên trong notebook vì "chạy không lỗi" không đồng nghĩa kết quả đúng; để notebook đầu ra chất đống không quản lý, tái tạo lại notebook sprawl ở một lớp khác.</p>
+<p><strong>Kiểm định.</strong> Thực thi notebook từ trạng thái sạch (không còn kernel state cũ) như một phần của việc kiểm tra trước khi lập lịch; assert trên giá trị đầu ra của chính notebook, không chỉ exit code; giữ notebook đã tham số hóa và test của nó trong version control như mọi mã pipeline khác, và xem notebook đầu ra là artifact của lượt chạy, không phải nguồn sự thật.</p>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Mở rộng trình đọc mẫu để đếm file lỗi mà không dừng cả batch, xuất tổng kết có cấu trúc và cho kết quả giống nhau khi chạy hai lần trên cùng đầu vào. Ghi rõ file lỗi sẽ bị bỏ qua, cách ly hay làm pipeline thất bại và lý do.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>

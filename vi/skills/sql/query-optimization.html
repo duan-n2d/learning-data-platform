@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tối ưu truy vấn SQL | Lộ trình Kỹ sư Dữ liệu Tăng cường AI</title>
+  <meta name="description" content="Các mẫu thực tế để cải thiện hiệu năng truy vấn phân tích." />
+  <link rel="stylesheet" href="../../../assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../../vi\index.html">
+        <span class="brand-mark">DE</span>
+        <span>Lộ trình Kỹ sư Dữ liệu Tăng cường AI</span>
+      </a>
+      <div class="search-box">
+        <input id="searchInput" placeholder="Tìm bài học..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Bắt đầu</div>
+<a class="nav-link" style="" href="../../../vi/index.html">Lộ trình Kỹ sư Dữ liệu Tăng cường AI</a>
+<div class="nav-section">Lộ trình</div>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-1-core-foundation.html">Giai đoạn 1 - Nền tảng cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-2-modern-analytics-ai.html">Giai đoạn 2 - Phân tích hiện đại và cầu nối AI</a>
+<a class="nav-link" style="" href="../../../vi/roadmap/phase-3-ai-native-workflows.html">Giai đoạn 3 - Quy trình AI-native</a>
+<div class="nav-section">Kỹ năng</div>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/semantic-layer.html">Lớp ngữ nghĩa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-modeling.html">Mô hình hóa dữ liệu phân tích</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/foundations.html">Cẩm nang nền tảng Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/python/data-pipelines.html">Python cho pipeline dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/references/data-engineering-reading-map.html">Bản đồ đọc tham khảo Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/sql/window-functions.html">Window Function trong SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/text-to-sql.html">Mẫu thiết kế Text2SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-contracts.html">Chất lượng dữ liệu và hợp đồng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/infrastructure.html">Cẩm nang hạ tầng dữ liệu hiện đại</a>
+<a class="nav-link active" style="padding-left: 30px;" href="../../../vi/skills/sql/query-optimization.html">Tối ưu truy vấn SQL</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/rag-pipeline.html">Pipeline RAG cho dữ liệu nội bộ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestration.html">Điều phối pipeline</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/transformation-and-processing.html">Cẩm nang biến đổi và xử lý dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/evaluation-and-observability.html">Đánh giá và khả năng quan sát AI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cloud-storage-and-access.html">Cơ bản về lưu trữ Cloud và quyền truy cập</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/analytics-approaches.html">Cẩm nang các cách tiếp cận phân tích hiện đại</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/ai/ai-agents-for-data-work.html">AI Agent trong công việc dữ liệu</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/platform-architecture-and-lifecycle.html">Kiến trúc nền tảng dữ liệu và vòng đời</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/specialized-technologies.html">Cẩm nang công nghệ dữ liệu chuyên biệt</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/storage-warehousing-and-formats.html">Lưu trữ, kho dữ liệu và định dạng bảng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/field-guide/professional-development.html">Cẩm nang phát triển nghề nghiệp Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/ingestion-cdc-and-streaming.html">Ingestion, CDC và Streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/governance-and-data-products.html">Quản trị dữ liệu và Data Product</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/analytics-serving-and-bi.html">Phục vụ dữ liệu phân tích và BI</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/query-engines-and-performance.html">Query Engine và nội bộ hiệu năng</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/lifecycle-and-practice.html">Vòng đời và thực hành Data Engineering</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/metadata-catalogs-and-lineage.html">Metadata Catalog, khám phá dữ liệu và lineage</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/data-quality-tooling-and-observability.html">Công cụ chất lượng dữ liệu và observability</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/access-control-rbac-rls-cls.html">Kiểm soát truy cập: RBAC, bảo mật cấp dòng và cấp cột</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/privacy-and-pii-protection.html">Quyền riêng tư và bảo vệ PII</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/encryption-and-key-management.html">Mã hóa và quản lý khóa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/security-posture-and-threat-modeling.html">Tư thế bảo mật và mô hình hóa mối đe dọa</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/event-streaming-platforms.html">Nền tảng event streaming</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/stream-processing-flink.html">Xử lý luồng với Flink</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/cdc-with-debezium.html">CDC với Debezium và Kafka Connect</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/managed-and-open-ingestion-tools.html">Công cụ ingestion managed và mã nguồn mở</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/api-and-event-ingestion.html">Ingestion từ API và sự kiện</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/streaming-architectures-and-recovery.html">Kiến trúc streaming và khôi phục</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/headless-bi-and-semantic-layers.html">Headless BI và semantic layer phổ quát</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/bi-tools-and-self-service.html">Công cụ BI, trực quan hóa và phân tích tự phục vụ</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/reverse-etl-and-activation.html">Reverse ETL, phân tích vận hành và CDP</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/orchestrators-compared.html">So sánh cron và các orchestrator</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/dataops-ci-cd-and-iac.html">DataOps, CI/CD và hạ tầng dưới dạng mã</a>
+<a class="nav-link" style="padding-left: 30px;" href="../../../vi/skills/data-engineering/containers-and-kubernetes-for-data.html">Container và Kubernetes cho dữ liệu</a>
+<div class="nav-section">Dự án</div>
+<a class="nav-link" style="" href="../../../vi/projects/project-1-analytics-warehouse.html">Dự án 1 - Kho dữ liệu phân tích cốt lõi</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-2-text2sql-chatbot.html">Dự án 2 - Chatbot Text2SQL</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-3-rag-internal-docs.html">Dự án 3 - RAG cho tài liệu dữ liệu nội bộ</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-4-llm-extraction-pipeline.html">Dự án 4 - Pipeline trích xuất LLM</a>
+<a class="nav-link" style="" href="../../../vi/projects/project-5-ai-data-platform.html">Dự án 5 - Nền tảng dữ liệu AI</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <button id="themeToggle" class="theme-toggle">Đổi giao diện</button>
+        <span class="meta-pill">Markdown · HTML tĩnh · Python</span>
+        <a class="language-switch" href="../../../skills/sql/query-optimization.html" lang="en">English</a>
+      </div>
+      <article class="article">
+        <h1 id="toi-uu-truy-van-sql">Tối ưu truy vấn SQL<a class="headerlink" href="#toi-uu-truy-van-sql" title="Permanent link">&para;</a></h1>
+<p>Bắt đầu tối ưu bằng cách hiểu dung lượng dữ liệu, lực lượng kết hợp (cardinality), chỉ mục, phân vùng và query plan.</p>
+<h2 id="quy-trinh-tinh-chinh-co-the-lap-lai">Quy trình tinh chỉnh có thể lặp lại<a class="headerlink" href="#quy-trinh-tinh-chinh-co-the-lap-lai" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Xác định kết quả đúng, lưu truy vấn baseline và đo thời gian trên dữ liệu đại diện.</li>
+<li>Xem plan để tìm scan, join, sort, spill và ước tính lệch xa số dòng thực tế.</li>
+<li>Kiểm tra grain và lực lượng join trước khi sửa cú pháp.</li>
+<li>Mỗi lần chỉ thay đổi một yếu tố và xác minh kết quả không đổi.</li>
+<li>So thời gian và tài nguyên trong cùng điều kiện; chỉ giữ thay đổi nếu nó giúp workload mục tiêu.</li>
+</ol>
+<p>Mỗi SQL engine khác nhau, nên dùng tài liệu và định dạng plan của kho dữ liệu đang dùng, không mặc định một mẫu áp dụng giống nhau ở mọi nơi.</p>
+<h2 id="checklist">Checklist<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Lọc sớm khi phù hợp.</li>
+<li>Tránh join nhiều-nhiều ngoài ý muốn.</li>
+<li>Xác định grain bảng trước khi join.</li>
+<li>Dùng partition hoặc clustering cho fact table lớn.</li>
+<li>Materialize phép biến đổi được lặp lại thường xuyên.</li>
+<li>Chỉ chọn cột cần thiết cho các bước sau.</li>
+<li>So sánh số dòng ước tính và thực tế quanh join/filter.</li>
+<li>Dùng partition filter khớp khóa phân vùng và khoảng thời gian cần truy vấn.</li>
+<li>Kiểm tra correlated subquery có thể viết rõ hơn bằng join/window không.</li>
+<li>Đo trước khi thêm index, clustering hoặc materialization; mỗi thứ đều tốn chi phí ghi, lưu trữ và bảo trì.</li>
+</ul>
+<h2 id="vi-du-fanout-khi-join">Ví dụ fanout khi join<a class="headerlink" href="#vi-du-fanout-khi-join" title="Permanent link">&para;</a></h2>
+<p>Nếu một đơn có 3 dòng hàng và 2 bản ghi lịch sử trạng thái, join cả hai bảng con trước khi tổng hợp có thể tạo 6 dòng cho đơn đó. Tổng doanh thu cấp đơn bị nhân lên. Hãy tổng hợp từng bảng con về grain join dự kiến trước, hoặc chỉ join quan hệ thực sự cần cho câu hỏi.</p>
+<h2 id="vi-sao-optimizer-chon-full-table-scan">Vì sao optimizer chọn full table scan<a class="headerlink" href="#vi-sao-optimizer-chon-full-table-scan" title="Permanent link">&para;</a></h2>
+<p>Full scan đọc toàn bộ dòng trong bảng thay vì dùng index hoặc partition pruning để bỏ qua dòng không cần. Cost-based optimizer chọn full scan khi nó ước tính scan rẻ hơn phương án khác:</p>
+<ul>
+<li>Không có index dùng được trên cột đang filter hoặc join.</li>
+<li>Bảng đủ nhỏ nên chi phí I/O thêm của index lookup không đáng; scan vài nghìn dòng có thể rẻ hơn duyệt cấu trúc index.</li>
+<li>Truy vấn không chọn lọc: trả về phần lớn số dòng của bảng, ví dụ <code>WHERE status != 'cancelled'</code> trên bảng mà phần lớn đơn đang active. Index chỉ giúp khi truy vấn loại bỏ phần lớn dòng, không phải khi giữ lại phần lớn dòng.</li>
+<li>Truy vấn count/aggregate trên toàn bảng (<code>SELECT count(*)</code>, <code>SELECT sum(amount)</code> không filter) phải chạm mọi dòng dù có index hay không.</li>
+<li>Table statistics cũ khiến cost-based optimizer đánh giá sai độ chọn lọc, dẫn tới chọn full scan (hoặc index) sai phương án. Refresh statistics thường là cách sửa đúng, không phải viết lại truy vấn.</li>
+</ul>
+<p>B-tree index và bitmap index tránh scan trong các tình huống khác nhau. B-tree index phù hợp với range query, equality lookup và truy cập theo thứ tự trên cột có nhiều giá trị khác nhau. Bitmap index phù hợp với cột cardinality thấp (ít giá trị khác nhau, ví dụ <code>status</code> hoặc <code>region</code>) kết hợp filter <code>AND</code>/<code>OR</code>, thường gặp ở fact table trong warehouse; bitmap index thường không hợp với cột bị update từng dòng thường xuyên.</p>
+<h2 id="common-table-expression-cte">Common table expression (CTE)<a class="headerlink" href="#common-table-expression-cte" title="Permanent link">&para;</a></h2>
+<p>CTE không đệ quy là một subquery được đặt tên, dễ đọc, có thể tham chiếu lại trong cùng câu lệnh; engine có thể inline nó vào plan hoặc materialize, nên tự nó không đảm bảo thay đổi hiệu năng (xem "Không nên tối ưu một cách máy móc" bên dưới).</p>
+<p>CTE đệ quy (recursive) duyệt một hierarchy hoặc graph tới bất kỳ độ sâu nào. Nó gồm hai phần nối bằng <code>UNION ALL</code>: <strong>anchor member</strong> chọn các dòng khởi đầu, và <strong>recursive member</strong> join CTE với chính nó, được tính lại cho tới khi không còn trả dòng nào (điều kiện dừng). Nếu không có điều kiện dừng rồi hết khớp, engine sẽ lặp tới khi chạm giới hạn đệ quy nội bộ.</p>
+<p>Ví dụ minh họa: duyệt chuỗi nhân viên → quản lý để tìm mọi nhân viên dưới quyền một quản lý, ở bất kỳ cấp nào.</p>
+<div class="codehilite" style="background: #f8f8f8"><pre style="line-height: 125%;"><span></span><code><span style="color: #008000; font-weight: bold">with</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">recursive</span><span style="color: #bbbbbb"> </span>org_chart<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>(
+<span style="color: #bbbbbb">    </span><span style="color: #3D7B7B; font-style: italic">-- anchor member: nhân viên khởi đầu</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>employee_id,<span style="color: #bbbbbb"> </span>manager_id,<span style="color: #bbbbbb"> </span>full_name,<span style="color: #bbbbbb"> </span><span style="color: #666666">1</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">as</span><span style="color: #bbbbbb"> </span>depth
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>employees
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">where</span><span style="color: #bbbbbb"> </span>employee_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span><span style="color: #666666">100</span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">union</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">all</span>
+
+<span style="color: #bbbbbb">    </span><span style="color: #3D7B7B; font-style: italic">-- recursive member: mỗi nhân viên có quản lý đã có trong kết quả</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span>e.employee_id,<span style="color: #bbbbbb"> </span>e.manager_id,<span style="color: #bbbbbb"> </span>e.full_name,<span style="color: #bbbbbb"> </span>oc.depth<span style="color: #bbbbbb"> </span><span style="color: #666666">+</span><span style="color: #bbbbbb"> </span><span style="color: #666666">1</span>
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>employees<span style="color: #bbbbbb"> </span>e
+<span style="color: #bbbbbb">    </span><span style="color: #008000; font-weight: bold">join</span><span style="color: #bbbbbb"> </span>org_chart<span style="color: #bbbbbb"> </span>oc<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">on</span><span style="color: #bbbbbb"> </span>e.manager_id<span style="color: #bbbbbb"> </span><span style="color: #666666">=</span><span style="color: #bbbbbb"> </span>oc.employee_id
+)
+<span style="color: #008000; font-weight: bold">select</span><span style="color: #bbbbbb"> </span><span style="color: #666666">*</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">from</span><span style="color: #bbbbbb"> </span>org_chart<span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">order</span><span style="color: #bbbbbb"> </span><span style="color: #008000; font-weight: bold">by</span><span style="color: #bbbbbb"> </span>depth;
+</code></pre></div>
+
+<p>Mẫu tương tự áp dụng cho bill-of-materials: tự tham chiếu <code>part_id -&gt; parent_part_id</code> được duyệt theo cùng cách để triển khai một sản phẩm thành mọi sub-part ở mọi cấp.</p>
+<h2 id="khong-nen-toi-uu-mot-cach-may-moc">Không nên tối ưu một cách máy móc<a class="headerlink" href="#khong-nen-toi-uu-mot-cach-may-moc" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Truy vấn ngắn hơn chưa chắc chạy nhanh hơn.</li>
+<li>CTE có thể được inline hoặc materialize tùy engine.</li>
+<li>Lọc sớm chỉ hữu ích nếu giảm khối lượng xử lý và có thể đẩy xuống scan.</li>
+<li>Aggregate xấp xỉ đánh đổi độ chính xác lấy hiệu năng, cần được sản phẩm phê duyệt rõ.</li>
+</ul>
+<h2 id="bai-tap">Bài tập<a class="headerlink" href="#bai-tap" title="Permanent link">&para;</a></h2>
+<p>Chọn truy vấn chậm gồm một fact table và hai dimension. Ghi grain từng bảng, cardinality join dự kiến và số dòng sau lọc. So sánh plan trước/sau một thay đổi, rồi đối soát kết quả trên fixture nhỏ có đáp án chính xác.</p>
+      </article>
+    </main>
+  </div>
+  <script>window.__ROOT_PREFIX__ = "../../../"; window.__LANGUAGE__ = "vi";</script>
+  <script src="../../../assets/search.js"></script>
+</body>
+</html>
