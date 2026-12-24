@@ -72,6 +72,14 @@ Output will be generated in:
 dist/
 ```
 
+## Search regression tests
+
+Run the dependency-free browser-script tests with Node.js 18 or later:
+
+```bash
+node --test tests/search.test.cjs
+```
+
 ## Preview locally
 
 ```bash
